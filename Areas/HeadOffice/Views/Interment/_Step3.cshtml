@@ -1,0 +1,741 @@
+﻿
+<div v-show="IsStep3Done">
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased Details
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Interment Body Type</label>
+                        <select class="form-control" v-model="ContractDetails.MainIntermentBodyType" v-on:change="GetMainIntermentBodyType">
+                            <option value="" selected>-Choose Interment Body Type-</option>
+                            <option value="1F">Full Body</option>
+                            <option value="1FR">Full Body with Rider</option>
+                            <option value="1B">Bone</option>
+                            <option value="1BR">Bone with Rider</option>
+                            <option value="1A">Ash</option>
+                            <option value="1AR">Ash with Rider</option>
+                        </select>
+                        <small class="text-danger">{{ ErrorModel.MainIntermentBodyType }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0" v-show="ContractDetails.MainIntermentBodyType == '1FR' || ContractDetails.MainIntermentBodyType == '1BR' || ContractDetails.MainIntermentBodyType == '1AR'" v-on:change="GetMainIntermentBodyType">
+                        <label>Number of Rider</label>
+
+                        <select class="form-control" v-model="ContractDetails.Rider" v-on:change="GetTotalDeceased" v-if="ContractDetails.MainIntermentBodyType == '1FR'">
+                            <option value="" disabled>-Choose Interment Body Type-</option>
+                            <option value="1">1 Rider</option>
+                            <option value="2">2 Riders</option>
+                        </select>
+                        <select class="form-control" v-model="ContractDetails.Rider" v-on:change="GetTotalDeceased" v-if="ContractDetails.MainIntermentBodyType == '1BR' || ContractDetails.MainIntermentBodyType == '1AR'">
+                            <option value="" disabled>-Choose Interment Body Type-</option>
+                            <option value="1">1 Rider</option>
+                            <option value="2">2 Riders</option>
+                            <option value="3">3 Riders</option>
+                            <option value="4">4 Riders</option>
+                            <option value="5">5 Riders</option>
+                        </select>
+                        <small class="text-danger">{{ ErrorModel.Rider }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #1 -->
+    <div class="card mb-3" v-show="HasFirstDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #1
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>First Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails.DeceasedFirstName" placeholder="Enter first name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.DeceasedFirstName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails.DeceasedMiddleName" placeholder="Enter middle name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.DeceasedMiddleName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails.DeceasedLastName" placeholder="Enter last name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.DeceasedLastName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Birth</label>
+                        <input type="text" class="form-control date pointer" id="DateOfBirth" v-model="IntermentAppointmentDetails.DateOfBirth" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.DateOfBirth }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Death</label>
+                        <input type="text" class="form-control date pointer" id="DateOfDeath" v-model="IntermentAppointmentDetails.DateOfDeath" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.DateOfDeath }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Interment</label>
+                        <input type="text" class="form-control date pointer" id="DateOfInterment" v-model="IntermentAppointmentDetails.DateOfInterment" placeholder="Click here to choose the date" disabled />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.DateOfInterment }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Interment Body Type</label>
+                        <select class="form-control" v-model="IntermentAppointmentDetails.IntermentBodyType" v-on:change="GetIntermentBodyType" disabled>
+                            <option value="" selected>-Choose Interment Body Type-</option>
+                            <option value="F">Full Body</option>
+                            <option value="B">Bone</option>
+                            <option value="A">Ash</option>
+                        </select>
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.IntermentBodyType }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Relation To Lot Owner</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails.RelationToLotOwner" placeholder="Enter the relation to lot owner here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.RelationToLotOwner }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label class="mb-2">Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                        <div class="radio-wrapper-22 d-inline mr-2">
+                            <label class="radio-wrapper" for="yes1">
+                                <input type="radio" class="radio-input" id="yes1" v-bind:value="true" v-model="IntermentAppointmentDetails.IsSeniorCitizen" v-on:change="GetIntermentFees" />
+                                <span class="radio-tile">
+                                    <span class="radio-icon">
+                                    </span>
+                                    <span class="radio-label">YES</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="radio-wrapper-22 d-inline mr-2">
+                            <label class="radio-wrapper" for="no1">
+                                <input type="radio" class="radio-input" id="no1" v-bind:value="false" v-model="IntermentAppointmentDetails.IsSeniorCitizen" v-on:change="GetIntermentFees" />
+                                <span class="radio-tile">
+                                    <span class="radio-icon">
+                                    </span>
+                                    <span class="radio-label">NO</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3" v-show="IntermentAppointmentDetails.IsSeniorCitizen">
+                    <div class="form-group m-0">
+                        <label>Senior Citizen Number</label>
+                        <input type="number" class="form-control" v-model="IntermentAppointmentDetails.SeniorCitizenIdNumber" placeholder="Enter the Senior Citizen Number here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetailsErrorModel.SeniorCitizenIdNumber }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #2 -->
+    <div class="card mb-3" v-show="HasSecondDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #2
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>First Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails2.DeceasedFirstName" placeholder="Enter first name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.DeceasedFirstName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails2.DeceasedMiddleName" placeholder="Enter middle name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.DeceasedMiddleName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails2.DeceasedLastName" placeholder="Enter last name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.DeceasedLastName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Birth</label>
+                        <input type="text" class="form-control date pointer" id="DateOfBirth2" v-model="IntermentAppointmentDetails2.DateOfBirth" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.DateOfBirth }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Death</label>
+                        <input type="text" class="form-control date pointer" id="DateOfDeath2" v-model="IntermentAppointmentDetails2.DateOfDeath" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.DateOfDeath }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Interment</label>
+                        <input type="text" class="form-control date pointer" id="DateOfInterment2" v-model="IntermentAppointmentDetails2.DateOfInterment" placeholder="Click here to choose the date" disabled />
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.DateOfInterment }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Interment Body Type</label>
+                        <select class="form-control" v-model="IntermentAppointmentDetails2.IntermentBodyType" v-on:change="GetIntermentBodyType2">
+                            <option value="" selected>-Choose Interment Body Type-</option>
+                            <option value="B">Bone</option>
+                            <option value="A">Ash</option>
+                        </select>
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.IntermentBodyType }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Relation To Lot Owner</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails2.RelationToLotOwner" placeholder="Enter the relation to lot owner here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.RelationToLotOwner }}</small>
+                    </div>
+                </div>
+                @*<div class="col-lg-6 mb-3">
+                        <div class="form-group m-0">
+                            <label class="mb-2">Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                            <div class="radio-wrapper-22 d-inline mr-2">
+                                <label class="radio-wrapper" for="yes2">
+                                    <input type="radio" class="radio-input" id="yes2" v-bind:value="true" v-model="IntermentAppointmentDetails2.IsSeniorCitizen" />
+                                    <span class="radio-tile">
+                                        <span class="radio-icon">
+                                        </span>
+                                        <span class="radio-label">YES</span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="radio-wrapper-22 d-inline mr-2">
+                                <label class="radio-wrapper" for="no2">
+                                    <input type="radio" class="radio-input" id="no2" v-bind:value="false" v-model="IntermentAppointmentDetails2.IsSeniorCitizen" />
+                                    <span class="radio-tile">
+                                        <span class="radio-icon">
+                                        </span>
+                                        <span class="radio-label">NO</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-3" v-show="IntermentAppointmentDetails2.IsSeniorCitizen">
+                        <div class="form-group m-0">
+                            <label>Senior Citizen Number</label>
+                            <input type="number" class="form-control" v-model="IntermentAppointmentDetails2.SeniorCitizenIdNumber" placeholder="Enter the Senior Citizen Number here..." />
+                            <small class="text-danger">{{ IntermentAppointmentDetails2ErrorModel.SeniorCitizenIdNumber }}</small>
+                        </div>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #3 -->
+    <div class="card mb-3" v-show="HasThirdDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #3
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>First Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails3.DeceasedFirstName" placeholder="Enter first name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.DeceasedFirstName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails3.DeceasedMiddleName" placeholder="Enter middle name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.DeceasedMiddleName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails3.DeceasedLastName" placeholder="Enter last name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.DeceasedLastName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Birth</label>
+                        <input type="text" class="form-control date pointer" id="DateOfBirth3" v-model="IntermentAppointmentDetails3.DateOfBirth" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.DateOfBirth }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Death</label>
+                        <input type="text" class="form-control date pointer" id="DateOfDeath3" v-model="IntermentAppointmentDetails3.DateOfDeath" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.DateOfDeath }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Interment</label>
+                        <input type="text" class="form-control date pointer" id="DateOfInterment3" v-model="IntermentAppointmentDetails3.DateOfInterment" placeholder="Click here to choose the date" disabled />
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.DateOfInterment }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Interment Body Type</label>
+                        <select class="form-control" v-model="IntermentAppointmentDetails3.IntermentBodyType" v-on:change="GetIntermentBodyType3">
+                            <option value="" selected>-Choose Interment Body Type-</option>
+                            <option value="B">Bone</option>
+                            <option value="A">Ash</option>
+                        </select>
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.IntermentBodyType }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Relation To Lot Owner</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails3.RelationToLotOwner" placeholder="Enter the relation to lot owner here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails3ErrorModel.RelationToLotOwner }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #4 -->
+    <div class="card mb-3" v-show="HasFourthDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #4
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>First Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails4.DeceasedFirstName" placeholder="Enter first name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.DeceasedFirstName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails4.DeceasedMiddleName" placeholder="Enter middle name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.DeceasedMiddleName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails4.DeceasedLastName" placeholder="Enter last name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.DeceasedLastName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Birth</label>
+                        <input type="text" class="form-control date pointer" id="DateOfBirth4" v-model="IntermentAppointmentDetails4.DateOfBirth" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.DateOfBirth }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Death</label>
+                        <input type="text" class="form-control date pointer" id="DateOfDeath4" v-model="IntermentAppointmentDetails4.DateOfDeath" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.DateOfDeath }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Interment</label>
+                        <input type="text" class="form-control date pointer" id="DateOfInterment4" v-model="IntermentAppointmentDetails4.DateOfInterment" placeholder="Click here to choose the date" disabled />
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.DateOfInterment }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Interment Body Type</label>
+                        <select class="form-control" v-model="IntermentAppointmentDetails4.IntermentBodyType" v-on:change="GetIntermentBodyType3">
+                            <option value="" selected>-Choose Interment Body Type-</option>
+                            <option value="B">Bone</option>
+                            <option value="A">Ash</option>
+                        </select>
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.IntermentBodyType }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Relation To Lot Owner</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails4.RelationToLotOwner" placeholder="Enter the relation to lot owner here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails4ErrorModel.RelationToLotOwner }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #5 -->
+    <div class="card mb-3" v-show="HasFifthDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #5
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>First Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails5.DeceasedFirstName" placeholder="Enter first name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.DeceasedFirstName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails5.DeceasedMiddleName" placeholder="Enter middle name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.DeceasedMiddleName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails5.DeceasedLastName" placeholder="Enter last name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.DeceasedLastName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Birth</label>
+                        <input type="text" class="form-control date pointer" id="DateOfBirth5" v-model="IntermentAppointmentDetails5.DateOfBirth" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.DateOfBirth }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Death</label>
+                        <input type="text" class="form-control date pointer" id="DateOfDeath5" v-model="IntermentAppointmentDetails5.DateOfDeath" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.DateOfDeath }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Interment</label>
+                        <input type="text" class="form-control date pointer" id="DateOfInterment5" v-model="IntermentAppointmentDetails5.DateOfInterment" placeholder="Click here to choose the date" disabled />
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.DateOfInterment }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Interment Body Type</label>
+                        <select class="form-control" v-model="IntermentAppointmentDetails5.IntermentBodyType" v-on:change="GetIntermentBodyType3">
+                            <option value="" selected>-Choose Interment Body Type-</option>
+                            <option value="B">Bone</option>
+                            <option value="A">Ash</option>
+                        </select>
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.IntermentBodyType }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Relation To Lot Owner</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails5.RelationToLotOwner" placeholder="Enter the relation to lot owner here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails5ErrorModel.RelationToLotOwner }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #6 -->
+    <div class="card mb-3" v-show="HasSixthDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #6
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>First Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails6.DeceasedFirstName" placeholder="Enter first name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.DeceasedFirstName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails6.DeceasedMiddleName" placeholder="Enter middle name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.DeceasedMiddleName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails6.DeceasedLastName" placeholder="Enter last name here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.DeceasedLastName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Birth</label>
+                        <input type="text" class="form-control date pointer" id="DateOfBirth6" v-model="IntermentAppointmentDetails6.DateOfBirth" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.DateOfBirth }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Death</label>
+                        <input type="text" class="form-control date pointer" id="DateOfDeath6" v-model="IntermentAppointmentDetails6.DateOfDeath" placeholder="Click here to choose the date" />
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.DateOfDeath }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Interment</label>
+                        <input type="text" class="form-control date pointer" id="DateOfInterment6" v-model="IntermentAppointmentDetails6.DateOfInterment" placeholder="Click here to choose the date" disabled />
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.DateOfInterment }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Interment Body Type</label>
+                        <select class="form-control" v-model="IntermentAppointmentDetails6.IntermentBodyType" v-on:change="GetIntermentBodyType3">
+                            <option value="" selected>-Choose Interment Body Type-</option>
+                            <option value="B">Bone</option>
+                            <option value="A">Ash</option>
+                        </select>
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.IntermentBodyType }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Relation To Lot Owner</label>
+                        <input type="text" class="form-control" v-model="IntermentAppointmentDetails6.RelationToLotOwner" placeholder="Enter the relation to lot owner here..." />
+                        <small class="text-danger">{{ IntermentAppointmentDetails6ErrorModel.RelationToLotOwner }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Requirements -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased Requirements
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h6 class="text-warning">Note:</h6>
+                                </div>
+                                <div class="col-lg-12">
+                                    <ul>
+                                        <li>Please prepare the listed requirements</li>
+                                        <li>After your booking is made, You need to download requirements 1 to 4 and bring the signed copies along with the other requirements to the Forest Lake office at least 48 hours before the interment <span class="font-weight-bold text-warning">Otherwise, your booking may be subject to forfeiture of the reservation fee and rescheduling penalties.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h6 class="text-warning">List of all the requirements below:</h6>
+                                </div>
+                                <div class="col-lg-6">
+                                    <ol type="1">
+                                        <li>Interment Policy</li>
+                                        <li>Policy on Lawn Area</li>
+                                        <li>Casket Measurement Form</li>
+                                        <li>Waiver</li>
+                                        <li>2 Valid government-issued ID of lot owner with 3 specimen signatures</li>
+                                        <li>Certified true copy of Death Certificate</li>
+                                    </ol>
+                                </div>
+                                <div class="col-lg-6">
+                                    <ol start="7">
+                                        <li>Original Copy of Burial Permits for All deceased to be buried</li>
+                                        <li>Senior Citizen ID or PWD ID of the deceased, if applicable</li>
+                                        <li>Copy of Exhumation permit for bone interments</li>
+                                        <li>Copy of Cremation Permit for ash interments</li>
+                                        <li>Permit to transfer cadaver (Travel permit), If applicable</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Marble -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Marble Details
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <!-- Character -->
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Character</label>
+                        <select class="form-control" v-on:change="ChangeEpitaphImage" v-model="ContractDetails.MarbleCharacter">
+                            <option disabled value="">Please select one</option>
+                            <option v-for="option in MarbleCharacters" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <small class="text-danger">{{ ErrorModel.MarbleCharacter }}</small>
+                    </div>
+                </div>
+                <!-- Inscription -->
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Farewell Inscription</label>
+                        <select class="form-control" v-on:change="ChangeInscription" v-model="ContractDetails.MarbleMessage">
+                            <option disabled value="">Please select one</option>
+                            <option v-for="option in Inscription" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <small class="text-danger">{{ ErrorModel.MarbleMessage }}</small>
+                    </div>
+                </div>
+                <!-- Epitaph -->
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Epitaph</label>
+                        <select class="form-control" v-on:change="ChangeEpitaphText" v-model="ContractDetails.EpitaphText">
+                            <option disabled value="">Please select one</option>
+                            <option v-for="option in Epitaphs" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <small class="text-danger">{{ ErrorModel.EpitaphText }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3" v-show="ContractDetails.MarbleEpitaph != '' && ContractDetails.MarbleMessage != '' &&  ContractDetails.MarbleCharacter != ''">
+                    <div class="bg-marble mt-2 ml-auto mr-auto mv-marble">
+                        <div class="container">
+                            <img class="marble-img" :src="ContractDetails.EpitaphImageURL" />
+
+                            <div class="text-center mt-3">
+                                <label class="marble-cursive m-0">{{ ContractDetails.MarbleMessage }}</label>
+                            </div>
+
+                            <div class="text-center">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails.DeceasedFirstName }} {{ IntermentAppointmentDetails.DeceasedMiddleName }} {{ IntermentAppointmentDetails.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails.MarbleDate != '' ? IntermentAppointmentDetails.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasSecondDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails2.DeceasedFirstName }} {{ IntermentAppointmentDetails2.DeceasedMiddleName }} {{ IntermentAppointmentDetails2.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasSecondDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails2.MarbleDate != '' ? IntermentAppointmentDetails2.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasThirdDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails3.DeceasedFirstName }} {{ IntermentAppointmentDetails3.DeceasedMiddleName }} {{ IntermentAppointmentDetails3.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasThirdDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails3.MarbleDate != '' ? IntermentAppointmentDetails3.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasFourthDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails4.DeceasedFirstName }} {{ IntermentAppointmentDetails4.DeceasedMiddleName }} {{ IntermentAppointmentDetails4.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasFourthDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails4.MarbleDate != '' ? IntermentAppointmentDetails4.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasFifthDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails5.DeceasedFirstName }} {{ IntermentAppointmentDetails5.DeceasedMiddleName }} {{ IntermentAppointmentDetails5.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasFifthDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails5.MarbleDate != '' ? IntermentAppointmentDetails5.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasSixthDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails6.DeceasedFirstName }} {{ IntermentAppointmentDetails6.DeceasedMiddleName }} {{ IntermentAppointmentDetails6.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasSixthDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails6.MarbleDate != '' ? IntermentAppointmentDetails6.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center mb-3">
+                                <label class="marble-cursive m-0">{{ ContractDetails.MarbleEpitaph }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 mb-3" align="right">
+            <button class="btn btn-secondary" v-on:click="ProceedToPrevious" v-show="CurrentStep != 1"><i class="fa fa-arrow-alt-circle-left"></i> PREVIOUS</button>
+            <button class="btn btn-primary" v-on:click="ProceedToNext">NEXT <i class="fa fa-arrow-alt-circle-right"></i></button>
+        </div>
+    </div>
+</div>

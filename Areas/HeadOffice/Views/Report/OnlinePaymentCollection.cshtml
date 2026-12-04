@@ -1,0 +1,172 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "Online Payment Collection";
+}
+
+<div id="paymentCollectionModel">
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Filter Parameters
+            </h5>
+            <button class="btn btn-primary float-lg-right font-weight-bold" type="button" data-toggle="collapse" data-target="#OnlinePaymentCollectionFilter">
+                <i class="fas fa-filter"></i> Filter
+            </button>
+        </div>
+        <hr />
+        <div class="card-body collapse" id="OnlinePaymentCollectionFilter">
+            <div class="row mb-3">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Project</label>
+                        <select class="form-control" v-model="ProjectCode">
+                            <option v-for="item in Projects" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date From</label>
+                        <input type="text" class="form-control date" id="dateFrom" maxlength="10" placeholder="mm/dd/yyyy" />
+                        <span class="text-red" v-cloak>{{ ErrorModel.DateFrom }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date To</label>
+                        <input type="text" class="form-control date" id="dateTo" maxlength="10" placeholder="mm/dd/yyyy" />
+                        <span class="text-red" v-cloak>{{ ErrorModel.DateTo }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Payment Type</label>
+                        <select class="form-control" v-model="PaymentType">
+                            <option v-for="item in PaymentTypes" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Status</label>
+                        <select class="form-control" v-model="Status">
+                            <option v-for="item in Statuses" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Payment Options</label>
+                        <select class="form-control" v-model="PaymentOption">
+                            <option v-for="item in PaymentOptions" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3" align="right">
+                <div class="col-lg-12">
+                    @*<input type="button" class="btn btn-secondary" name="Reset" value="Reset Filter" v-on:click="Reset" />
+        <input type="button" class="btn btn-primary" name="Generate" value="Generate" v-on:click="Generate" />*@
+
+                    <button class="btn btn-success" v-on:click="Generate2"><i class="fas fa-print"></i> Generate Report</button>
+                    <button class="btn btn-secondary" v-on:click="Reset"><i class="fas fa-redo"></i> Reset Filter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Online Payment Collection
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            @*<div class="embed-responsive embed-responsive" style="height:700px;">
+                <iframe id="i_frame" onload="" :src="ReportURL" class="embed-responsive-item"></iframe>
+            </div>*@
+            <div class="embed-responsive embed-responsive" style="height:700px;">
+                <div class="iframe" style="height:100%;min-height:500px" id="iFrame"></div>
+                @*<div class="col-lg-12 col-md-12 col-xs-12 col-sm-12 embed-responsive-item iframe" id="iFrame" style="height: 100%; min-height: 400px;"></div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#reports").addClass("active");
+            $("#onlinePaymentCollectionMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Reports");
+    </script>
+
+    <script type="text/javascript">
+
+        var isLoaded = true;
+        $(function () {
+            $('#page-content-wrapper').css('overflow', 'hidden');
+        });
+
+        $(document).on({
+            'focus': function () {
+
+                resizeIframe();
+            },
+            'blur': function () {
+
+
+                resizeIframe();
+            }
+        }, 'iframe#i_frame');
+
+        function pageY(elem) {
+            return elem.offsetParent ? (elem.offsetTop + pageY(elem.offsetParent)) : elem.offsetTop;
+        }
+
+
+        var buffer = 0; //scroll bar buffer
+        function resizeIframe() {
+            var height = window.innerHeight || document.body.clientHeight || document.documentElement.clientHeight;
+
+            height -= pageY(document.getElementById('iFrame')) + buffer;
+            height = (height < 0) ? 0 : height;
+
+
+            document.getElementById('iFrame').style.height = height + 'px';
+        }
+
+        window.onresize = resizeIframe;
+        window.onload = resizeIframe;
+
+    </script>
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/PaymentCollectionViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/PaymentCollectionViewModel.js"></script>
+
+        }
+    }
+}

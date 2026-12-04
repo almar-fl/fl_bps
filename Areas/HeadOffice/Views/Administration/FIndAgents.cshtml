@@ -1,0 +1,158 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "Find Agents";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="findAgentsModel" v-cloak>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Find Agent
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="input-group float-left w-auto mb-2 mr-2">
+                <select class="form-control w-auto" style="border-radius: 5px;" v-model="TableFilterModel.Project" v-on:change="ChangeProject">
+                    <option v-for="item in Projects" v-bind:value="item.Value">
+                        {{ item.Text }}
+                    </option>
+                </select>
+            </div>
+            <div class="float-left mb-2">
+                <div class="input-group">
+                    <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                </div>
+            </div>
+            <div class="float-right mb-2">
+                <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetAgentByProjectCode"></search-input>
+            </div>
+            <div class="float-right mb-2 mr-2" data-toggle="modal" data-target="#agentModal">
+                <button class="btn btn-primary"><i class="fa fa-file-import"></i> Import</button>
+            </div>
+            <table id="AgentTable" class="table table-bordered table-hover w-100">
+                <thead class="table-primary">
+                    <tr>
+                        <td>Agent ID</td>
+                        <td>Agent Name</td>
+                        <td>Mobile Number</td>
+                        <td>Email Address</td>
+                        <td class="text-center">Active</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="item in AllAgents">
+                        <td>{{ item.AgentId }}</td>
+                        <td>{{ item.FullName }}</td>
+                        <td>{{ item.MobileNumber }}</td>
+                        <td>{{ item.EmailAddress }}</td>
+                        <td class="text-center">
+                            <i class="text-success fa fa-check" v-show="item.IsActive"></i>
+                            <i class="text-danger fa fa-times" v-show="!item.IsActive"></i>
+                        </td>
+                    </tr>
+                    <tr v-show="AllAgents.length == 0" align="center">
+                        <td colspan="5" class="text-danger pt-3 pb-3"><i class="fa fa-ban"></i> No Agents found.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="row">
+                <div class="col-lg-12">
+                    <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="agentModal" tabindex="-1" role="dialog" aria-labelledby="agentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="agentModalLabel">Import Agent</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="float-right mb-2">
+                        <search-input v-model="TableFilterModel2.SearchTerm" v-on:search="GetAgentByProjectCode2"></search-input>
+                    </div>
+                    <div class="input-group float-left w-auto mb-2 mr-2">
+                        <select class="form-control w-auto" style="border-radius: 5px;" v-model="TableFilterModel2.Project" v-on:change="ChangeProject2">
+                            <option v-for="item in Projects2" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="float-left mb-2">
+                        <div class="input-group">
+                            <row-selector v-model="TableFilterModel2.NumberOfRows"></row-selector>
+                        </div>
+                    </div>
+                    <table id="AgentTable" class="table table-bordered table-hover w-100">
+                        <thead class="table-primary">
+                            <tr>
+                                <td>Agent ID</td>
+                                <td>Agent Name</td>
+                                <td>Mobile Number</td>
+                                <td>Email Address</td>
+                                <td class="text-center">Active</td>
+                                <td class="text-center">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in AllAgents2">
+                                <td>{{ item.AgentId }}</td>
+                                <td>{{ item.FullName }}</td>
+                                <td>{{ item.MobileNumber }}</td>
+                                <td>{{ item.EmailAddress }}</td>
+                                <td class="text-center">
+                                    <i class="text-success fa fa-check" v-show="item.IsActive"></i>
+                                    <i class="text-danger fa fa-times" v-show="!item.IsActive"></i>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-primary" v-show="item.IsActive" v-on:click="ImportAgent(item.Id, item.Key, item.AgentId, item.SuperiorCode)">
+                                        <i class="fa fa-file-import"></i> Import
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr v-show="AllAgents2.length == 0" align="center">
+                                <td colspan="6" class="text-danger pt-3 pb-3"><i class="fa fa-ban"></i> No Agents found.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <table-pagination v-on:page-click="TablePageClick2" v-on:next-page="TableNextPage2" :totalrows="TableFilterModel2.TotalRows" :noofrows="TableFilterModel2.NumberOfRows" :pageindex="TableFilterModel2.PageIndex"></table-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        <script>
+            //Set Navbar as active
+            $(document).ready(function () {
+                $("#findAgentsMenu").addClass("active");
+            });
+
+            //Change Title
+            $('#TitleHeader').text("Find Agents");
+        </script>
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/FindAgentsViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/FindAgentsViewModel.js"></script>
+
+        }
+    }
+}

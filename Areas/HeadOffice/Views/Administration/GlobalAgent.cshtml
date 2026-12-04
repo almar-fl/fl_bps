@@ -1,0 +1,458 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Global Agent";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+<div id="agentModel" v-cloak>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Global Agent Approval
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="pull-right mb-2">
+                <search-input v-model="TemporaryTableFilterModel.SearchTerm" v-on:search="GetTemporaryGlobalAgentList" v-on:change="GetTemporaryGlobalAgentList"></search-input>
+            </div>
+            <div class="pull-left mb-2">
+                <div class="input-group">
+                    <row-selector v-model="TemporaryTableFilterModel.NumberOfRows"></row-selector>
+                </div>
+            </div>
+            <div class="table-responsive mb-3">
+                <table class="table table-hover" id="globalAgentTable">
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Middle Name</th>
+                            <th>Last Name</th>
+                            <th>Agent Level</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in TemporaryGlobalAgentList">
+                            <td data-label="First Name"> {{ item.FirstName }} </td>
+                            <td data-label="Middle Name"> {{ item.MiddleName }} </td>
+                            <td data-label="Last Name"> {{ item.Surname }} </td>
+                            <td data-label="Agent Level">
+                                <span v-show="item.AgentLevel == 'dbe6272d-447d-4a9a-8ebc-ece588ae5d74_20150724'">
+                                    Agency Manager
+                                </span>
+                                <span v-show="item.AgentLevel == '7ec5a50e-2634-4689-84ab-4cb596fed68d_20150724'">
+                                    Sales Consultant
+                                </span>
+                                <span v-show="item.AgentLevel == '4165e019-b73c-4d48-9c71-88badc8c369c_20150724'">
+                                    Sales Director
+                                </span>
+                                <span v-show="item.AgentLevel == 'a1aabf91-188c-4754-9fcd-78eef275512b_20150724'">
+                                    Unit Manager
+                                </span>
+                            </td>
+                            <td data-label="Actions" class="no-break" align="center">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-primary p-3" v-on:click="ViewTemporaryAgent(item.Id)"><i class="fa fa-search"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">VIEW</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-success p-3" v-on:click="ApproveTemporaryAgent(item.Id)"><i class="fa fa-check"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">APPROVE</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-danger p-3" v-on:click="RejectTemporaryAgent(item.Id)"><i class="fa fa-times"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">REJECT</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr align="center" v-cloak v-show="TemporaryGlobalAgentList.length == 0 && TemporaryTableFilterModel.SearchTerm != ''">
+                            <td colspan="6">
+                                <span class="text-danger font-weight-bold"><i class="fa fa-user-times"></i> No pending agent entry has been found.</span>
+                            </td>
+                        </tr>
+                        <tr align="center" v-cloak v-show="TemporaryGlobalAgentList.length == 0 && TemporaryTableFilterModel.SearchTerm == ''">
+                            <td colspan="6">
+                                <span class="text-warning font-weight-bold"><i class="fa fa-info-circle"></i> There are currently no pending agent approvals.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <table-pagination v-on:page-click="TemporaryTablePageClick" v-on:next-page="TemporaryTableNextPage" :totalrows="TemporaryTableFilterModel.TotalRows" :noofrows="TemporaryTableFilterModel.NumberOfRows" :pageindex="TemporaryTableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Global Agent
+            </h5>
+            <button class="btn btn-primary m-0 float-right" v-on:click="AddAgent"><i class="fa fa-user-plus"></i> Create Global Agent</button>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="pull-right mb-2">
+                <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetGlobalAgentList" v-on:change="GetGlobalAgentList"></search-input>
+            </div>
+            <div class="pull-left mb-2">
+                <div class="input-group">
+                    <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                </div>
+            </div>
+            <div class="table-responsive mb-3">
+                <table class="table table-hover" id="globalAgentTable">
+                    <thead>
+                        <tr>
+                            <th>Agent Code</th>
+                            <th>First Name</th>
+                            <th>Middle Name</th>
+                            <th>Last Name</th>
+                            <th>Agent Level</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in GlobalAgentList">
+                            <td data-label="Agent Code"> {{ item.AgentCode }} </td>
+                            <td data-label="First Name"> {{ item.FirstName }} </td>
+                            <td data-label="Middle Name"> {{ item.MiddleName }} </td>
+                            <td data-label="Last Name"> {{ item.Surname }} </td>
+                            <td data-label="Agent Level">
+                                <span v-show="item.AgentLevel == 'dbe6272d-447d-4a9a-8ebc-ece588ae5d74_20150724'">
+                                    Agency Manager
+                                </span>
+                                <span v-show="item.AgentLevel == '7ec5a50e-2634-4689-84ab-4cb596fed68d_20150724'">
+                                    Sales Consultant
+                                </span>
+                                <span v-show="item.AgentLevel == '4165e019-b73c-4d48-9c71-88badc8c369c_20150724'">
+                                    Sales Director
+                                </span>
+                                <span v-show="item.AgentLevel == 'a1aabf91-188c-4754-9fcd-78eef275512b_20150724'">
+                                    Unit Manager
+                                </span>
+                            </td>
+                            <td data-label="Actions" class="no-break" align="center">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-warning p-3" v-on:click="EditGlobalAgent(item.AgentId)"><i class="fa fa-edit"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">EDIT</span>
+                                </div>
+                                @*<button class="btn btn-warning" v-on:click="EditGlobalAgent(item.AgentId)"><i class="fa fa-user-plus"></i> Create UM</button>
+                                    <button class="btn btn-warning" v-on:click="EditGlobalAgent(item.AgentId)"><i class="fa fa-user-plus"></i> Create SC</button>*@
+                            </td>
+                        </tr>
+                        <tr align="center" v-cloak v-show="GlobalAgentList.length == 0">
+                            <td colspan="6">
+                                <span class="text-danger font-weight-bold"><i class="fa fa-user-times"></i> No agent entry has been found.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL GLOBAL AGENT -->
+    <div class="modal fade in" id="agent-modal" tabindex="-1" role="dialog" aria-labelledby="agent-label" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title m-0 text-primary text-uppercase font-weight-bold">Create Global Agent</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="bg-primary p-2 mb-2">
+                        <h6 class="text-light text-uppercase font-weight-bold m-0">Global Agent Entry</h6>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-4 mb-3">
+                            <label class="m-0">Agent Level<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.AgentLevel" v-on:change="SetAgentLevels()" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in AgentLevel" v-if="option.Value != 'RB' && option.Value != 'DL'" v-bind:value="option.ComposedId">
+                                    {{option.Value}} - {{option.Text}}
+                                </option>
+                            </select>
+
+                            <label class="m-0 text-danger">{{ErrorModel.AgentLevel}}</label>
+                        </div>
+                        <div class="col-lg-8 mb-3">
+                            <label class="m-0">PRC License</label>
+                            <input type="text" class="form-control" v-model="AgentModel.PRCLicence" />
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <label class="m-0">First Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" v-model="AgentModel.FirstName" />
+                            <label class="m-0 text-danger">{{ErrorModel.FirstName}}</label>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <label class="m-0">Middle Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" v-model="AgentModel.MiddleName" />
+                            <label class="m-0 text-danger">{{ErrorModel.MiddleName}}</label>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <label class="m-0">Last Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" v-model="AgentModel.LastName" />
+                            <label class="m-0 text-danger">{{ErrorModel.LastName}}</label>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <label class="m-0 mb-2">Government Issued ID</label>
+                            <center>
+                                <img v-bind:src="AgentModel.IdPath" style="width: 300px !important; height: 230px !important;" />
+                            </center>
+                        </div>
+                        <div class="col-lg-8 mb-3">
+                            <div class="form-group mb-0">
+                                <div class="form-check form-check-inline">
+                                    <input id="HasSalesExperience" type="checkbox" class="form-check-input" v-model="AgentModel.HasSalesExperience">
+                                    <label for="HasSalesExperience" class="form-check-label text-custom-success font-weight-bold pointer">Do you have any sales experience?</label>
+                                </div>
+                            </div>
+                            <div class="form-group mt-0" v-show="AgentModel.HasSalesExperience">
+                                <textarea class="form-control" v-model="AgentModel.SalesExperience" rows="5" placeholder="Tell us more about your sales experience."></textarea>
+                                <span class="text-danger">{{ ErrorModel.SalesExperience }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    @*Separator*@
+                    <div class="bg-primary p-2 mb-2 mt-3">
+                        <h6 class="text-light text-uppercase font-weight-bold m-0">Immediate Superior</h6>
+                    </div>
+                    <div class="row">
+                        @*<div class="col-lg-6">
+                                <label class="m-0">Site</label>
+                                <select class="form-control" v-model="AgentModel.SuperiorSites" v-on:change="SetSuperiorSites()" required>
+                                    <option value="" selected disabled>- Select an option below -</option>
+                                    <option v-for="option in SuperiorSites" v-bind:value="{Id: option.Id, Code: option.Code}">
+                                        {{option.Code}} - {{option.Description}}
+                                    </option>
+                                </select>
+                            </div>*@
+                        <div class="col-lg-6">
+                            <label class="m-0">Superior Name</label>
+                            <select class="form-control" v-model="AgentModel.Superiors" v-on:change="SetSuperiors()" required>
+                                <option value="" selected>- Select an option below -</option>
+                                <option class="text-warning" v-for="option in Superiors" v-show="AgentModel.AgentLevel == 'dbe6272d-447d-4a9a-8ebc-ece588ae5d74_20150724'" v-if="option.AgentLevel == '4165e019-b73c-4d48-9c71-88badc8c369c_20150724'" v-bind:value="option.AgentId +'_'+ option.AgentKey">
+                                    {{option.FirstName}} {{option.MiddleName}} {{option.Surname}}
+                                </option>
+                                <option class="text-warning" v-for="option in Superiors" v-show="AgentModel.AgentLevel == 'a1aabf91-188c-4754-9fcd-78eef275512b_20150724'" v-if="option.AgentLevel == 'dbe6272d-447d-4a9a-8ebc-ece588ae5d74_20150724'" v-bind:value="option.AgentId +'_'+ option.AgentKey">
+                                    {{option.FirstName}} {{option.MiddleName}} {{option.Surname}}
+                                </option>
+                                <option class="text-warning" v-for="option in Superiors" v-show="AgentModel.AgentLevel == '7ec5a50e-2634-4689-84ab-4cb596fed68d_20150724'" v-if="option.AgentLevel == 'a1aabf91-188c-4754-9fcd-78eef275512b_20150724'" v-bind:value="option.AgentId +'_'+ option.AgentKey">
+                                    {{option.FirstName}} {{option.MiddleName}} {{option.Surname}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Superior ID</label>
+                            <input type="text" class="form-control" v-model="AgentModel.SuperiorsCode" disabled />
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Level</label>
+                            <input type="text" class="form-control" v-model="AgentModel.SuperiorsLevelCode" disabled />
+                            <input type="hidden" class="form-control" v-model="AgentModel.SuperiorsLevel" disabled />
+                        </div>
+                    </div>
+                    @*Separator*@
+                    <div class="bg-primary p-2 mb-2 mt-3">
+                        <h6 class="text-light text-uppercase font-weight-bold m-0">Home Address</h6>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-lg-12">
+                            <input id="IsInternationalAddress" type="checkbox" class="form-check-input m-0" v-model="IsInternationalAddress">
+                            <label for="IsInternationalAddress" class="form-check-label font-weight-bold">Is International Address?</label>
+                        </div>
+                    </div>
+                    <div class="row mb-2" v-show="IsInternationalAddress">
+                        <div class="col-lg-4">
+                            <label class="m-0">Countries<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.Countries" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Countries" v-bind:value="option.Value">
+                                    {{option.Value}} - {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Countries}}</label>
+                        </div>
+                        <div class="col-lg-8">
+                            <label class="m-0">International Address<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" v-model="AgentModel.InternationalAddress" />
+                            <label class="m-0 text-danger">{{ErrorModel.InternationalAddress}}</label>
+                        </div>
+                    </div>
+                    <div class="row" v-show="!IsInternationalAddress">
+                        <div class="col-lg-4">
+                            <label class="m-0">Province<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.Provinces" v-on:change="SetProvinces()" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Provinces" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Provinces}}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="m-0">Town/City<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.TownCities" v-on:change="SetTownOrCities()" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in TownCities" v-if="option.ProvinceComposedId == AgentModel.Provinces" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.TownCities}}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="m-0">District</label>
+                            <select class="form-control" v-model="AgentModel.Districts" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Districts" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row" v-show="!IsInternationalAddress">
+                        <div class="col-lg-4">
+                            <label class="m-0">Barangay<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.Barangays" v-on:change="SetPostalCode()" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Barangays" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Barangays}}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="m-0">Postal Code<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" v-model="AgentModel.PostalCode" disabled />
+                            <label class="m-0 text-danger">{{ErrorModel.PostalCode}}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="m-0">Street</label>
+                            <input type="text" class="form-control" v-model="AgentModel.Street" />
+                        </div>
+                    </div>
+                    @*Separator*@
+                    <div class="bg-primary p-2 mb-2 mt-3">
+                        <h6 class="text-light text-uppercase font-weight-bold m-0">Basic Information</h6>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <label class="m-0">Nationality<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.Nationalities" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Nationalities" v-bind:value="option.ComposedId">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Nationalities}}</label>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Birth Date<span class="text-danger">*</span></label>
+                            <input type="text" id="BirthDate" class="form-control" minLength="10" placeholder="MM/dd/yyyy" required />
+                            <label class="m-0 text-danger">{{ErrorModel.BirthDate}}</label>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Birth Place<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" v-model="AgentModel.BirthPlace" required />
+                            <label class="m-0 text-danger">{{ErrorModel.BirthPlace}}</label>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Civil Status<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.CivilStatus" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in CivilStatus" v-bind:value="option.ComposedId">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.CivilStatus}}</label>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Gender<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.Genders" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Genders" v-bind:value="option.Value">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Genders}}</label>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">TIN No.</label>
+                            <input type="text" class="form-control" v-model="AgentModel.TINNo" required />
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Telephone No.</label>
+                            <input type="text" class="form-control" v-model="AgentModel.TelephoneNo" required />
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Email Address</label>
+                            <input type="text" class="form-control" v-model="AgentModel.EmailAddress" required />
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Mobile No.</label>
+                            <input type="number" class="form-control mobile-no" id="MobileNo" v-model="AgentModel.MobileNo" />
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Receive Sms Update?</label>
+                            <select class="form-control" v-model="AgentModel.ReceiveSmsUpdate" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option value="true" selected>Yes</option>
+                                <option value="false" selected>No</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Postal Address Type<span class="text-danger">*</span></label>
+                            <select class="form-control" v-model="AgentModel.PostalAddressTypes" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in PostalAddressTypes" v-bind:value="option.ComposedId">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.PostalAddressTypes}}</label>
+                        </div>
+                        <div class="col-lg-3">
+                            <label class="m-0">Date Recruited<span class="text-danger">*</span></label>
+                            <input type="text" id="DateRecruited" class="date form-control" minLength="10" placeholder="MM/dd/yyyy" required />
+                            <label class="m-0 text-danger">{{ErrorModel.DateRecruited}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" v-show="IsSave" v-on:click="SaveAgent()"><i class="fa fa-save"></i> Save Agent</button>
+                    <button class="btn btn-success" v-show="IsEdit" v-on:click="UpdateAgent()"><i class="fa fa-save"></i> Update Agent</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#globalAgentsMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Global Agent");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AgentViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AgentViewModel.js"></script>
+
+        }
+    }
+}

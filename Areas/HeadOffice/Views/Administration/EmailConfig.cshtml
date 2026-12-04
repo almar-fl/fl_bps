@@ -1,0 +1,109 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "EmailConfig";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+}
+<div id="emailConfigModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 font-weight-bold text-primary">
+                Email Configuration
+                <button class="btn btn-primary pull-right" v-on:click="AddNew" data-toggle="modal"><i class="fa fa-plus"></i> Add new</button>
+            </h5>
+        </div>
+        <div class="card-body">
+            @*<div class="pull-right mb-2">
+                    <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetEmailConfig"></search-input>
+                </div>
+                <div class="pull-left mb-2">
+                    <div class="input-group">
+                        <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                    </div>
+                </div>*@
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Email Type</th>
+                            <th>Project Code</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in EmailConfigList">
+                            <td> {{ item.Email }} </td>
+                            <td> {{ item.EmailType.Name }} </td>
+                            <td> {{ item.ProjectCode }} </td>
+                            <td>
+                                <button class="btn btn-success" v-on:click="Edit(item.Id)"><i class="fas fa-edit"></i> Edit</button>
+                                <button class="btn btn-danger" v-on:click="Delete(item.Id)"><i class="fas fa-trash-alt"></i> Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            @*<div class="row">
+                    <div class="col-lg-12">
+                        <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+    <!-- MODAL --> 
+    <div class="modal fade" id="emailconfig-modal" tabindex="-1" role="dialog" aria-labelledby="emailConfigLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="emailConfigLabel">Email Configuration</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-2">
+                        <label class="col-4">Email:</label>
+                        <input class="col-8 form-control" type="text" v-model="Email" />
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-4">Email Type:</label>
+                        <select class="col-8 form-control" v-model="EmailTypeId">
+                            <option v-for="item in ReferenceList" v-bind:value="item.Id">
+                                {{ item.Name }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-4">Project Code:</label>
+                        <select class="col-8 form-control" v-model="ProjectCode">
+                            <option v-for="option in ProjectCodeOption.Projects" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                    <hr />
+                    <div class="pull-right">
+                        <button class="btn btn-primary" v-on:click="Save"><i class="fas fa-save"></i> Save</button>
+                        <button class="btn btn-danger" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/EmailConfigViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/EmailConfigViewModel.js"></script>
+
+        }
+    }
+}

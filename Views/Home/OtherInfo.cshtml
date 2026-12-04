@@ -1,0 +1,350 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var pc = ViewBag.ProjectCode;
+    var pa = ViewBag.PANo;
+}
+
+<div id="otherInfoModel" v-cloak class="mt-5">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="subtitle-header">Personal Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Name:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.LastName}}, {{PersonalInfo.FirstName}} {{PersonalInfo.MiddleName}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Email Address:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.EmailAddress}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Mobile:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.MobileNo}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="subtitle-header">Account Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Contract No:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{AccountInfo.PANo}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Lot:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{AccountInfo.Lot}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Site:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{AccountInfo.Site}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="subtitle-header">Information on Interred</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="bg-custom-warning text-white">
+                                    <th>Name of the Deceased</th>
+                                    <th>Date of Birth</th>
+                                    <th>Date of Death</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item in IntermentDetails" v-if="IntermentDetails.length != 0">
+                                    <td>{{ item.NameOfDeceased }}</td>
+                                    <td>{{moment(item.DateOfBirth).format('LL')}}</td>
+                                    <td>{{moment(item.DateOfDeath).format('LL')}}</td>
+                                    <td align="center"><button class="btn btn-primary" v-on:click="ViewInterment(item.Index)" data-toggle="modal" data-target="#intermentDetailsModal"><i class="fa fa-search"></i> View</button></td>
+                                </tr>
+                                <tr v-if="IntermentDetails.length == 0">
+                                    <td colspan="4" class="text-secondary text-center font-weight-bold"><i class="fa fa-info-circle"></i> There is currently no interment found on this lot.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row" v-if="SecondIntermentDetails.length != 0">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="bg-custom-warning text-white">
+                                    <th>Name of the Deceased</th>
+                                    <th>Date of Birth</th>
+                                    <th>Date of Death</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item in SecondIntermentDetails">
+                                    <td>{{ item.NameOfDeceased }}</td>
+                                    <td>{{moment(item.DateOfBirth).format('LL')}}</td>
+                                    <td>{{moment(item.DateOfDeath).format('LL')}}</td>
+                                    <td align="center"><button class="btn btn-primary" v-on:click="ViewInterment(item.Index)" data-toggle="modal" data-target="#intermentDetailsModal"><i class="fa fa-search"></i> View</button></td>
+                                </tr>
+                                <tr v-if="SecondIntermentDetails.length == 0">
+                                    <td colspan="4" class="text-secondary text-center font-weight-bold"><i class="fa fa-info-circle"></i> There is currently no interment found on this lot.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h5 class="subtitle-header">Statement of Account & Payments</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav nav-tabs nav-fill" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active soaPayments font-weight-bold" id="bills-tab" data-toggle="tab" href="#bills" role="tab" aria-controls="bills" aria-selected="true">Statement of Account</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link soaPayments font-weight-bold" v-on:click="GetLastPayments" id="payments-tab" data-toggle="tab" href="#payments" role="tab" aria-controls="payments" aria-selected="false">Payments</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="bills" role="tabpanel" aria-labelledby="bills-tab">
+                            <label class="mt-2 text-custom-warning">Note: SOA shown is for the current year only.</label>
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Statement Date</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in Bills">
+                                        <td class="text-center">{{ moment(item.DueDate).format('LL') }}</td>
+                                        <td class="text-center"><button v-on:click="OpenSOA(item)" class="btn btn-primary"><img src="~/Content/Images/view.png" class="m-0" style="width:50px !important; height: 50px !important;"></button></td>
+                                    </tr>
+                                    <tr v-if="Bills.length == 0">
+                                        <td colspan="2" class="text-center">No record was found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane fade" id="payments" role="tabpanel" aria-labelledby="payments-tab">
+                            <label class="mt-2 text-custom-success">Last 3 payments posted.</label>
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">OR No.</th>
+                                        <th class="text-center">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in Payments">
+                                        <td class="text-center">{{ item.ORNo }}</td>
+                                        <td class="text-right">{{ item.AmountFormatted }}</td>
+                                    </tr>
+                                    <tr v-if="Payments.length == 0">
+                                        <td colspan="2" class="text-center">No record was found</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h5 class="subtitle-header">Documents</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Name of Document</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr @*v-show="HasBAF"*@>
+                                <td class="">
+                                    <label class="font-weight-bold">Buyer's Application Form</label>
+                                </td>
+                                <td class="text-center" v-show="HasBAF">
+                                    <button class="btn btn-custom-success w-auto" v-on:click="OpenDocument('BAF')"><i class="fas fa-file-pdf"></i> Download</button>
+                                </td>
+                                <td class="text-center" v-show="!HasBAF">
+                                    <button class="btn btn-custom-warning w-auto" v-on:click="RequestForm('BAF')"><i class="fas fa-file-pdf"></i> Request</button>
+                                </td>
+                            </tr>
+                            <tr @*v-show="HasPA"*@>
+                                <td class="">
+                                    <label class="font-weight-bold">Purchase Agreement</label>
+                                </td>
+                                <td class="text-center" v-show="HasPA">
+                                    <button class="btn btn-custom-success w-auto" v-on:click="OpenDocument('PA')"><i class="fas fa-file-pdf"></i> Download</button>
+                                </td>
+                                <td class="text-center" v-show="!HasPA">
+                                    <button class="btn btn-custom-warning w-auto" v-on:click="RequestForm('PA')"><i class="fas fa-file-pdf"></i> Request</button>
+                                </td>
+                            </tr>
+                            <tr v-show="HasCO">
+                                <td class="">
+                                    <label class="font-weight-bold">Certificate of Rights</label>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-danger" v-on:click="OpenDocument('CO')"><i class="fas fa-file-pdf"></i> Download</button>
+                                </td>
+                            </tr>
+                            @*<tr v-show="!HasBAF && !HasPA && !HasCO">
+                                    <td colspan="2" class="text-center">No documents found.</td>
+                                </tr>*@
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Intement Details Modal -->
+    <div class="modal fade p-0"id="intermentDetailsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content h-auto">
+                <div class="modal-header">
+                    <h4 class="modal-title text-primary" id="exampleModalLabel">Interment Details</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body h-auto">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <h5 class="text-custom-success">Name of the Deceased</h5>
+                            <label>{{ SelectedIntermentDetails.NameOfDeceased }}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <h5 class="text-custom-success">Date of Birth</h5>
+                            <label>{{moment(SelectedIntermentDetails.DateOfBirth).format('LL')}}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <h5 class="text-custom-success">Date of Death</h5>
+                            <label>{{moment(SelectedIntermentDetails.DateOfDeath).format('LL')}}</label>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <h5 class="text-custom-success">Date of Interment</h5>
+                            <label>{{moment(SelectedIntermentDetails.DateOfInterment).format('LL')}}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <h5 class="text-custom-success">Interment Body Type</h5>
+                            <label>{{SelectedIntermentDetails.IntermentBodyType}}</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="defaultCheck2" disabled :checked="SelectedIntermentDetails.IsSeniorCitizen">
+                                <h5 class="form-check-label text-custom-success" for="defaultCheck2">
+                                    Is Senior Citizen?
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var pc = '@pc';
+        var pa = '@pa';
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Lots");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Lots_Img").src = "/Content/Images/icons/client-portal/lots-2.png";
+        });
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/OtherInformationViewModel.js">
+
+            </script>
+        }
+        else
+        {
+            <script src="~/ViewModels/OtherInformationViewModel.js">
+
+            </script>
+
+        }
+    }
+}

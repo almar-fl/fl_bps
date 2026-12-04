@@ -1,0 +1,12 @@
+﻿@{
+    String projectCode = ViewBag.projectCode;
+    DateTime dateFrom = ViewBag.dateFrom;
+    DateTime dateTo = ViewBag.dateTo;
+    String status = ViewBag.status;
+    String paymentType = ViewBag.paymentType;
+    String paymentOption = ViewBag.paymentOption;
+}
+
+<iframe id="i_frame" onload="" style=" height: 100%;min-height: 500px; width: 100%; border: 0px;" src="@Url.Content(String.Format("~/Reports/OnlinePaymentCollection.aspx?pc={0}&dF={1}&dT={2}&sT={3}&pT={4}&pO={5}", projectCode,dateFrom,dateTo,status,paymentType,paymentOption))"></iframe>
+
+

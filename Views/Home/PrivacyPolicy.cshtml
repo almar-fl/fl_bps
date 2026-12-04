@@ -1,0 +1,324 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "PrivacyPolicy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    p {
+        font-size: 17px !important;
+    }
+
+    strong {
+        font-size: 20px !important;
+    }
+</style>
+
+<div class="card mb-4 container-top-margin">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-12">
+                <label class="title-header">POLICIES AND GUIDELINES</label>
+            </div>
+        </div>
+        <hr />
+        <div class="row">
+            <div class="col-lg-12" align="center">
+                <a class="btn btn-custom-warning w-auto p-3 mb-3" style="min-width: 300px; font-size: 17px;" data-toggle="modal" data-target="#privacyPolicy"><i class="fa fa-lock"></i> PRIVACY POLICY</a><br />
+                <a class="btn btn-custom-warning w-auto p-3 mb-3" style="min-width: 300px; font-size: 17px;" data-toggle="modal" data-target="#intermentGuidelines"><i class="fa fa-cross"></i> INTERMENT POLICY</a><br />
+                <a class="btn btn-custom-warning w-auto p-3 mb-3" style="min-width: 300px; font-size: 17px;" data-toggle="modal" data-target="#lawnLotGuidelines"><i class="fa fa-map"></i> LAWN LOT GUIDELINES</a><br />
+                <a class="btn btn-custom-warning w-auto p-3 mb-3" style="min-width: 300px; font-size: 17px;" data-toggle="modal" data-target="#legacyEstateGuidelines"><i class="fa fa-university"></i> LEGACY/ESTATE GUIDELINES</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade p-0" id="privacyPolicy" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true" style="text-align:left !important">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="m-0 text-custom-success pull-left"><i class="fa fa-lock"></i> MyForestlake's Privacy Policy</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-gray-700 mb-4">Your privacy is important to us. It is Forest Lake Development Inc policy to respect your privacy regarding any information we may collect from you across our customer portal, https://www.myforestlake.com, and other sites we own and operate. </p>
+
+                <h4 class="text-gray-700"><i>1. Information we collect</i></h4>
+                <strong class="text-gray-700">Log data </strong>
+                <p class="text-gray-700">When you visit our customer portal, our servers may automatically log the standard data provided by your web browser. It may include your computer’s Internet Protocol (IP) address, your browser type and version, the pages you visit, the time and date of your visit, the time spent on each page, and other details. </p>
+
+                <div class="spanner-10"></div>
+
+                <strong class="text-gray-700">Device data</strong>
+                <p class="text-gray-700">We may also collect data about the device you’re using to access our customer portal. This data may include the device type, operating system, unique device identifiers, device settings, and geo-location data. What we collect can depend on the individual settings of your device and software. We recommend checking the policies of your device manufacturer or software provider to learn what information they make available to us. </p>
+
+                <strong class="text-gray-700">Personal information </strong>
+                <p class="text-gray-700">We may ask for personal information, such as your: </p>
+                <ul>
+                    <li><p class="text-gray-700 m-1">Name</p></li>
+                    <li><p class="text-gray-700 m-1">Email</p></li>
+                    <li><p class="text-gray-700 m-1">Social media profiles </p></li>
+                    <li><p class="text-gray-700 m-1">Date of birth </p></li>
+                    <li><p class="text-gray-700 m-1">Phone/mobile number </p></li>
+                    <li><p class="text-gray-700 m-1">Home/Mailing address </p></li>
+                    <li><p class="text-gray-700 m-1">Work address </p></li>
+                    <li><p class="text-gray-700 m-1">Payment information </p></li>
+                </ul>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>2. Legal bases for processing </i></h4>
+                <p class="text-gray-700">We will process your personal information lawfully, fairly and in a transparent matter. We collect and process information about you only where we have legal bases for doing so. </p>
+                <div class="spanner-10"></div>
+                <p class="text-gray-700">These legal bases depend on the services you use and how you use them, meaning we collect and use your information only where: </p>
+                <ul class="mb-2">
+                    <li><p class="text-gray-700 m-1">it’s necessary for the performance of a contract to which you are a party or to take steps at your request before entering into such a contract (for example, when we provide a service you request from us); </p></li>
+                    <li><p class="text-gray-700 m-1">it satisfies a legitimate interest (which is not overridden by your data protection interests), such as for research and development, to market and promote our services, and to protect our legal rights and interests; </p></li>
+                    <li><p class="text-gray-700 m-1">you give us consent to do so for a specific purpose (for example, you might consent to us sending you our newsletter); or </p></li>
+                    <li><p class="text-gray-700 m-1">we need to process your data to comply with a legal obligation. </p></li>
+                </ul>
+                <p class="text-gray-700">Where you consent to our use of information about you for a specific purpose, you have the right to change your mind at any time (but this will not affect any processing that has already taken place). </p>
+                <p class="text-gray-700">We don’t keep personal information for longer than is necessary. While we retain this information, we will protect it within commercially acceptable means to prevent loss and theft, as well as unauthorized access, disclosure, copying, use or modification. That said, we advise that no method of electronic transmission or storage is 100% secure and cannot guarantee absolute data security. If necessary, we may retain your personal information for our compliance with a legal obligation or in order to protect your vital interests or the vital interests of another natural person. </p>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>3. Collection and use of information </i></h4>
+                <p class="text-gray-700">We may collect, hold, use and disclose information for the following purposes and personal information will not be further processed in a manner that is incompatible with these purposes: </p>
+                <ul class="mb-2">
+                    <li><p class="text-gray-700 m-1">to enable you to customize or personalize your experience of our customer portal; </p></li>
+                    <li><p class="text-gray-700 m-1">to enable you to access and use our customer portal, associated applications and associated social media platforms; </p></li>
+                    <li><p class="text-gray-700 m-1">to contact and communicate with you; </p></li>
+                    <li><p class="text-gray-700 m-1">for internal record keeping and administrative purposes; </p></li>
+                    <li><p class="text-gray-700 m-1">for analytics, market research and business development, including to operate and improve our customer portal, associated applications and associated social media platforms; </p></li>
+                    <li><p class="text-gray-700 m-1">to run competitions and/or offer additional benefits to you; </p></li>
+                    <li><p class="text-gray-700 m-1">for advertising and marketing, including to send you promotional information about our products and services and information about third parties that we consider may be of interest to you; </p></li>
+                    <li><p class="text-gray-700 m-1">to comply with our legal obligations and resolve any disputes that we may have; and </p></li>
+                    <li><p class="text-gray-700 m-1">to consider your employment application. </p></li>
+                </ul>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>4. Disclosure of personal information to third parties </i></h4>
+                <p class="text-gray-700">We may disclose personal information to: </p>
+                <ul class="mb-2">
+                    <li><p class="text-gray-700 m-1">third party service providers for the purpose of enabling them to provide their services, including (without limitation) IT service providers, data storage, web-hosting and server providers, maintenance or problem-solving providers, marketing or advertising providers, professional advisors and payment systems operators; </p></li>
+                    <li><p class="text-gray-700 m-1">our employees, contractors and/or related entities; </p></li>
+                    <li><p class="text-gray-700 m-1">sponsors or promoters of any competition we run; </p></li>
+                    <li><p class="text-gray-700 m-1">credit reporting agencies, courts, tribunals and regulatory authorities, in the event you fail to pay for goods or services we have provided to you; </p></li>
+                    <li><p class="text-gray-700 m-1">courts, tribunals, regulatory authorities and law enforcement officers, as required by law, in connection with any actual or prospective legal proceedings, or in order to establish, exercise or defend our legal rights; </p></li>
+                    <li><p class="text-gray-700 m-1">third parties, including agents or sub-contractors, who assist us in providing information, products, services or direct marketing to you; and </p></li>
+                    <li><p class="text-gray-700 m-1">third parties to collect and process data. </p></li>
+                </ul>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>5. Your rights and controlling your personal information </i></h4>
+                <p class="text-gray-700"><strong>Choice and consent:</strong> By providing personal information to us, you consent to us collecting, holding, using and disclosing your personal information in accordance with this privacy policy. If you are under 16 years of age, you must have, and warrant to the extent permitted by law to us, that you have your parent or legal guardian’s permission to access and use the customer portal and they (your parents or guardian) have consented to you providing us with your personal information. You do not have to provide personal information to us, however, if you do not, it may affect your use of this customer portal or the products and/or services offered on or through it.</p>
+                <p class="text-gray-700"><strong>Information from third parties:</strong>  If we receive personal information about you from a third party, we will protect it as set out in this privacy policy. If you are a third party providing personal information about somebody else, you represent and warrant that you have such person’s consent to provide the personal information to us.</p>
+                <p class="text-gray-700"><strong>Restrict:</strong> You may choose to restrict the collection or use of your personal information. If you have previously agreed to us using your personal information for direct marketing purposes, you may change your mind at any time by contacting us using the details below. If you ask us to restrict or limit how we process your personal information, we will let you know how the restriction affects your use of our customer portal or products and services.</p>
+                <p class="text-gray-700"><strong>Access and data portability:</strong> You may request details of the personal information that we hold about you. You may request a copy of the personal information we hold about you. Where possible, we will provide this information in CSV format or other easily readable machine format. You may request that we erase the personal information we hold about you at any time. You may also request that we transfer this personal information to another third party.</p>
+                <p class="text-gray-700"><strong>Correction:</strong> If you believe that any information, we hold about you is inaccurate, out of date, incomplete, irrelevant or misleading, please contact us using the details below. We will take reasonable steps to correct any information found to be inaccurate, incomplete, misleading or out of date.</p>
+                <p class="text-gray-700"><strong>Notification of data breaches:</strong> We will comply laws applicable to us in respect of any data breach.</p>
+                <p class="text-gray-700"><strong>Complaints:</strong> If you believe that we have breached a relevant data protection law and wish to make a complaint, please contact us using the details below and provide us with full details of the alleged breach. We will promptly investigate your complaint and respond to you, in writing, setting out the outcome of our investigation and the steps we will take to deal with your complaint. You also may the right to contact a regulatory body or data protection authority in relation to your complaint.</p>
+                <p class="text-gray-700"><strong>Unsubscribe:</strong> To unsubscribe from our e-mail database or opt-out of communications (including marketing communications), please contact us using the details below or opt-out using the opt-out facilities provided in the communication.</p>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>6. Cookies </i></h4>
+                <p class="text-gray-700">We use “cookies” to collect information about you and your activity across our site. A cookie is a small piece of data that our customer portal stores on your computer, and accesses each time you visit, so we can understand how you use our site. This helps us serve you content based on preferences you have specified. Please refer to our Cookie Policy for more information. </p>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>7. Business transfers </i></h4>
+                <p class="text-gray-700">If we or our assets are acquired, or in the unlikely event that we go out of business or enter bankruptcy, we would include data among the assets transferred to any parties who acquire us. You acknowledge that such transfers may occur, and that any parties who acquire us may continue to use your personal information according to this policy. </p>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>8. Limits of our policy </i></h4>
+                <p class="text-gray-700">Our customer portal may link to external sites that are not operated by us. Please be aware that we have no control over the content and policies of those sites and cannot accept responsibility or liability for their respective privacy practices. </p>
+
+                <div class="spanner-10"></div>
+
+                <h4 class="text-gray-700"><i>9. Changes to this policy </i></h4>
+                <p class="text-gray-700">At our discretion, we may change our privacy policy to reflect current acceptable practices. We will take reasonable steps to let users know about changes via our customer portal. Your continued use of this site after any changes to this policy will be regarded as acceptance of our practices around privacy and personal information. </p>
+                <p class="text-gray-700">If we make a significant change to this privacy policy, for example changing a lawful basis on which we process your personal information, we will ask you to re-consent to the amended privacy policy. </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade p-0" id="intermentGuidelines" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true" style="text-align:left !important">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="m-0 text-custom-success pull-left"><i class="fa fa-cross"></i> Interment Policy</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-gray-700">1. The Purchaser must notify Forest Lake at least Seventy-Two (72) hours prior to any scheduled interment. Prior to any such interment, the Total Contract Price for the purchase of interment rights under the Purchase Agreement of Interment Rights as well as the necessary interment fee must have been fully paid, otherwise interment shall not be allowed. The Company reserves the right to reschedule, postpone, delay or deny interment depending on capacity to inter or availability of personnel and equipment.</p>
+                <p class="text-gray-700">2.	Required documents / permits shall be submitted at least Forty-Eight (48) hours before any interment services are rendered.</p>
+                <p class="text-gray-700">3. Burial Permit/Tax required by law shall be for the account and responsibility of the Purchaser. In no case shall interment be allowed without the necessary burial permit. (No Burial Permit - No Interment).</p>
+                <p class="text-gray-700">4. As provided in item 1, the Total Contract Price in interment rights on Lawn lots and Mausoleum lots must be fully paid before interment will be scheduled.</p>
+                <p class="text-gray-700">5. Change of interment schedule and cancellation of interment upon the request of the Purchaser shall be subject to applicable fees as determined by Forest Lake.</p>
+                <p class="text-gray-700">6.	Interment services shall be rendered solely and exclusively by Forest Lake and/or its authorized contractor.</p>
+                <p class="text-gray-700">7. Marking lines through edging of the grass or placement of stones, pebbles and plastic on any side of the lot shall not be allowed.</p>
+                <p class="text-gray-700">8.	Interment fee shall vary in amount depending on the nature of interment services to be rendered.</p>
+                <p class="text-gray-700">9. Cost of additional service and logistics on top of the basic interment setup shall be charged to the Purchaser.</p>
+                <p class="text-gray-700">10. All interments shall be permanent, however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by the Company; provided, that all costs and expenses for any such transfer done upon request of the Purchaser shall be for the account of the Purchaser.</p>
+                <p class="text-gray-700">11. There will be no interment services on January 1, Maundy Thursday, Good Friday, Black Saturday, October 31, November 1, 2, December 24, 25, 26, and 31.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade p-0" id="lawnLotGuidelines" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true" style="text-align:left !important">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="m-0 text-custom-success pull-left"><i class="fa fa-map"></i> Lawn Lot Guidelines</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-gray-700">1. Each lawn lot has a double full interment capacity. Each lot can be used in any of the following ways:</p>
+                <p class="text-gray-700 ml-4">a. Two (2) full interments and a maximum four (4) sets of remains;</p>
+                <p class="text-gray-700 ml-4">b. One (1) full interment and a maximum of five (5) sets of remains; or</p>
+                <p class="text-gray-700 ml-4">c. Maximum of six (6) sets of remains.</p>
+                <p class="text-gray-700 ml-4 font-italic">Remains can be bones or ashes placed inside an urn or appropriate memorial receptacle.</p>
+                <p class="text-gray-700">2. Only underground interment is allowed with only one (1) flat marble marker with outside dimension of 15"x24" and 3" thick in size per lot installed flush on the ground or at least one (1) inch below the grass level. Lawn lot dimensions are 1m width x 2.5m length.</p>
+                <p class="text-gray-700">3. Metal lettering or any protruding materials is strictly prohibited from the surface of the marble marker shall be allowed to protect the marker and lawn mower from being damaged when trimming the green.</p>
+                <p class="text-gray-700">4. Lawn lots can be used for new interments or for transfer of remains from other cemeteries. All interments are permanent, however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by Forest Lake; provided, that any and all costs and expenses in connection with such transfer shall be for the account of the Purchaser.</p>
+                <p class="text-gray-700">5. Opening of vault shall not be permitted unless required by law or any government authority by virtue of a court order within a period of 5 years from interment. After Five (5) years, opening of a vault shall be allowed under such conditions as shall approved by Forest Lake.</p>
+                <p class="text-gray-700">6. Ornamental plants or trees shall not be allowed on any lot, except those planted by Forest Lake.</p>
+                <p class="text-gray-700">8. Only one (1) flower vase or two (2) small candleholders made of clay are allowed in the gravesite/lot. Forest Lake has the right to remove any items on the lot either for maintenance purposes or if it does not confirm to its maintenance standards.</p>
+                <p class="text-gray-700">9. Maintenance and replacement of worn out and/or damaged marble marker shall be for the account of the Purchaser.</p>
+                <p class="text-gray-700">10. Purchasers who purchase interment rights over several lots at one time have the option to be issued one Certificate of Interment Rights under one name or several Certificates under different names. All interment rights in lawn lots are assignable and transferrable upon Purchaser's request; subject to such transfer fees as may be imposed by Forest Lake and provided that any and all costs and expenses in connection with such transfer shall be for the account of the Purchaser.</p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade p-0" id="legacyEstateGuidelines" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true" style="text-align:left !important">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="m-0 text-custom-success pull-left"><i class="fa fa-map"></i> Legacy/Estate Guidelines</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-gray-700"> 1. Construction of mausoleum must be commenced and finished within twelve (12) months from the first interment.</p>
+                <p class="text-gray-700">2. Mausoleum should not exceed a maximum height of five (5) meters measured from the existing road level fronting the mausoleum. The location of such mausoleum should occupy the area specified in the map designed and approved by Forest Lake. Mausoleum should be located within the boundaries of the buildable area of the block subject to the easements hereinunder stipulated. Mausoleum lots have the following dimensions:</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Estate Lots</th>
+                                <th></th>
+                                <th>Legacy Lots</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>9-Lotter</td>
+                                <td>3m x 7.50mm</td>
+                                <td>18-Lotter</td>
+                                <td>6m x 7.50mm	</td>
+                            </tr>
+                            <tr>
+                                <td>12-Lotter</td>
+                                <td>4m x 7.50mm	</td>
+                                <td>24-Lotter</td>
+                                <td>8m x 7.50mm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="text-gray-700">3. In case the Purchaser acquires interment rights over two or more adjacent Estate Lots or Legacy Lots and decides to build only one structure, the easements shall apply to the outer boundaries of the combined adjacent lots.</p>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="align-middle">Mausoleum</th>
+                                <th rowspan="2" class="align-middle"># of Lots</th>
+                                <th colspan="3">Setbacks (in meters)</th>
+                                <th rowspan="2" class="align-middle">Height (in meters)</th>
+                            </tr>
+                            <tr>
+                                <th>Front</th>
+                                <th>Side</th>
+                                <th>Back</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2" class="font-weight-bold align-middle">Estate Lots</td>
+                                <td>12 Lots</td>
+                                <td>1.0</td>
+                                <td>0.5</td>
+                                <td>0</td>
+                                <td>5.0</td>
+                            </tr>
+                            <tr>
+                                <td>15 Lots</td>
+                                <td>1.0</td>
+                                <td>0.5</td>
+                                <td>0</td>
+                                <td>5.0</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2" class="font-weight-bold align-middle">Legacy Lots</td>
+                                <td>18 Lots</td>
+                                <td>1.0</td>
+                                <td>0.5</td>
+                                <td>0</td>
+                                <td>5.0</td>
+                            </tr>
+                            <tr>
+                                <td>24 Lots</td>
+                                <td>1.0</td>
+                                <td>0.5</td>
+                                <td>0</td>
+                                <td>5.0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-gray-700">4. Grass shall be maintained on the easements. Concrete pavement, walkways and the like are also allowed on the easement area. The easement area shall be maintained by the Purchaser from the time the first interment is made.</p>
+                <p class="text-gray-700">5. The mausoleum, its firewalls or accent walls and the roof should observe the easement. As such, the outermost protrusion of the mausoleum shall be used as the basis for determining/measuring the easement.</p>
+                <p class="text-gray-700">6. All materials to be used for the construction of said mausoleum should be of permanent qualities either of pure concrete, hard stone, marble, bronze or granite. The Purchaser is prohibited from putting up other improvements and plantings not incorporated in the overall design and plan of the structure submitted by the Purchaser and approved by Forest Lake.</p>
+                <p class="text-gray-700">7. All architectural designs and construction plans must first be submitted to Forest Lake for approval. Required building and construction permits must be secured before any construction shall commence. Construction shall be allowed upon approval and payment of corresponding construction fees, bonds and deposits and receipt of Purchaser of corresponding Notice to Proceed Construction from Forest Lake. </p>
+                <p class="text-gray-700">8. Only subtle tones and color schemes shall be allowed in order to maintain the peaceful and serene environment/atmosphere of the area. Exterior finish shall be restricted to earth tones and should be specified in the architectural plans. Stained or brown tinted glass may be used for outer finishing. Transparent glass may be used for windows.</p>
+                <p class="text-gray-700">9.Only one (1) structure may be built in Estate Lots or Legacy Lots. Statues, accessory buildings and the like cannot be constructed on any memorial lot.</p>
+                <p class="text-gray-700">10.All mausoleums are required to have a flat rooftop design. Accents on the flat roof may be allowed subject to approval of Forest Lake. Structures and items on top of the roof are not allowed including plants, pots, antennae, fences and tents.</p>
+                <p class="text-gray-700">11.Legacy/Estate lots can be used for new interments or for transfer of remains. All interments are permanent, however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by Forest Lake; provided, that any and all costs and expenses in connection with such transfer shall be for the account of the Purchaser.</p>
+                <p class="text-gray-700">12.Only above ground interment shall be allowed. The Purchaser shall be allowed to construct crypts within the buildable area for bone or ash interments. The design and other specification of said crypt must be submitted to Forest Lake for its prior approval.</p>
+                <p class="text-gray-700">13.Ornamental plants or trees other than the ones planted by Forest Lake shall not be allowed on the easement.</p>
+                <p class="text-gray-700">14.Mausoleums are indivisible which means only a single Certificate of Interment Rights shall be issued per block.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Info");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Info_Img").src = "/Content/Images/icons/client-portal/info-2.png";
+        });
+    </script>
+}

@@ -1,0 +1,128 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Statement Of Account Payment Approval";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="statementOfAccountApprovalModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <div class="float-left">
+                <h5 class="m-0 float-left">
+                    Statement Of Account Payment Approval
+                </h5>
+            </div>
+            <div class="float-right">
+                @*<button class="btn btn-primary" v-on:click="CheckLotApprovalExpiredTransactions"><i class="fa fa-edit"></i> Check Lot Approval Expired Transactions</button>*@
+            </div>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="pull-right mb-2">
+                <div class="row">
+                    <div class="col">
+                        <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetList"></search-input>
+                    </div>
+                </div>
+            </div>
+            <div class="pull-left mb-2">
+                <div class="row">
+                    <div class="col">
+                        <div class="input-group" style="width:200px !important">
+                            <select class="form-control mr-2" style="border-radius: 5px;" v-model="ProjectCode" v-on:change="ChangeProject">
+                                <option v-for="item in Projects" v-bind:value="item.Value">
+                                    {{ item.Text }}
+                                </option>
+                            </select>
+                            <row-selector style="border-radius: 5px" v-model="TableFilterModel.NumberOfRows"></row-selector>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive mb-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Reference No.</th>
+                            <th>Purchase Agreement No</th>
+                            <th>Amount</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in ApprovalList" v-if="ApprovalList.length > 0">
+                            <td data-label="Reference No."> {{ item.ReferenceNo }} </td>
+                            <td data-label="Purchase Agreement No"> {{ item.PurchaseAgreementNumber }} </td>
+                            <td data-label="Amount"> ₱{{ item.Amount }} </td>
+                            <td data-label="Actions" class="no-break" align="center">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-success p-3" v-on:click="Approve(item.ReferenceNo)"><i class="fas fa-check-circle"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">APPROVE</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-danger p-3" v-on:click="SetCancelled(item.ReferenceNo)" data-toggle="modal" data-target="#cancelledModal"><i class="fas fa-times-circle"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">CANCEL</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="ApprovalList.length == 0">
+                            <td class="text-center" colspan="4">
+                                No record/s found.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="cancelledModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title m-0 text-primary font-weight-bold">MyForestLake Notification</h5>
+                </div>
+                <div class="modal-body">
+                    <label>Are you sure do you want to cancel this statement of account payment?</label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" v-on:click="Cancel"><i class="fa fa-check"></i> Yes</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal"><i class="fa fa-times"></i> No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#approvals").addClass("active");
+            $("#statementOfAccountMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Approvals");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/StatementOfAccountPaymentApproval.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/StatementOfAccountPaymentApproval.js"></script>
+
+        }
+    }
+}

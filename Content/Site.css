@@ -1,0 +1,68 @@
+﻿/*body {
+    padding-top: 50px;
+    padding-bottom: 20px;
+}*/
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+/*input,
+select,
+textarea {
+    max-width: 280px;
+}*/
+
+
+.bg-cream {
+    background-color: #f9fcf1 !important;
+}
+
+.bg-gold {
+    background-color: #c8b12f !important;
+}
+
+.bg-modified-green {
+    background-color: #006b41 !important;
+}
+
+.insideHeader {
+    background: #f9ffe9;
+    margin: 0 auto !important;
+    padding: 15px 0;
+    border-top: 1px solid #006b41;
+}
+
+.left {
+    float: left;
+}
+
+.no-margin {
+    margin: 0;
+}
+
+.loginForm {
+    padding-top: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 10px;
+    margin-top: 50px;
+}
+
+.signUpHeader {
+    background-color: #006b41;
+    font-weight: bold;
+    color: #fff;
+    padding: 12px;
+    border-left: 20px solid #c8b12f;
+}

@@ -1,0 +1,61 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "MyProfile";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+<div id="AdministrationProfile">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="m-0 font-weight-bold text-primary">My Profile</h5>
+        </div>
+        <div class="card-body">
+            <div class="profile-header"><strong>Personal Information</strong></div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <input type="text" id="user-id" value="@AdminWebAuthObject.AdministrationAuthenticatedUser.UI" v-model="Id" hidden />
+                    <label class="pull-left m-0 mt-2">First Name</label>
+                    <input type="text" class="form-control form__validate--focused" placeholder="First Name" v-model="FirstName" required/>
+                </div>
+                <div class="col-lg-4">
+                    <label class="pull-left m-0 mt-2">Middle Name</label>
+                    <input type="text" class="form-control form__validate--focused" placeholder="Middle Name" v-model="MiddleName" required />
+                </div>
+                <div class="col-lg-4">
+                    <label class="pull-left m-0 mt-2">Last Name</label>
+                    <input type="text" class="form-control form__validate--focused" placeholder="Last Name" v-model="LastName" required />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <label class="pull-left m-0 mt-2">Email Address</label>
+                    <input type="text" class="form-control form__validate--focused" placeholder="Email Address" v-model="EmailAddress" required />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <label class="pull-left m-0 mt-2">Username</label>
+                    <input type="text" class="form-control form__validate--focused" placeholder="Username" v-model="Username" required />
+                </div>
+                <div class="col-lg-6">
+                    <label class="pull-left m-0 mt-2">Password</label>
+                    <input type="password" class="form-control form__validate--focused" placeholder="Password" v-model="PasswordHash" required />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary pull-right mt-3" v-on:click="Save(Id)"><i class="fa fa-save"></i> Save</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AdministrationProfileViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AdministrationProfileViewModel.js"></script>
+
+        }
+    }
+}

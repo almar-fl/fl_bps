@@ -1,0 +1,183 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "My Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var projectCodes = ViewBag.ProjectCodes;
+}
+
+
+<!-- DataTales Example -->
+<div id="accountInfoModel">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="m-0 font-weight-bold text-primary">Personal Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="mr-2 font-weight-bold">Name:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label v-cloak>{{PersonalInfo.FirstName}} {{PersonalInfo.MiddleName}} {{PersonalInfo.LastName}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-3">
+                            <label class="font-weight-bold">Email Address:</label>
+                        </div>
+                        <div class="col-lg-9">
+                            <label v-cloak>{{PersonalInfo.EmailAddress}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label class="mr-2 font-weight-bold">Mobile:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <label v-cloak>{{PersonalInfo.MobileNo}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h5 class="m-0 font-weight-bold text-primary">Account Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-auto mr-auto">
+                    <div class="mb-2">
+                        <div class="input-group">
+                            <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-auto ml-auto">
+                    <div class="mb-2 mv-search">
+                        <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetInfo"></search-input>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Contract No.</th>
+                            <th class="text-center">Lot Description</th>
+                            <th class="text-center">Project</th>
+                            <th class="text-center">Due Amount</th>
+                            <th class="text-center">Due Date</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody class=" text-nowrap">
+                        <tr v-for="item in AccountInformations">
+                            <td><a href="javascript:void(0)" data-toggle="modal" v-on:click="ViewMap(item)">{{ item.PurchaseAgreementNumber }}</a></td>
+                            <td>
+                                Phase: <b>{{ item.PhaseDescription }}</b> <br />
+                                Sector: <b>{{ item.SectorDescription }} </b> <br />
+                                Block: <b>{{ item.BlockDescription }}</b> <br />
+                                Class: <b>{{ item.LotClassDescription }}</b> <br />
+                                Lot Number: <b>{{ item.LotNumber }}</b>
+                            </td>
+                            <td>{{ item.Location }}</td>
+                            <td class="text-right">₱ {{ item.AmountFormatted }}</td>
+                            <td>{{ item.DueDateFormatted }}</td>
+                            <td class="text-center">{{ item.Status }}</td>
+                            <td class="text-center">
+                                <p>
+                                    <button v-show="item.Amount > 0 && item.Status != '-'" v-on:click="OpenSOA(item)" class="btn btn-primary"><img src="~/Content/Images/view.png" width="40"></button>
+                                    <button v-if="item.Amount > 0 && item.Status == 'Unpaid'" v-on:click="PaySOA(item)" class="btn btn-success"><img src="~/Content/Images/pay.png" width="40"></button>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr v-if="AccountInformations.length == 0">
+                            <td colspan="7" class="text-center">No record was found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @Html.Partial("_AsiaPay")
+
+    <!-- View Map Modal-->
+    <div class="modal fade" id="view_map" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col">
+                            <h5 class="modal-title pull-left" id="exampleModalLabel">Lot Location</h5>
+                        </div>
+                        <div class="col">
+                            <button class="close pull-right" type="button" data-dismiss="modal" aria-label="Close">
+                                <i class="fa fa-times text-red"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <img :src="PhaseSectorLegendPath" width="300" />
+                        </div>
+                        @*<div class="col-lg-6">
+                                <img id="mapImage" :src="ImagePath" width="300" />
+                            </div>*@
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var userPC = '@projectCodes';
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AccountInformationViewModel.min.js">
+
+            </script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AccountInformationViewModel.js">
+
+            </script>
+
+        }
+    }
+}

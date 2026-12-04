@@ -1,0 +1,303 @@
+.disabled {
+	pointer-events: none !important;
+}
+.my-lots {
+	height: 100vh;
+	background-color: #fff;
+	font-family: 'Rubik';
+}
+.my-lots .page-title, .modal .page-title {
+	text-align: center;
+	font-family: 'Rubik';
+	color: #000;
+}
+.my-lots .content {
+	width: 40%;
+	min-height: 90%;
+	margin: auto;
+	padding-bottom: 1.5rem;
+}
+.my-lots .searchContainer {
+	display: inline-flex;
+	flex: 1 1 300px;
+	position: relative;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	overflow: hidden;
+	margin-top: 20px;
+	width: 100%;
+	height: 53px;
+	border-radius: 50px;
+	background-color: #f8f8f8;
+	border: 0;
+}
+.my-lots .backImg {
+	position: absolute;
+    left: 24px;
+    bottom: 20px;
+    all: unset;
+    cursor: pointer;
+    padding: 0 28px;
+}
+.my-lots .searchBox {
+	border: 0;
+	flex: 1;
+	background-color: #f8f8f8;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+	box-shadow: none;
+	outline: none;
+}
+.my-lots .searchButton {
+	all: unset;
+	background-color: #f8f8f8;
+	border: 0;
+	padding: 0.5rem;
+	width: 75px;
+	text-align: center;
+	cursor: pointer;
+}
+.filter-section {
+    margin: 30px 0;
+}
+.filter-section label {
+	color: #515151;
+	font-size: 14px;
+	margin-bottom: 0;
+	margin-right: 10px;
+}
+.filter-section button {
+	margin-right: 4px;
+	font-size: 14px;
+	border: 1.5px solid #D1D5DBE5;
+	border-radius: 50px;
+	background-color: #fff;
+	color: #515151;
+}
+.filter-section button:focus {
+	border-color: #00673D;
+	color: #00673D;
+	outline: none;
+	box-shadow: none;
+}
+.my-lots-item .card {
+	border: 1px solid #E4E4E4;
+	margin-bottom: 15px;
+	border-radius: 6px;
+	padding: 1rem;
+}
+.my-lots-item .card h2 {
+	color: #00673D;
+}
+.my-lots-item .card .lot-code {
+	font-size: 18px;
+    font-weight: 400;
+    color: #adb3bc;
+}
+.my-lots-item .card label, .modal label {
+	font-size: 14px;
+	color: #737373;
+	font-weight: 400;
+	margin: 0;
+}
+.my-lots-item .card p, .modal p {
+	margin-bottom: 0;
+	color: #000;
+	font-weight: 400;
+	font-size: 16px;
+}
+.my-lots-item .card .lot-details, .modal .lot-details {
+	margin: 20px 0;
+    background-color: #F8F8F8;
+    border-radius: 6px;
+    padding: 0.75rem 0;
+}
+.my-lots-item .card .lot-details p, .modal .lot-details p {
+	font-size: 18px;
+    font-weight: 400;
+    color: #000;
+    margin-bottom: 0;
+    margin-left: 4px;
+    display: inline-block;
+}
+.my-lots-item .card .overdue, .my-lots-item .card .paid, .my-lots-item .card .posted {
+	font-size: 12px;
+    color: #fff;
+    background-color: #ED3C3C;
+    border-radius: 50px;
+    padding: 4px;
+    width: 90px;
+    text-align: center;
+}
+.my-lots-item .card .paid {
+	background-color: #AEDF9F;
+	color: #fff;
+}
+.my-lots-item .card .posted {
+	background-color: #737373;
+	color: #fff;
+}
+.my-lots-item .button-wrap {
+	display: flex;
+	justify-content: space-between;
+}
+.my-lots-item .card .pay-button {
+	width: 30%;
+	height: 46px;
+	border-radius: 6px;
+	border: 2px solid #006a40;
+	color: #fff;
+	background-color: #006a40;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+	.my-lots-item .card .pay-button:hover {
+		width: 30%;
+		height: 46px;
+		border-radius: 6px;
+		border: 2px solid #006a40;
+		color: #006a40;
+		background-color: #fff;
+	}
+
+.my-lots-item .card .soa-button {
+	width: 30%;
+	height: 46px;
+	border-radius: 6px;
+	border: 2px solid #c8b12f;
+	color: #fff;
+	background-color: #c8b12f;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+	.my-lots-item .card .soa-button:hover {
+		width: 30%;
+		height: 46px;
+		border-radius: 6px;
+		border: 2px solid #c8b12f;
+		color: #c8b12f;
+		background-color: #fff;
+	}
+
+.my-lots-item .card .more-button {
+	width: 30%;
+	height: 46px;
+	border-radius: 6px;
+	border: 2px solid #737373;
+	color: #fff;
+	background-color: #737373;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+	.my-lots-item .card .more-button:hover {
+		width: 30%;
+		height: 46px;
+		border-radius: 6px;
+		border: 2px solid #737373;
+		color: #737373;
+		background-color: #fff;
+	}
+
+.my-lots-item .card .pay-now {
+	height: 46px;
+	width: 49.3%;
+	border-radius: 6px;
+	border: 2px solid #00673D;
+	color: #fff;
+	background-color: #00673D;
+}
+.my-lots .card .due-in {
+	color: #B9B900;
+    font-weight: 500;
+    font-size: 14px;
+}
+.border-bottom {
+	border-bottom: 1px solid #dee2e6 !important;
+    padding: 8px 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+.modal-content {
+	border: 0;
+	height: 100vh;
+	position: relative;
+}
+.modal-body {
+	height: 100vh;
+    overflow: auto;
+    padding: 4rem 0 0 0;
+}
+.modal-dialog {
+    max-width: 100%;
+    margin: 0;
+    height: 100vh;
+    font-family: 'Rubik' !important;
+}
+.modal .prev-step {
+	background: none;
+    opacity: 1 !important;
+    position: fixed;
+    top: 40px;
+    left: 60px;
+    outline: none !important;
+    border: none !important;
+    z-index: 2;
+    cursor: pointer;
+}
+.modal .content {
+	width: 35%;
+    margin: 60px auto;
+    min-height: 70%;
+}
+.modal #lotDetailsTab {
+	border: 0;
+	margin-top: 50px;
+}
+.modal #lotDetailsTab a {
+    font-size: 16px;
+    font-weight: 400;
+    border: 0;
+    color: #ADB3BC;
+    padding: 4px 8px;
+  	margin-right: 10px;
+}
+.modal #lotDetailsTab .active {
+    color: #00673D;
+    border-bottom: 2px solid #00673D;
+}
+.modal .tab-pane .download-btn {
+	color: #00673D;
+	background-color: #fff;
+}
+.modal .overlay-wrapper {
+	background-color: #f8f8f8;
+    border-top: 1px solid #e4e4e4;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 60px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+.modal .overlay-wrapper .pay-now,
+.modal .overlay-wrapper .download-soa {
+	width: 227px;
+	height: 55px;
+	font-size: 18px;
+	color: #fff;
+	background-color: #00673D;
+	border: 2px solid #00673D;
+	border-radius: 6px;
+}
+.modal .overlay-wrapper .download-soa {
+	width: auto;
+	background-color: #fff;
+	color: #00673D;
+	margin-right: 10px;
+}
+.modal #soa-tab .note-soa {
+	color: #B9B900;
+	margin: 10px 0;
+}

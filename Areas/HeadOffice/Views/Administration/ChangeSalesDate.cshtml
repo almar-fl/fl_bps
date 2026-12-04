@@ -1,0 +1,70 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "ChangeSalesDate";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="changeSalesDateModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                <i class="fa fa-calendar-alt"></i> Change Sales Date
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div v-cloak v-show="ResultMessage.Message != ''" class="alert alert-dismissible notify" v-bind:class="{ 'alert-success' : ResultMessage.IsSuccessful, 'alert-danger' : !ResultMessage.IsSuccessful }" id="notify">
+                <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong>{{ ResultMessage.Message }}</strong>
+            </div>
+            <div class="row mb-3">
+                <div class="col-lg-4">
+                    <select class="form-control" v-model="ProjectCode" v-on:change="ChangeProject">
+                        <option v-for="item in Projects" v-if="item.Value != '-'" :value="item.Value">
+                            {{ item.Value }} - {{ item.Text }}
+                        </option>
+                    </select>
+                    <span class="text-danger" v-cloak>{{ ErrorModel.ProjectCode }}</span>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" class="form-control" v-model="PurchaseAgreementNumber" placeholder="Enter Purchase Agreement Number here..." />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.PurchaseAgreementNumber }}</span>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" class="form-control date" id="SalesDate" maxlength="10" placeholder="Select your preferred date..." />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.SalesDate }}</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12" align="right">
+                    <button class="btn btn-success" v-on:click="SaveSalesDate"><i class="fa fa-save"></i> Save Sales Date</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#adminTools").addClass("active");
+            $("#changeSalesDateMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Admin Tools");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/ChangeSalesDateViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/ChangeSalesDateViewModel.js"></script>
+
+        }
+    }
+}
+

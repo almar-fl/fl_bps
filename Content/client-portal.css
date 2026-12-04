@@ -1,0 +1,1768 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+[v-cloak] {
+	display: none !important;
+}
+html {
+	scroll-behavior: smooth!important;
+}
+
+@font-face {
+	font-family: "Marble Edwardian Cursive";
+	src: url("fonts/EdwardianScriptITC.ttf");
+}
+
+@font-face {
+	font-family: "Marble Calibri";
+	src: url("fonts/Calibri Regular.ttf");
+}
+
+@font-face {
+	font-family: "Marble Calibri Bold";
+	src: url("fonts/Calibri Bold.TTF");
+}
+.sidenav {
+	position: fixed;
+    height: 100vh;
+    background-color: #f9f9f9;
+    width: 109px;
+    border-right: 1px solid #F3F3F3;
+    box-shadow: 4px 0px rgb(236 236 236 / 20%);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+	z-index: 1000;
+}
+
+.sidenav .logo {
+	width: 100%;
+} 
+
+.sidenav ul {
+	list-style: none;
+	padding: 0;
+	margin-top: 20px;
+	position: relative;    
+	height: 100%;
+}
+
+.sidenav ul li {
+	margin-bottom: 40px;
+}
+
+.sidenav ul li a {
+	font-family: 'Rubik';
+	font-size: 12px;
+	font-weight: 400;
+	color: #515151;
+	text-decoration: none !important;
+
+	display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.sidenav ul li a.active {
+	color: #00673D;
+	font-weight: 500;
+}
+
+.sidenav ul img {
+	margin-bottom: 10px;
+}
+
+.sidenav ul .info-tooltip {
+	width: 14px;
+	height: 14px;
+	position: absolute;
+	right: -15px;
+	bottom: -6px;
+}
+
+.sidenav ul .bottom-links {
+	position: relative;
+    bottom: 0;
+}
+
+.dashboard {
+	background-color: #fff;
+    padding: 2.5rem;
+    padding-left: 10rem;
+    /*position: relative;*/
+    z-index: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.dashboard h1 {
+	font-family: 'Rubik';
+	font-size: 40px;
+	font-weight: 400;
+	color: #000;
+}
+
+.dashboard p {
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+}
+
+.dashboard img {
+	width: 135px;
+	height: 153px;
+	margin: 40px 0;
+}
+
+.dashboard .purchaselot-btn {
+	width: 321px;
+	height: 60px;
+	background-color: #00673D;
+	color: #fff;
+
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+}
+
+.dashboard .guidelines {
+	color: #00673D;
+	font-family: 'Rubik';
+	font-size: 20px;
+	margin-top: 40px;
+}
+
+.dashboard .profile-toggle-div {
+    position: absolute;
+    top: 30px;
+    right: 60px;
+	z-index: 99;
+}
+
+.dashboard .profile-toggle {
+	all: unset;
+	font-family: 'Rubik';
+	font-weight: 400;
+	font-size: 16px;
+	color: #00673D;
+	padding: 15px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.dashboard .profile-toggle:hover {
+	background-color: #f9f9f9;;
+}
+
+.dashboard .profile-toggle img {
+	width: 14px;
+	height: 9px;
+	margin: 0;
+	margin-left: 10px;
+}
+
+.modal {
+	/*background-color: #fff;*/
+	z-index: 99999 !important;
+}
+
+#purchaseLotModal .modal-dialog, #lotDetailsModal .modal-dialog, .regionParksModal .modal-dialog {
+	max-width: 100%;
+	margin: 0;
+}
+
+#purchaseLotModal .modal-content, #lotDetailsModal .modal-content, .regionParksModal .modal-content {
+	height: 100vh;
+	border-radius: 0;
+	border: 0;
+}
+
+#purchaseLotModal .modal-body {
+    padding: 3rem 6rem;
+}
+
+#purchaseLotModal .modal-body .close:focus, #lotDetailsModal .close:focus, .regionParksModal .close:focus,
+.regionParksModal .searchButton:focus, .regionParksModal .searchBox:focus, .prev-step:focus {
+    border: none;
+    outline: none;
+}
+
+#purchaseLotModal .modal-body h5, .regionParksModal .modal-body h5 {
+    font-family: 'Rubik';
+    font-size: 24px;
+    font-weight: 500;
+    color: #adb3bc;
+}
+
+.content {
+	width: 100%;
+	margin: 0 auto;
+	display: block;
+	justify-content: space-around;
+}
+
+#purchaseLotModal .modal-body{
+	width: 85%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+}
+
+#purchaseLotModal .modal-body .caption {
+	width: 35%;
+	height: 100%;
+	padding: 10rem 0;
+	display: inline-block;
+}
+
+#purchaseLotModal .modal-body .caption p {
+	font-family: 'Rubik';
+	font-size: 28px;
+	font-weight: 400;
+	margin-bottom: 0px;
+	color: #515151;
+}
+
+#purchaseLotModal .modal-body .caption h1 {
+	font-family: 'Rubik';
+	font-size: 40px;
+	font-weight: 400;
+	color: #00673d;
+}
+
+#purchaseLotModal .modal-body .map {
+	width: auto;
+    text-align: center;
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+}
+
+#purchaseLotModal .modal-body .ph-map {
+	width: 417px;
+	height: 800px;
+}
+
+#purchaseLotModal .modal-body .map button, .regionParksModal .luzon-parks {
+    height: 51px;
+    border: 2px solid #00673d;
+    border-radius: 8px;
+    background-color: #fff;
+
+    font-family: 'Rubik';
+    font-size: 16px;
+    font-weight: 500;
+    color: #00673D;
+}
+
+#purchaseLotModal .modal-body .map button span {
+	color: #000;
+}
+
+#purchaseLotModal .modal-body .map button img {
+	margin: 0 5px;
+}
+
+#purchaseLotModal .modal-body .map .luzon-btn {
+	position: absolute;
+	left: 45px;
+	top: 204px;
+}
+
+#purchaseLotModal .modal-body .map .visayas-btn {
+	position: absolute;
+    left: 155px;
+    top: 364px;
+}
+
+#purchaseLotModal .modal-body .map .mindanao-btn {
+	position: absolute;
+	left: 155px;
+	bottom: 200px;
+}
+
+#lotDetailsModal .modal-body {
+	padding: 0;
+}
+
+#lotDetailsModal footer {
+	background-color: #f8f8f8;
+	border-top: 1px solid #e4e4e4;
+	position: sticky;
+	bottom: 0;
+	width: 100%;
+	height: 104px;
+	display: flex;
+	justify-content: end;
+	align-items: center;
+	padding: 15px 60px ;
+}
+
+#lotDetailsModal footer p {
+	margin: 0;
+	font-family: 'Rubik';
+	font-size: 14px;
+	font-weight: 400;
+	color: #000;
+}
+
+#lotDetailsModal footer h1 {
+	margin: 0;
+	font-family: 'Rubik';
+	font-size: 30px;
+	font-weight: 500;
+	color: #c7b12c;
+}
+
+#lotDetailsModal footer .select-lot-btn {
+	width: 227px;
+    height: 55px;
+    font-family: 'Rubik';
+    font-size: 18px;
+    font-weight: 400;
+    color: #fff;
+    background-color: #00673D;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+#lotDetailsModal .modal-body .banner {
+	height: 650px;
+}
+
+#lotDetailsModal .modal-body .banner img, 
+#lotDetailsModal .modal-body .banner .carousel-inner,
+#lotDetailsModal .modal-body .banner .carousel-item {
+	width: 100% !important;
+	height: 100% !important;
+}
+
+#lotDetailsModal .modal-body .banner .img-count {
+	display: flex;
+	font-family: 'Rubik';
+	font-size: 16px;
+	font-weight: 500;
+	color: #fff;
+	position: absolute;
+	right: 10%;
+	bottom: 40px;
+	opacity: 1;
+}
+
+#lotDetailsModal .modal-body .banner .img-count img {
+	margin-right: 10px;
+	width: 25px !important;
+}
+
+
+/*#lotDetailsModal .modal-body .banner {
+	background-image: url('../images/banner-sample.png');
+	background-size: cover;
+	background-position: center;
+}*/
+
+#lotDetailsModal .modal-body .banner .rectangle {
+	position: absolute;
+	top: 0;
+	width: 100%;
+	height: 650px;
+	background: rgba(0, 0, 0, 0.36);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+#lotDetailsModal .modal-body .banner .rectangle h1 {
+	font-family: 'Rubik';
+	font-size: 40px;
+	font-weight: 400;
+    color: #fff;
+    text-align: center;
+}
+
+#lotDetailsModal .modal-body .detailsOf-lot {
+	display: flex;
+	justify-content: space-around;
+	padding: 2rem 15rem;
+}
+
+#lotDetailsModal .modal-body .detailsOf-lot p {
+	margin: 0;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+	color: #515151;
+}
+
+#lotDetailsModal .modal-body .line-brk {
+	width: 80%;
+	margin: 10px auto;
+	border-bottom: 1px solid #efefef;
+}
+
+
+#lotDetailsModal .modal-body .about-us {
+	padding: 20px 15vw;
+	padding-bottom: 60px;
+}
+
+#lotDetailsModal .modal-body .about-us h4 {
+	font-family: 'Playfair Display';
+	font-size: 36px;
+	font-weight: 500;
+	color: #000;
+	margin-bottom: 20px;
+}
+
+#lotDetailsModal .modal-body .about-us  p {
+	margin: 0;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+	color: #515151;
+	line-height: 32px;
+}
+
+#lotDetailsModal .modal-body .about-us h1 {
+	font-family: 'Playfair Display';
+    font-size: 48px;
+    font-weight: 400;
+    font-style: italic;
+    color: #00673d;
+    margin: 0;
+}
+
+#lotDetailsModal .modal-body .about-us ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+#lotDetailsModal .modal-body .about-us ul li {
+	font-family: 'Rubik';
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #515151;
+    margin-bottom: 10px;
+}
+
+#lotDetailsModal .modal-body .services-card {
+	width: 258px;
+    height: 220px;
+    border-radius: 8px;
+    background-color: #f8f8f8;
+    padding: 15px;
+    display: inline-block;
+    margin-right: 20px;
+}
+
+#lotDetailsModal .modal-body .services-card .border {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	height: 100%;
+	border-radius: 8px;
+	border: 1px solid #e5e5e5 !important;
+}
+
+#lotDetailsModal .modal-body .services-card img {
+	width: 49px;
+	height: 70px;
+}
+
+#lotDetailsModal .modal-body .services-card h5 {
+	font-family: 'Playfair Display';
+    font-size: 20px;
+    font-weight: 400;
+    margin-top: 15px;
+    color: #515151;
+}
+
+#lotDetailsModal .close {
+	position: absolute;
+	z-index: 99;
+	top: 60px;
+	right: 60px;
+	opacity: 1;
+}
+
+#lotDetailsModal .prev-step {
+	position: absolute;
+	z-index: 99;
+	top: 60px;
+	left: 60px;
+	opacity: 1;
+
+	padding: 0;
+    background-color: transparent;
+    border: 0;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+#lotDetailsModal .masonry-mbl {
+	display: none;
+}
+
+#lotDetailsModal .masonry-mbl article {
+	column-width: 8em;
+	column-gap: 0.75em;
+}
+
+#lotDetailsModal .masonry-mbl .img-card {
+	display: inline-block;
+	margin:  0.35rem;
+	width:  100%; 
+}
+
+.dashboard-logo {
+	display: none;
+}
+
+.regionParksModal .modal-body {
+	padding: 0;
+}
+
+.regionParksModal .modal-body .border {
+	padding: 20px 40px;
+    border-bottom: 1px solid #efefef !important;
+}
+
+.regionParksModal .searchContainer {
+	display: inline-flex;
+	flex: 1 1 300px;
+	position: relative;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	overflow: hidden;
+
+	margin-top: 20px;
+	width: 483px;
+	height: 53px;
+	border-radius: 50px;
+	background-color: #f8f8f8;
+	border: 0;
+}
+
+.regionParksModal .searchBox {
+	border: 0;
+	flex: 1;
+
+	background-color: #f8f8f8;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+
+}
+
+.regionParksModal .backImg {
+	position: absolute;
+	left: 24px;
+	bottom: 20px;
+	all: unset;
+	cursor: pointer;
+	padding: 0 28px;
+}
+
+.regionParksModal .searchButton {
+	all: unset;
+	background-color: #f8f8f8;
+	border: 0;
+	padding: 0.5rem;
+	width: 75px;
+	text-align: center;
+}
+
+.regionParksModal .modal-body .parks, .regionParksModal .modal-body .map-div {
+	width: 50%;
+}
+
+.regionParksModal .modal-body .parks {
+	padding: 20px 40px;
+}
+
+.regionParksModal .modal-body .parks p {
+	font-family: 'Rubik';
+	font-size: 16px;
+	font-weight: 500;
+	color: #000;
+}
+
+.regionParksModal .modal-body .parks .park-wrpr {
+	display: flex;
+	padding: 1.5rem 0;
+	border-bottom: 1px solid #efefef;
+}
+
+.regionParksModal .modal-body .parks .park-wrpr:hover, .pagination-div a:hover {
+	text-decoration: none !important;
+}
+
+
+.regionParksModal .modal-body .parks .park-wrpr img {
+	width: 222px;
+	height: 140px;
+	border-radius: .25rem;
+	margin-right: 15px;
+}
+
+.regionParksModal .modal-body .parks .park-wrpr .park-loc {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.regionParksModal .modal-body .parks .park-wrpr .distance {
+	margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    color: #adb3bc !important;
+}
+
+.regionParksModal .pagination-div {
+	margin-top: 40px;
+	text-align: center;
+}
+
+.regionParksModal .pagination-div a {
+	padding: 8px 14px;
+	font-family: 'Rubik';
+	font-size: 14px;
+	font-weight: 400;
+	color: #000;
+    margin: 0 4px;
+}
+
+.regionParksModal .pagination-div a.active {
+	color: #e5e5e5;
+	background-color: #515151;
+	border-radius: 2px;
+}
+
+.regionParksModal .pagination-div .mt-3 {
+	font-family: 'Rubik';
+	font-size: 12px;
+	font-weight: 400;
+	color: #515151;
+}
+
+.regionParksModal .modal-body .map-div {
+    background: url(../images/icons/client-portal/map.png);
+    background-size: 110%;
+    background-position-y: 20%;
+    background-position-x: 20%;
+    height: 745px;
+    position: relative;
+}
+
+#visayasParks .modal-body .map-div {
+	background-size: 140%;
+	background-position-y: 60%;
+	background-position-x: 100%;
+}
+
+#mindanaoParks .modal-body .map-div {
+	background-size: 100%;
+	background-position-y: 85%;
+}
+
+.regionParksModal .parks-btn {
+	font-family: 'Rubik';
+	font-size: 14px;
+	font-weight: 400;
+	color: #000;
+	border-radius: 40px;
+	height: auto;
+	border: 1px solid #00673D;
+	background-color: #fff;
+	padding: 3px 10px;
+}
+
+.regionParksModal .laguna {
+	position: absolute;
+	left: 424px;
+	top: 498px;
+}
+
+.regionParksModal .bulacan {
+	position: absolute;
+	left: 408px;
+    top: 449px;
+}
+
+.regionParksModal .bataan {
+	position: absolute;
+	left: 315px;
+    top: 460px;
+}
+
+.regionParksModal .albay {
+	position: absolute;
+	left: 630px;
+	top: 580px;
+}
+
+.regionParksModal .nueva-ecija {
+	position: absolute;
+	left: 362px;
+    top: 333px;
+}
+
+.regionParksModal .pangasinan {
+	position: absolute;
+	left: 253px;
+	top: 294px;
+}
+
+.regionParksModal .pampanga {
+	position: absolute;
+    left: 344px;
+    top: 418px;
+}
+
+.regionParksModal .tarlac {
+	position: absolute;
+	left: 338px;
+    top: 375px;
+}
+
+.regionParksModal .negros-occidental {
+	position: absolute;
+	left: 328px;
+	top: 440px;
+}
+
+.regionParksModal .iloilo {
+	position: absolute;
+	left: 346px;
+	top: 353px;
+}
+
+.regionParksModal .misamis-oriental {
+	position: absolute;
+	right: 100px;
+    top: 300px;
+}
+
+.regionParksModal .davao-del-sur {
+	position: absolute;
+	right: 84px;
+	bottom: 256px;
+}
+
+.regionParksModal .south-cotabato {
+	position: absolute;
+	right: 133px;
+	bottom: 192px;
+}
+
+.regionParksModal .zamboanga-del-sur {
+	position: absolute;
+	right: 292px;
+	bottom: 308px;
+}
+
+.regionParksModal .expand-btn, .regionParksModal .back-to-map-wrpr {
+	display: none;
+}
+
+
+.btn-custom-primary {
+	width: 100%;
+	border-radius: .25rem;
+	border: 2px solid #007bff;
+	color: #fff;
+	background-color: #007bff;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+
+	.btn-custom-primary:hover {
+		width: 100%;
+		border-radius: .25rem;
+		border: 2px solid #007bff;
+		color: #007bff;
+		background-color: #fff;
+	}
+
+.btn-custom-success {
+	width: 100%;
+	border-radius: .25rem;
+	border: 2px solid #006a40;
+	color: #fff;
+	background-color: #006a40;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+
+	.btn-custom-success:hover {
+		width: 100%;
+		border-radius: .25rem;
+		border: 2px solid #006a40;
+		color: #006a40;
+		background-color: #fff;
+	}
+
+.btn-custom-warning {
+	width: 100%;
+	border-radius: .25rem;
+	border: 2px solid #c8b12f;
+	color: #fff;
+	background-color: #c8b12f;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+
+	.btn-custom-warning:hover {
+		width: 100%;
+		border-radius: .25rem;
+		border: 2px solid #c8b12f;
+		color: #c8b12f;
+		background-color: #fff;
+	}
+
+.btn-custom-danger {
+	width: 100%;
+	border-radius: .25rem;
+	border: 2px solid #dc3545;
+	color: #fff;
+	background-color: #dc3545;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+
+	.btn-custom-danger:hover {
+		width: 100%;
+		border-radius: .25rem;
+		border: 2px solid #dc3545;
+		color: #dc3545;
+		background-color: #fff;
+	}
+
+.btn-custom-secondary {
+	width: 100%;
+	border-radius: .25rem;
+	border: 2px solid #737373;
+	color: #fff;
+	background-color: #737373;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+
+	.btn-custom-secondary:hover {
+		width: 100%;
+		border-radius: .25rem;
+		border: 2px solid #737373;
+		color: #737373;
+		background-color: #fff;
+	}
+
+.bg-custom-warning {
+	background-color: #c8b12f !important;
+	color: #fff !important;
+}
+
+.bg-custom-success {
+	background-color: #006a40 !important;
+	color: #fff !important;
+}
+
+.text-custom-warning {
+	color: #c8b12f !important;
+}
+
+.text-custom-success {
+	color: #006a40 !important;
+}
+
+.modal-custom-lg{
+	height: auto !important;
+}
+
+.toast {
+	z-index: 999999999999999 !important;
+	transition: all .6s ease;
+	-webkit-transition: all .6s ease;
+}
+
+.toast-position {
+	position: fixed;
+	top: 10;
+	right: 10;
+	z-index: 10;
+	display: none;
+}
+
+
+.bg-toast-success {
+	background: #006a40;
+}
+.toast-success {
+	border: 2px solid #006a40;
+	border-radius: 5px;
+}
+
+.bg-toast-danger {
+	background: #e74a3b;
+}
+.toast-danger {
+	border: 2px solid #e74a3b;
+	border-radius: 5px;
+}
+
+.no-hover {
+	pointer-events: none;
+}
+
+.no-break {
+	white-space: nowrap;
+}
+
+.nav-inactive {
+	background-color: #858796 !important;
+	border-radius: 0.35rem !important;
+	color: #fff !important;
+	padding: 16px !important;
+	width: 100% !important;
+	margin: 2px !important;
+	border-bottom: 5px solid #5a5c69 !important;
+}
+
+.sector-map {
+	width: 98% !important;
+}
+
+.phase-map {
+	width: 100% !important;
+}
+
+.ph_map {
+	height: auto !important;
+	width: 400px !important;
+}
+
+.ph_button {
+	height: 50px;
+	border: 2px solid #006a40;
+	border-radius: 8px;
+	background-color: #fff;
+	font-family: 'Rubik';
+	font-size: 16px;
+	font-weight: 500;
+	color: #006a40;
+}
+
+	.ph_button:hover {
+		height: 50px;
+		border: 2px solid #fff;
+		border-radius: 8px;
+		background-color: #006a40;
+		font-family: 'Rubik';
+		font-size: 16px;
+		font-weight: 500;
+		color: #fff;
+	}
+
+.luzon_button {
+	position: absolute;
+	left: 100px;
+	top: 150px;
+}
+
+.visayas_button {
+	position: absolute;
+	left: 170px;
+	top: 300px;
+}
+
+.mindanao_button {
+	position: absolute;
+	left: 230px;
+	top: 450px;
+}
+
+.purchase-lot-title {
+	font-family: 'Rubik';
+	font-size: 24px;
+	font-weight: 500;
+	color: #adb3bc;
+}
+
+.parks-title {
+	font-family: 'Rubik' !important;
+	font-size: 16px !important;
+	font-weight: 500 !important;
+	color: #000 !important;
+}
+
+.container-top-margin {
+	margin-top: 3rem !important;
+}
+
+.payment-gateway-logo {
+	width: auto !important;
+	height: 100px !important;
+	margin-top: 0px !important;
+}
+
+.payment-gateway-mini-logo {
+	width: auto !important;
+	height: 20px !important;
+}
+
+
+.scroll-to-top {
+	position: fixed;
+	display: none;
+	top: 10px;
+	right: 10px;
+	width: 130px;
+	height: 30px;
+	text-align: center;
+	color: #fff;
+	background: rgba(90, 92, 105, 0.5);
+	font-size: 15px;
+	border-radius: 100px;
+	z-index: 900;
+	line-height: 30px;
+}
+
+	.scroll-to-top:focus, .scroll-to-top:hover {
+		color: white;
+	}
+
+	.scroll-to-top:hover {
+		background: #5a5c69;
+	}
+
+	.scroll-to-top i {
+		font-weight: 800;
+	}
+
+.notify {
+	display: none;
+}
+
+.ph-map-margin {
+	margin-top: 55px;
+}
+
+@media screen and (max-width: 1024px) {
+	#lotDetailsModal .masonry-mbl {
+		display: block;
+	}
+
+	#lotDetailsModal .masonry-mbl article {
+		column-width: 13em;
+	}
+
+	#lotDetailsModal .modal-body .detailsOf-lot p {
+		font-size: 14px;
+	}
+
+	#lotDetailsModal .modal-body .detailsOf-lot {
+		padding: 2rem 6rem;
+	}
+
+	#lotDetailsModal .modal-body .about-us {
+		padding: 20px 12vw;
+	}
+
+	#lotDetailsModal .modal-body .services-card-parent {
+		overflow-x: auto;
+	    white-space: nowrap;
+	}
+
+	#purchaseLotModal .modal-body {
+	    padding: 2rem;
+	}
+
+	#purchaseLotModal .modal-body .ph-map {
+	    width: 417px;
+	    height: 720px;
+	}
+
+	.regionParksModal .modal-body .parks .park-wrpr img {
+		width: 160px;
+		height: 90px;
+	}
+
+	.regionParksModal .pangasinan {
+	    left: 100px;
+	    top: 228px;
+	}
+}
+@media screen and (max-width: 768px) {
+	.mobile-lot-pb{
+		padding-bottom: 100px;
+	}
+	.ph-map-margin {
+		margin: 0 !important;
+	}
+	.text-mobile {
+		font-size: 14px !important;
+	}
+	.btn-mobile {
+		font-size: 12px !important;
+	}
+	.mobile-center{
+		align-content:center !important;
+		text-align: center !important;
+	}
+	.container-top-margin {
+		margin-top: 0px !important;
+	}
+	.nav-active {
+		display: block !important;
+	}
+	.nav-inactive {
+		display: none !important;
+	}
+	.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+		display: block !important;
+	}
+	.nav-pills .nav-link, .nav-pills .show > .nav-link {
+		display: none !important;
+	}
+
+	.hide-on-mobile {
+		display: none !important;
+	}
+
+	.show-on-mobile {
+		display: block !important;
+	}
+	.sector-map {
+		width: 100% !important;
+	}
+	.phase-map {
+		width: 100% !important;
+	}
+	#lotDetailsModal .modal-body .detailsOf-lot, #lotDetailsModal .modal-body .about-us {
+	    padding: 1.5rem;
+	}
+
+	#lotDetailsModal .modal-body .line-brk {
+		width: 95%;
+	}
+
+	#lotDetailsModal .modal-body .banner, #lotDetailsModal .modal-body .banner .rectangle {
+	    height: 420px;
+	}
+
+	#lotDetailsModal .modal-body .banner .rectangle h1 {
+		font-size: 60px;
+	}
+
+	#lotDetailsModal .modal-body .detailsOf-lot p {
+	    font-size: 12px;
+	}
+
+	#purchaseLotModal {
+		overflow: auto;
+	}
+
+	#purchaseLotModal .modal-body .content {
+		justify-content: center;
+	    flex-direction: column;
+	}
+
+	#purchaseLotModal .modal-body .caption {
+	    width: 100%;
+	    padding: 0;
+	    display: block;
+	    text-align: center;
+	    margin: 30px 0;
+	}
+
+	#purchaseLotModal .modal-body .content {
+		width: 100%;
+	}
+
+	#purchaseLotModal .modal-body .ph-map {
+	    width: 100%;
+	    height: 920px;
+	}
+
+	#purchaseLotModal .modal-body .map .luzon-btn {
+		left: 180px;
+		top: 270px;
+	}
+
+	#purchaseLotModal .modal-body .map .visayas-btn {
+		left: 356px;
+	    top: 425px;
+	}
+
+	#purchaseLotModal .modal-body .map .mindanao-btn {
+	    left: 404px;
+	    bottom: 267px;
+	}
+
+	.regionParksModal .modal-body .parks .park-wrpr .park-loc {
+		font-size: 18px;
+	}
+
+	.regionParksModal .modal-body .parks .park-wrpr .distance {
+		font-size: 12px;
+		text-align: left;
+	}
+	.ph_map {
+		height: auto !important;
+		width: 350px !important;
+	}
+
+	.ph_button {
+		height: 70px;
+		border: 2px solid #006a40;
+		border-radius: 8px;
+		background-color: #fff;
+		font-family: 'Rubik';
+		font-size: 16px;
+		font-weight: 500;
+		color: #006a40;
+	}
+
+		.ph_button:hover {
+			height: 70px;
+			border: 2px solid #fff;
+			border-radius: 8px;
+			background-color: #006a40;
+			font-family: 'Rubik';
+			font-size: 16px;
+			font-weight: 500;
+			color: #fff;
+		}
+
+	.luzon_button {
+		position: absolute;
+		left: 220px;
+		top: 150px;
+	}
+
+	.visayas_button {
+		position: absolute;
+		left: 320px;
+		top: 300px;
+	}
+
+	.mindanao_button {
+		position: absolute;
+		left: 300px;
+		top: 450px;
+	}	
+}
+
+@media screen and (max-width: 480px) {
+	.leaflet-container {
+		background: #cbeacb !important;
+	}
+	#ui-id-1{
+		display: none !important
+	}
+	#mapImage {
+		height: 500px !important;
+	}
+	.phase-map{
+		height: 500px !important;
+	}
+	.sector-map {
+		height: 500px !important;
+	}
+	.ph-map-margin {
+		margin: 0 !important;
+	}
+	.card .details{
+		padding: 20px !important;
+	}
+	.mobile-float-left{
+		float:left !important;
+	}
+	label {
+		font-size: 15px !important;
+	}
+	span {
+		font-size: 12px !important;
+	}
+	p {
+		font-size: 15px !important;
+	}
+	price {
+		font-size: 15px !important;
+	}
+	.font-weight-bold {
+		font-weight: 500 !important;
+	}
+	.cart-container {
+		right: 0 !important;
+	}
+	.title-header {
+		font-size: 20px !important;
+		font-weight: 500;
+		margin: 0 !important
+	}
+
+	.subtitle-header {
+		font-size: 15px !important;
+		font-weight: 500;
+		margin: 0 !important
+	}
+	.payment-gateway-logo {
+		width: auto !important;
+		height: 65px !important;
+	}
+	.hide-on-mobile{
+		display:none !important;
+	}
+	.show-on-mobile{
+		display:block !important;
+	}
+	#lotDetailsModal .modal-body .banner, #lotDetailsModal .modal-body .banner .rectangle {
+	    height: 237px;
+	}
+
+	#lotDetailsModal .modal-body .banner .rectangle {
+		background: 0;
+	}
+
+	#lotDetailsModal .prev-step img, #lotDetailsModal .close img {
+		width: 40px !important;
+	}
+
+	#lotDetailsModal .prev-step {
+		top: 20px;
+		left: 20px;
+	}
+
+	#lotDetailsModal .close {
+		top: 20px;
+		right: 20px;
+	}
+
+	#lotDetailsModal .modal-body .about-us h1 {
+		font-size: 28px;
+	}
+
+	#lotDetailsModal .modal-body .detailsOf-lot {
+		justify-content: flex-start;
+		flex-direction: column;
+		padding-top: 50px;
+		padding-bottom: 0;
+	}
+
+	#lotDetailsModal .modal-body .detailsOf-lot p {
+	    font-size: 14px;
+	    margin-bottom: 10px;
+	}
+
+	#lotDetailsModal .modal-body .banner .rectangle h1 {
+	    font-size: 24px;
+	    color: #00673D;
+	    position: absolute;
+	    left: 23px;
+	    top: 105%;
+	}
+
+	#lotDetailsModal footer {
+		padding: 15px;
+		justify-content: center;
+	}
+
+	#lotDetailsModal .modal-body .about-us h4 {
+		font-size: 20px;
+		margin-bottom: 15px;
+	}
+
+	#lotDetailsModal .modal-body .about-us p, .dashboard .profile-toggle {
+		font-size: 14px;
+	}
+
+	.masonry-mbl {
+		padding-right: 6px;
+	}
+
+	.dashboard {
+		/*text-align: center;*/
+		padding: 20px 40px;
+		justify-content: start;
+	}
+
+	.dashboard h1 {
+		font-size: 24px;
+	}
+
+	.dashboard p {
+		font-size: 18px;
+	}
+
+	.dashboard .guidelines, .regionParksModal .modal-body .parks .park-wrpr .park-loc {
+		font-size: 16px;
+	}
+
+	.dashboard .purchaselot-btn {
+		width: 270px;
+		font-size: 16px;
+		height: 46px;
+	}
+
+	.dashboard .profile-toggle-div {
+	    position: absolute;
+	    top: 10px;
+	    right: 15px;
+	}
+
+	.dashboard-logo {
+		display: block;
+	}
+
+	.sidenav ul .info-tooltip {
+		right: 5px;
+	}
+
+	#purchaseLotModal .modal-body h5, .regionParksModal .modal-body h5, #purchaseLotModal .modal-body .caption h1 br,
+	.regionParksModal .modal-body button.close {
+		display: none;
+	}
+
+	#purchaseLotModal .modal-body .caption p {
+		font-size: 18px;
+	}
+
+	#purchaseLotModal .modal-body .caption h1 {
+		font-size: 24px;
+	}
+
+	#purchaseLotModal .modal-body {
+	    padding: 1rem;
+	    background-color: #f9f9f9;
+	}
+
+	#purchaseLotModal .modal-body .ph-map {
+	    height: 790px;
+	}
+
+	#purchaseLotModal .modal-body .map .luzon-btn {
+		top: 220px;
+		left: 75px;
+	}
+
+	#purchaseLotModal .modal-body .map .visayas-btn {
+		top: 380px;
+		left: 175px;
+	}
+
+	#purchaseLotModal .modal-body .map .mindanao-btn {
+		bottom: 200px;
+		left: 165px;
+	}
+
+	.regionParksModal .modal-body .d-flex {
+	    flex-direction: column-reverse;
+	}
+
+	.regionParksModal .modal-body .parks, .regionParksModal .modal-body .map-div,
+	.regionParksModal .searchContainer {
+		width: 100%;
+	}
+
+	.regionParksModal .modal-body .parks {
+	    padding: 20px;
+	    border-top-left-radius: 15px;
+	    border-top-right-radius: 15px;
+	    box-shadow: 0px -3px 10px 5px rgb(0 0 0 / 13%);
+	    position: fixed;
+	    bottom: 0;
+	    z-index: 1;
+	    background-color: #fff;
+	    height: 342px;
+	    overflow: auto;
+	}
+
+	.regionParksModal .modal-body .parks .park-wrpr img {
+		width: 114px;
+		height: 72px;
+	}
+
+	.regionParksModal .modal-body .parks p {
+		text-align: center;
+	}
+
+	.regionParksModal .modal-body .border {
+		padding: 15px 20px;
+	}
+
+	.regionParksModal .modal-body .border .searchContainer {
+		margin-top: 0;
+	}
+
+	.regionParksModal .modal-body .map-div {
+		background-size: 180%;
+	    background-position-y: 25%;
+	    background-position-x: 55%;
+    	border-top: 1px solid #efefef;
+	}
+
+	.regionParksModal .parks-btn {
+		font-size: 12px;
+	}
+
+	.regionParksModal .pangasinan {
+	    left: 10px;
+	    top: 230px;
+	}
+
+	.regionParksModal .nueva-ecija {
+	    left: 85px;
+        top: 260px;
+	}
+
+	.regionParksModal .tarlac {
+	    left: 72px;
+	    top: 292px;
+	}
+
+	.regionParksModal .pampanga {
+	    left: 72px;
+	    top: 321px;
+	}
+
+	.regionParksModal .bataan {
+	    left: 46px;
+	    top: 359px;
+	}
+
+	.regionParksModal .bulacan {
+	    left: 139px;
+	    top: 353px;
+	}
+
+	.regionParksModal .laguna {
+	    left: 148px;
+	    top: 395px;
+	}
+
+	.regionParksModal .albay {
+	    left: 307px;
+	    top: 456px;
+	}
+
+	.regionParksModal .expand-btn {
+		display: block;
+		width: 14%;
+	    padding: 0;
+	    height: 8px;
+	    margin: auto;
+	    margin-bottom: 20px;
+	}
+
+	.regionParksModal .back-to-map-wrpr {
+		position: absolute;
+	    bottom: 20px;
+	    left: 0;
+	    width: 100%;
+	}
+
+	.regionParksModal .back-to-map-wrpr button {
+		background-color: #00673d;
+	    border-radius: .25rem;
+	    border: 1px solid #00673d;
+	    color: #fff;
+	    font-family: 'Rubik';
+	    font-size: 20px;
+	    font-weight: 400;
+	}
+
+	.regionParksModal .back-to-map-wrpr button img {
+		margin-left: 10px;
+	}
+
+	.ph_map {
+		height: auto !important;
+		width: 300px !important;
+	}
+	.ph_button {
+		height: 50px;
+		border: 2px solid #006a40;
+		border-radius: 8px;
+		background-color: #fff;
+		font-family: 'Rubik';
+		font-size: 16px;
+		font-weight: 500;
+		color: #006a40;
+	}
+
+		.ph_button:hover {
+			height: 50px;
+			border: 2px solid #fff;
+			border-radius: 8px;
+			background-color: #006a40;
+			font-family: 'Rubik';
+			font-size: 16px;
+			font-weight: 500;
+			color: #fff;
+		}
+
+	.luzon_button {
+		position: absolute;
+		left: 120px;
+		top: 100px;
+	}
+
+	.visayas_button {
+		position: absolute;
+		left: 200px;
+		top: 210px;
+	}
+
+	.mindanao_button {
+		position: absolute;
+		left: 190px;
+		top: 320px;
+	}	
+}
+
+@media screen and (max-width: 425px) {
+	.ph-map-margin{
+		margin:0 !important;
+	}
+	.sidenav-client ul li a {
+		font-size: 10px;
+	}
+
+	.sidenav-client ul .info-tooltip {
+	    right: 3px;
+	}
+
+	.sidenav-client ul img {
+		width: 20px !important;
+		height: 20px !important;
+	}
+
+	.sidenav-client ul .info-tooltip {
+	    right: 4px;
+	    width: 14px !important;
+	    height: 14px !important;
+	}
+
+	#lotDetailsModal footer h1 {
+		font-size: 24px;
+	}
+
+	.ph_button {
+		height: 50px;
+		border: 2px solid #006a40;
+		border-radius: 8px;
+		background-color: #fff;
+		font-family: 'Rubik';
+		font-size: 16px;
+		font-weight: 500;
+		color: #006a40;
+	}
+
+		.ph_button:hover {
+			height: 50px;
+			border: 2px solid #fff;
+			border-radius: 8px;
+			background-color: #006a40;
+			font-family: 'Rubik';
+			font-size: 16px;
+			font-weight: 500;
+			color: #fff;
+		}
+
+	.luzon_button {
+		position: absolute;
+		left: 100px;
+		top: 100px;
+	}
+
+	.visayas_button {
+		position: absolute;
+		left: 140px !important;
+		top: 210px;
+	}
+
+	.mindanao_button {
+		position: absolute;
+		left: 120px;
+		top: 320px;
+	}	
+}
+
+@media screen and (max-width:  375px) {
+	.sidenav-client ul .info-tooltip {
+		right: 0;
+	}
+
+	.dashboard {
+		padding: 20px;
+		margin-bottom: 100px;
+	}
+}
+
+@media only screen and (max-width: 320px) {
+	#lotDetailsModal footer h1 {
+		font-size: 28px;
+	}
+
+	.sidenav-client ul .info-tooltip {
+	    right: -2px;
+	    top: 23px;
+	}
+}
+
+
+/*Marble*/
+
+.bg-marble {
+	padding: 25px;
+	background-image: url('../Content/Images/MarbleWhite.jpg');
+	background-repeat: no-repeat;
+	height: auto;
+	width: 600px !important;
+	/*height: 300px;
+    width: 60%;*/
+	font-family: 'Calibri';
+	font-size: 27px;
+	color: black;
+}
+
+.marble-div {
+	height: 250px;
+	width: 500px;
+}
+
+.marble-regular {
+	font-family: 'Marble Calibri';
+	font-size: 20px;
+	color: black;
+}
+
+.marble-bold {
+	font-family: 'Marble Calibri Bold';
+	font-size: 30px;
+	color: black;
+}
+
+.marble-cursive {
+	font-family: 'Marble Edwardian Cursive';
+	font-size: 30px;
+	color: black;
+}
+
+.marble-img {
+	position: absolute !important;
+	width: 50px !important;
+	height: auto !important;
+}
+.pen-cursor {
+	cursor: url('/Content/Images/pen-cursor.svg'), auto;
+}
+

@@ -1,0 +1,31 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "View Appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Styles.Render("~/Content/my-lots.css")
+@Styles.Render("~/Content/request-interment.css")
+
+<div id="intermentViewAppointment" class="my-lots" v-cloak>
+    <h1 class="page-title mb-5">My Interment Schedule List</h1>
+
+</div>
+
+
+@{
+
+    <script>
+        var userId = '@WebAuthObject.AuthenticatedUser.UI';
+    </script>
+
+    if (WebAuthObject.IsProductionStage)
+    {
+        <script src="@Url.Content("~/ViewModels/ViewIntermentAppointmentViewModel.js")" type="text/javascript"></script>
+    }
+    else
+    {
+        <script src="@Url.Content("~/ViewModels/ViewIntermentAppointmentViewModel.js")" type="text/javascript"></script>
+    }
+}

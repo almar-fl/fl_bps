@@ -1,0 +1,427 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-60T0036YQS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-60T0036YQS');
+    </script>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>MyFORESTLAKE Customer Portal</title>
+    <link rel="icon" href="~/Content/Images/mini-logo.png">
+
+    <!-- Vendor -->
+    @Styles.Render("~/Content/bootstrap.min.css")
+    @Styles.Render("~/Content/fontawesome.min.css")
+    @Styles.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.css")
+
+    <!-- New ForestLake UI -->
+    @Styles.Render("~/Content/forestlake.css")
+    @Styles.Render("~/Content/client-portal.css")
+    @Styles.Render("~/Content/carousel-css.css")
+    @Styles.Render("~/Content/account-settings.css")
+    @Styles.Render("~/Content/forestlake-media-queries.css")
+
+    <!-- Theme Custom CSS -->
+    @Styles.Render("~/Content/loading.css")
+    @Styles.Render("~/Libraries/intl-mobile-no/intlTelInput.css")
+
+    <!-- Map Plugin -->
+    @Styles.Render("~/Libraries/leaflet/1.4.0/leaflet.min.css")
+    @Styles.Render("~/Libraries/leaflet-sidebar-master/v1/L.Control.Sidebar.css")
+</head>
+
+<body id="page-top">
+    <!-- SIDENAV -->
+    <div class="sidenav sidenav-client">
+        <img class="logo" src="~/Content/Images/icons/ForestLake_Logo.png">
+
+        <ul>
+            <li>
+                <a id="Layout_Home" href="~/Home" style="position: relative;">
+                    <img id="Layout_Home_Img" src="~/Content/Images/icons/client-portal/home-2.png" style="width:25px;height:25px;">
+                    HOME
+                </a>
+            </li>
+
+            <li>
+                <a id="Layout_Purchase" href="~/LotBooking" style="position: relative;">
+                    <img id="Layout_Purchase_Img" src="~/Content/Images/icons/client-portal/purchase.png" style="width:25px;height:25px;">
+                    <!-- <img src="../../images/icons/client-portal/purchase-2.png" style="width:25px;height:25px;"> -->
+                    PURCHASE
+                </a>
+            </li>
+
+            <li>
+                <a id="Layout_Lots" href="~/Home/MyAccount" style="position: relative;">
+                    <img id="Layout_Lots_Img" src="~/Content/Images/icons/client-portal/lots.png" style="width:25px;height:25px;">
+                    <!-- <img src="../../images/icons/client-portal/lots-2.png" style="width:25px;height:25px;"> -->
+                    MY LOTS<img class="info-tooltip" src="~/Content/Images/icons/client-portal/info-small.png">
+                </a>
+            </li>
+            <li>
+                <a id="Layout_Call" href="~/Home/Contact">
+                    <img id="Layout_Call_Img" src="~/Content/Images/icons/client-portal/call.png" style="width:25px;height:25px;">
+                    <!-- <img src="../../images/icons/client-portal/call-2.png" style="width:25px;height:25px;"> -->
+                    CALL US
+                </a>
+            </li>
+            <span class="bottom-links">
+
+            <li>
+                <a id="Layout_Info" href="~/Home/PrivacyPolicy">
+                    <img id="Layout_Info_Img" src="~/Content/Images/icons/client-portal/info.png" style="width:30px;height:30px;">
+                    <!-- <img src="../../images/icons/client-portal/info-2.png" style="width:30px;height:30px;"> -->
+                    INFO
+                </a>
+            </li>
+            </span>
+            <li>
+                <a id="Layout_Account" href="~/Home/AccountSettings">
+                    <img id="Layout_Account_Img" src="~/Content/Images/icons/client-portal/account.png" style="width:25px;height:25px;">
+                    <!-- <img src="../../images/icons/client-portal/account-2.png" style="width:25px;height:25px;"> -->
+                    ACCOUNT
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <section class="dashboard">
+        <div class="dropdown profile-toggle-div">
+            <button class="btn profile-toggle" data-toggle="modal" data-target="#myCartModal" onclick="LoadCartLayout()">
+                <i class="fa fa-shopping-cart"></i> Cart
+            </button>
+
+            <button class="btn profile-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-user"></i> @WebAuthObject.AuthenticatedUser.UN<img src="~/Content/Images/icons/client-portal/down-arrow-2.png">
+            </button>
+
+            <div class="dropdown-menu border-0 p-0" aria-labelledby="">
+                @using (Html.BeginForm("LogOff", "Public", FormMethod.Post,
+                                     new { enctype = "multipart/form-data", id = "logoutForm", @class = "m-0" }))
+                {
+                    <a class="dropdown-item btn btn-custom-danger text-center" href="#" onclick="document.getElementById('logoutForm').submit();" tabindex="-1">
+                        <i class="fa fa-power-off"></i>
+                        Log out
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div id="appnotifier" class="toast toast-position shadow" v-bind:class="{'toast-success' : type == 'success', 'toast-danger' : type == 'error' }" data-delay="8000">
+            <div class="toast-header" v-bind:class="{'bg-toast-success' : type == 'success', 'bg-toast-danger' : type == 'error' }">
+                <h6 class="m-0">
+                    <strong class="mr-5 text-uppercase text-white"><i v-bind:class="{'far fa-check-circle text-white mr-1' : type == 'success', 'far fa-times-circle text-white mr-1' : type == 'error' }"></i> {{ header }}</strong>
+                </h6>
+            </div>
+            <div class="toast-body" v-bind:class="{'text-success' : type == 'success', 'text-danger' : type == 'error' }" v-html="message">
+
+            </div>
+        </div>
+        <div class="content">
+            @RenderBody()
+            <div class="row d-lg-none d-md-none d-sm-block d-block" style="margin-bottom:100px!important;">
+            </div>
+        </div>
+
+    </section>
+
+    @*Cart Modal*@
+    <div class="modal fade p-0" id="myCartModal" tabindex="-1" role="dialog" aria-labelledby="myCartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="myCartModalLabel">My Cart</h5>
+                    <button type="button" class="close text-danger" data-dismiss="modal" aria-label="Close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="MyCartBody" class="dashboard p-0 pb-4" style="justify-content:unset">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ManyChat -->
+    <!--
+    <script src="//widget.manychat.com/940709129324152.js" defer="defer"></script>
+    <script src="https://mccdn.me/assets/js/widget.js" defer="defer"></script>
+        -->
+    <!--loading screen-->
+    <div id="loading-wrapper" style="display:none;">
+        <div id="loading-text"><center>LOADING</center></div>
+        <div id="loading-content"></div>
+    </div>
+
+    @*@Scripts.Render("~/bundles/jquery")*@
+
+
+    <!-- Bootstrap core JavaScript-->
+    @Scripts.Render("~/Libraries/javascripts/jquery.min.js")
+    @Scripts.Render("~/Libraries/axios/axios.min.js")
+    @Scripts.Render("~/Libraries/vue/vue.min.js")
+    @Scripts.Render("~/Libraries/numeraljs/numeral.min.js")
+
+
+    @Scripts.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.js")
+    @Scripts.Render("~/Libraries/leaflet/1.4.0/leaflet.min.js")
+    @Scripts.Render("~/Libraries/imageViewer2/imgViewer2.min.js")
+    @Scripts.Render("~/Libraries/leaflet-sidebar-master/v1/L.Control.Sidebar.min.js")
+
+    @Scripts.Render("~/Libraries/javascripts/popper.min.js")
+    @Scripts.Render("~/Libraries/javascripts/bootstrap.bundle.min.js")
+    @Scripts.Render("~/Libraries/momentjs/moment.min.js")
+    @Scripts.Render("~/Libraries/linq/linq.min.js")
+    @Scripts.Render("~/Scripts/lodash.min.js")
+    @Scripts.Render("~/Libraries/jquery-mask/jquery.mask.min.js")
+
+    @Scripts.Render("~/Libraries/intl-mobile-no/intlTelInput.js")
+    @Scripts.Render("~/Libraries/intl-mobile-no/utils.js")
+
+
+    <!-- Core plugin JavaScript-->
+    @Scripts.Render("~/Libraries/javascripts/jquery.easing.min.js")
+
+    <!-- Custom scripts for all pages-->
+    @Scripts.Render("~/Libraries/javascripts/interface.js")
+    @Scripts.Render("~/Libraries/javascripts/submit.js")
+    @Scripts.Render("~/Libraries/javascripts/print.js")
+
+    <!-- Page level custom scripts -->
+    @Scripts.Render("~/Libraries/application/App.min.js")
+    @Scripts.Render("~/Libraries/application/Component.js")
+    @Scripts.Render("~/Libraries/application/Notification.js")
+    @Scripts.Render("~/Libraries/qrcode/qrcode.min.js")
+
+    <!-- Signal R Scripts -->
+    @Scripts.Render("~/Scripts/jquery.signalR-2.4.3.min.js")
+    @Scripts.Render("~/signalr/hubs")
+    @Scripts.Render("~/Scripts/notification.js")
+
+
+
+
+    <script type="text/javascript">
+        var pscAPI = '@WebAuthObject.PSCApi';
+        var mapAPI = '@WebAuthObject.MapApi';
+        var maxIdleTime = '@WebAuthObject.MaxIdleTime';
+        var dragonpayURL = '@WebAuthObject.DragonPayUrl';
+        var dragonpayUsername = '@WebAuthObject.DragonPayUsername';
+        var dragonpayPassword = '@WebAuthObject.DragonPayPassword';
+        var customerFullName = '@WebAuthObject.AuthenticatedUser.FN';
+
+        axios.interceptors.request.use(config => {
+            config.activity = $('#loading-wrapper').fadeIn();
+            return config;
+        }, error => {
+            error.config.activity.fadeOut();
+            return error;
+        });
+
+        axios.interceptors.response.use(response => {
+
+            response.config.activity.fadeOut();
+            return response;
+        }, error => {
+            error.config.activity.fadeOut();
+            return error;
+        });
+
+        var idleTime = 0;
+        $(document).ready(function () {
+            //Increment the idle time counter every minute.
+            var idleInterval = setInterval(timerIncrement, 60000); // 1 minute
+
+            //Zero the idle timer on mouse movement.
+            $(this).mousemove(function (e) {
+                idleTime = 0;
+            });
+            $(this).keypress(function (e) {
+                idleTime = 0;
+            });
+
+            $(this).click(function (e) {
+                idleTime = 0;
+            })
+
+            //reloadPage();
+        });
+        function reloadPage() {
+            // The last "domLoading" Time //
+            var currentDocumentTimestamp =
+                new Date(performance.timing.domLoading).getTime();
+            // Current Time //
+            var now = Date.now();
+            // Ten Seconds //
+            var tenSec = 10 * 1000;
+            // Plus Ten Seconds //
+            var plusTenSec = currentDocumentTimestamp + tenSec;
+            if (now > plusTenSec) {
+                location.reload();
+            } else { }
+        }
+
+        //$(document).ready(function () {
+        //    axios.get('../../api/Transaction/GetCartAllSite')
+        //        .then(response => {
+        //            if (app.notNullOrUndefined(response.data)) {
+        //                $("#MyCartBody").empty();
+        //                var DatResult = response.data;
+
+        //                $.each(DatResult, function (index, object) {
+        //                    var row = '<div class="abandoned-cart">' +
+        //                        '<div class="item">' +
+        //                        '<button class="remove-btn" id="remove_item">' +
+        //                        '<img src="~/Content/Images/icons/client-portal/modal close.png">' +
+        //                        '</button>' +
+        //                        '<img src="~/FileStash/Sites/' + object.ProjectCode + '.jpg">' +
+        //                        '<div>' +
+        //                        '<h5>Site: ' + object.ProjectName + '</h5>' +
+        //                        '<h5>No. of lots: ' + object.LotCount + '</h5>' +
+        //                        '</div>' +
+        //                        '</div>' +
+        //                        '<button class="btn purchase-btn mt-4" onclick="buyMore(\'' + object.ProjectCode + '\');">Checkout <i class="fa fa-arrow-circle-right"></i></button>' +
+        //                        '<button class="btn cancel-purchase-btn" onclick="navigateCheckOut(\'' + object.ProjectCode + '\');"><i class="fa fa-cart-plus"></i> Buy more</button>' +
+        //                        '</div>';
+
+        //                    $("#MyCartBody").append(row);
+        //                });
+        //            }
+        //            else {
+        //                $("#MyCartBody").empty();
+        //            }
+        //        });
+        //});
+
+        function LoadCartLayout() {
+            axios.get('../../api/Transaction/GetCartAllSite')
+                .then(response => {
+                    if (response.data.length != 0) {
+                       $("#MyCartBody").empty();
+                       var DatResult = response.data;
+
+                       $.each(DatResult, function (index, object) {
+                           var row = '<div class="abandoned-cart p-0 m-0 mt-4 mb-4">' +
+                               '<div class="item">' +
+                               '<img src="/FileStash/Sites/' + object.ProjectCode + '.jpg">' +
+                               '<div>' +
+                               '<span>SITE</span>'+
+                               '<h5>' + object.ProjectName + '</h5>' +
+                               '<span>NO. OF LOTS</span>' +
+                               '<h5>' + object.LotCount + ' lot/s added on this site.</h5>' +
+                               '</div>' +
+                               '</div>' +
+                               '<button class="btn purchase-btn mt-4" onclick="navigateCheckOut(\'' + object.ProjectCode + '\');">Checkout <i class="fa fa-arrow-circle-right"></i></button>' +
+                               '<button class="btn cancel-purchase-btn"><i class="fa fa-cart-plus" onclick="buyMore(\'' + object.ProjectCode + '\');"></i> Buy more</button>' +
+                               '</div>';
+
+                           $("#MyCartBody").html(row);
+                       });
+                   }
+                    else {
+                       var row = '<h2 class="text-danger mt-3"><i class="fa fa-shopping-cart"></i> Your cart is currently empty.</h3>';
+                        $("#MyCartBody").html(row);
+                   }
+               });
+        }
+
+        //function LoadCartLayout() {
+        //    axios.get('../../api/Transaction/GetCartAllSite')
+        //        .then(response => {
+        //            CustomerCart = response.data;
+        //            alert(CustomerCart)
+        //            console.log(CustomerCart);
+        //           if (app.notNullOrUndefined(response.data)) {
+        //               $("#MyCartTable tbody").empty();
+        //               var DatResult = response.data;
+
+        //               $.each(DatResult, function (index,object) {
+        //                   var row = '<tr><td>' + object.ProjectName + '</td>' +
+        //                             '<td class="text-center font-weight-bold">' + object.LotCount + '</td>' +
+        //                             '<td class="text-center no-break">'+
+        //                             '<button onclick="buyMore(\'' + object.ProjectCode + '\');" class="btn btn-primary"><i class="fa fa-cart-plus"></i> Buy more</button> ' +
+        //                             '<button onclick="navigateCheckOut(\''+ object.ProjectCode +'\');" class="btn btn-success">Checkout <i class="fa fa-arrow-circle-right"></i></button>' +
+        //                             '</td>'+
+        //                             '</tr>';
+        //                   $("#MyCartTable tbody").append(row);
+        //               });
+        //           }
+        //           else {
+        //               $("#MyCartTable tbody").empty();
+        //           }
+        //       });
+        //}
+
+        function navigateCheckOut(site) {
+            axios.get('../../api/Transaction/CleanCart')
+                .then(response => {
+                    window.location.href = '/LotBooking/BookLot?pc=' + site + '';
+                });
+        }
+        function buyMore(site){
+
+            window.location.href = '/LotBooking/SiteParks?pc=' + site + '';
+        }
+
+        function timerIncrement() {
+            idleTime = idleTime + 1;
+
+            if (idleTime > parseInt(maxIdleTime)) {
+                $('#loading-wrapper').fadeIn();
+
+                setTimeout(function () {
+                    window.location.href = "../Public/LogOff";
+                }, 5000);
+            }
+        }
+
+    </script>
+
+
+
+    @RenderSection("Scripts", required: false)
+
+    <a class="scroll-to-top text-nowrap text-decoration-none" href="#page-top" id="scroll-to-top">
+        <i class="fas fa-arrow-up"></i> Scroll to top
+    </a>
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script>
+                document.addEventListener('contextmenu', event => event.preventDefault());
+
+                document.onkeydown = function (e) {
+                    if (
+                        e.key === "F12" ||
+                        (e.ctrlKey && e.shiftKey && e.key === "I") ||
+                        (e.ctrlKey && e.shiftKey && e.key === "J") ||
+                        (e.ctrlKey && e.key === "U")
+                    ) {
+                        return false;
+                    }
+                };
+            </script>
+        }
+    }
+
+</body>
+
+</html>
+
+

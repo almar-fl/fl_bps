@@ -1,0 +1,749 @@
+@media screen and (max-width: 1440px){
+	#purchase_guide .content {
+		width: 60%;
+	}
+}
+@media screen and (max-width: 1180px) {
+	.my-lots .content {
+		width: 75%;
+	}
+}
+@media screen and (max-width: 1024px){
+	/*Login Page*/
+	.login-wrpr .container, .registration .container{
+		width: 50%;
+		padding: 1rem 0;
+	}
+	.registration-wrpr .container{
+		width: 55%;
+		padding: 1rem 0;
+	}
+
+	/*Registration Page*/
+	.registration-nav {
+	    height: 90px;
+	}
+	.registration-nav .navbar-brand {
+		display: none;
+	}
+	.regisrtation .container-fluid:first-of-type {
+		padding: 5vh 3vh;
+	}
+
+	/*Purchase Lot Page*/
+	.overlay-wrapper .images-list img {
+		width: 60px;
+		height: 60px;
+		margin-right: 4px;
+	}
+	.overlay-wrapper .select-lot-btn {
+		width: 130px;
+	}
+
+	/*Client Checkout Page*/
+	#checkout_payment_terms .modal-body .tab-content button, #payment_method .modal-body .payment-options button {
+		width: 80%;
+	}
+	#basic_info_modal .modal-body .content {
+		width: 50% !important;
+	}
+	#payment_method2 .payment-row button, #payment_method2 .payment-row .bank-wrap {
+		width: 120px;
+		height: auto;
+		margin-bottom: 10px;
+	}
+	#payment_method2 .payment-row button img, #payment_method2 .payment-row .bank-wrap img {
+		width: 90%;
+		height: 90%;
+	}
+	.purchase-confirm-sec .items-list .card h2 {
+		font-size: 20px;
+	}
+	.purchase-confirm-sec .items-list .card p, .purchase-confirm-sec .items-list .card label, .purchase-confirm-sec .right-sec label {
+		font-size: 12px;
+		margin: 0;
+	}
+	.purchase-confirm-sec .items-list .card .price {
+		font-size: 14px;
+	}
+	.purchase-confirm-sec .items-list .card .discount-off {
+		font-size: 12px;
+		bottom: -15px;
+	}
+	.purchase-confirm-sec .card .details .lot-details {
+		margin-top: 25px;
+	}
+	.purchase-confirm-sec .card .details .lot-details p {
+		font-size: 16px;
+	}
+	.purchase-confirm-sec .right-sec .d-flex {
+		display: block !important;
+	}
+	.purchase-confirm-sec .right-sec p {
+		font-size: 16px;
+		text-align: center;
+	}
+	.purchase-confirm-sec .right-sec .total-price span {
+		right: 55px;
+		bottom: -12px;
+		font-size: 12px;
+	}
+	.purchase-confirm-sec .right-sec .pb-5 {
+		padding-bottom: 25px !important;
+	}
+	.purchase-confirm-sec .right-sec .view-my-lots {
+		width: 100%;
+	}
+	.account-settings .content, #profile_settings .content {
+		width: 45%;
+	}
+	#sector_modal .modal-body h1 {
+	    font-size: 22px;
+	    position: absolute;
+	    top: 40px;
+	    left: 40%;
+	}
+	#sector_modal .modal-body .right-nav {
+		width: 280px;
+	}
+	#sector_modal .modal-body .right-nav button {
+		font-size: 12px;
+    	padding: 4px 10px;
+    	width: auto;
+	}
+	#sector_modal .modal-body .right-nav button span {
+		font-size: 10px;
+	}
+	#sector_modal .modal-body .right-nav .select-lot-btn {
+		width: 90%;
+		font-size: 16px;
+		height: 48px;
+	}
+	.overlay-wrapper {
+		padding: 10px 20px;
+	}
+	.overlay-wrapper .right-side {
+		margin-top: 30px;
+		justify-content: space-between;
+	}
+	.overlay-wrapper  .images-list {
+		display: flex;
+		overflow: auto;
+	}
+	.overlay-wrapper .images-list img {
+		width: 120px;
+		height: 90px;
+		margin-right: 10px;
+	}
+	#sector_modal .modal-body .right-nav .note {
+		display: block;
+	}
+	#sector_modal .modal-body .right-nav {
+		position: fixed;
+		width: 100%;
+		height: 250px;
+		top: initial;
+		bottom: 0;
+	}
+	#sector_modal .modal-body .h-100 .col-12 {
+		flex: 0 0 100%;
+		max-width: 100%;
+	}
+	#sector_modal .modal-body .right-nav .select-lot-btn {
+		width: 35%;
+		margin-top: 30px;
+	}
+	#sector_modal .modal-body {
+		padding: 0;
+		position: relative;
+	}
+	#sector_modal .modal-body .sector-map {
+		width: 100%;
+		position: absolute;
+		top: 0;
+		left: 0;
+		margin: 0;
+		background: none;
+	}
+	#privacy_policy .content, #terms_conditions .content, #purchase_guide .content {
+	    width: 80%;
+	}
+}
+@media screen and (max-width: 980px) {
+}
+@media screen and (max-width: 768px){
+
+	.image-preview {
+		width: 300px !important;
+		height: 500px !important;
+	}
+
+	#my_camera {
+		width: 300px !important;
+		height: 500px !important;
+	}
+	/*Login Page*/
+	.login-wrpr .container{
+		width: 65%;
+	}
+	.login-wrpr .container .header-wrpr .header{
+	    left: 38%;
+	}
+	.forest-lake-nav{
+		justify-content: center;
+	}
+	.registration-wrpr .container {
+	    width: 70%;
+	    padding: 1rem 0;
+	}
+	.login-wrpr form .login-btn, .registration-wrpr form .create-account-btn, .login-wrpr form .fb-login-btn, .registration-wrpr form .fb-login-btn, .registration .form-group .next-btn {
+		height: 46px;
+	}
+
+	/*Registration Page*/
+	#progressbar {
+		width: 90%;
+	}
+	.registration #msform .field-2, .registration #msform .field-3 {
+		width: 85%;
+	    margin: auto;
+	}
+
+	/*Dashboard Page*/
+	#purchaseLotModal .modal-body .caption {
+		position: absolute;
+		top: 5%;
+		left: 2%;
+		z-index: 999;
+		height: auto;
+	}
+
+	/*Purchase Lot Page*/
+	#purchaseLotModal .close {
+		top: 30px;
+		right: 30px;
+	}
+	.overlay-wrapper .select-lot-btn {
+	    width: 280px;
+	}
+	.purchase-lot-sec .prev-step, .modal .prev-step {
+	    left: 30px;
+	}
+	.purchase-lot-sec .close {
+	    right: 30px;
+	}
+	#sector_modal .modal-body h1 {
+		left: 36%;
+	}
+	#checkout_payment_terms .modal-body .overlay-wrapper, #payment_method .overlay-wrapper, #basic_info_modal .modal-body .overlay-wrapper, #payment_method2 .modal-body .overlay-wrapper {
+		display: block !important;
+	}
+	#checkout_payment_terms .modal-body .overlay-wrapper .payment-terms-details {
+		display: flex;
+	}
+	#checkout_payment_terms .modal-body .overlay-wrapper .payment-terms-details a {
+		width: 50%;
+		margin: 0;
+	}
+	.checkout-sec .content {
+		min-height: 70vh;
+	}
+}
+@media screen and (max-width: 620px){
+	/*Login Page*/
+	html, body {
+		background-color: #fff;
+	}
+	.login-wrpr .container, .registration-wrpr .container {
+	    width: 90%;
+	    padding: 1rem 0;
+	}
+	.login-wrpr .container .header-wrpr .header {
+	    left: 42%;
+	}
+	.login-wrpr form input, .registration-wrpr form input, .registration .form-group input, 
+	.registration .form-group select{
+		background: #F8F8F8;
+	}
+	.break span{
+		background-color: #fff;
+	}
+	.login-wrpr form .login-btn, .registration-wrpr form .create-account-btn, .login-wrpr form .fb-login-btn, 
+	.registration-wrpr form .fb-login-btn, .registration .form-group .next-btn{
+		width: 50%;
+	}
+
+	/*Registration Page*/
+	.registration #msform .field-1 {
+		width: 85%;
+		margin: auto;
+	}
+	.registration fieldset .container {
+	    width: 100%;
+	}
+}
+@media screen and (max-width: 576px){
+	/*Login Page*/
+	.registration-wrpr .container .header{
+		left: 5%;
+	}
+	.login-wrpr form label, .registration-wrpr form label, .registration .form-group label,
+	.login-wrpr form input, .registration-wrpr form input, .registration .form-group input, 
+	.registration .form-group select, .login-wrpr form .login-btn, .registration-wrpr form .create-account-btn, 
+	.login-wrpr form .fb-login-btn, .registration-wrpr form .fb-login-btn, .registration .form-group .next-btn,
+	.registration #msform label, .registration #msform input, .registration #msform .next, .registration #msform .previous,
+	.registration #msform fieldset p{
+		font-size: 16px;
+	}
+	.registration-wrpr form .terms-conditions, .registration-wrpr form .terms-conditions a,
+	.login-wrpr form .forgot-psw, .registration-wrpr form .login-link{
+		font-size: 12px;
+	}
+
+	/*Registration Page*/
+	#progressbar li{
+		font-size: 14px;
+	}
+	.registration #msform input{
+		height: 50px !important;
+	}
+	.registration #msform .next, .registration #msform .previous{
+		height: 46px !important;
+		width: 35%;
+	}
+	.progress {
+		top: 89px;
+	}
+	.login-wrpr form .form-group, .registration-wrpr form .form-group, .registration .form-group {
+	    margin-top: 8px;
+	}
+
+	/*Client's Portal - Dashboard*/
+	.dashboard {
+		padding: 1rem;
+		padding-left: 9rem;
+	}
+	.dashboard h1, .modal .page-title, .page-title {
+		font-size: 24px;
+	}
+	.dashboard .profile-toggle-div {
+		right: 20px;
+	}
+	.dashboard .welcome-back, .dashboard .payment-reminder-wrpr,
+	.dashboard .abandoned-cart, .dashboard .abandoned-cart .item button {
+		text-align: center;
+	}
+	.dashboard .abandoned-cart .item {
+		text-align: left;
+	}
+	.dashboard .abandoned-cart .item h5, .dashboard .abandoned-cart .item span {
+		font-size: 16px;
+	}
+	.dashboard .abandoned-cart .item .remove-btn {
+		display: block;
+		right: -15px;
+		top: -10px;
+	}
+	.dashboard .payment-reminder-wrpr .price h1 {
+		font-size: 42px;
+	}
+	.dashboard .payment-reminder-wrpr .pay-now {
+		width: 291px;
+	}
+	.dashboard .abandoned-cart {
+		padding: 90px 15px 15px 0;
+		width: 100%;
+	}
+	.dashboard .abandoned-cart .item,.dashboard .abandoned-cart .purchase-btn, 
+	.dashboard .abandoned-cart .cancel-purchase-btn {
+		width: 100%;
+	}
+	.dashboard .payment-reminder-wrpr p, .dashboard .abandoned-cart p {
+		font-size: 18px;
+	}
+	.account-settings .content, #profile_settings .content {
+	    width: 95%;
+	    margin: 0 auto;
+	}
+	#profile_settings .modal-body {
+		padding-top: 15px;
+	}
+}
+@media screen and (max-width: 522px){
+	/*Login Page*/
+	.login-wrpr .container .header, .registration-wrpr .container .header{
+		font-size: 36px;
+	}
+
+	/*Registration Page*/
+	.registration #msform fieldset h1 {
+		font-size: 28px;
+	}
+
+	/*Client's Portal - Dashboard*/
+	.dashboard .abandoned-cart .item img {
+		width: 110px;
+		height: 110px;
+	}
+}
+@media screen and (max-width: 480px){
+	/*Login Page*/
+	.login-wrpr .container .header-wrpr .header{
+	    left: 40%;
+	}
+	.registration-wrpr .container .header{
+	    font-size: 33px;
+	}
+	.login-wrpr form .login-btn, .registration-wrpr form .create-account-btn, .login-wrpr form .fb-login-btn, .registration-wrpr form .fb-login-btn, .registration .form-group .next-btn{
+	    width: 100%;
+	}
+	.login-wrpr .container .header-wrpr, .registration-wrpr .container .header-wrpr {
+	    position: relative;
+	    height: 35px;
+	}
+
+	/*Registration Page*/
+	#progressbar {
+	    width: 100%;
+	}
+	#progressbar li {
+	    font-size: 12px;
+	}
+	#msform fieldset h5{
+		font-size: 16px;
+	}
+
+	/*Client's Portal - Dashboard*/
+	.sidenav-client {
+		width: 100%;
+		bottom: 0;
+		height: 86px;
+		padding: 15px 0;
+		border-top: 2px solid #e4e4e4;
+	}
+	.sidenav-client img.logo {
+		display: none;
+	}
+	.sidenav-client ul {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		justify-content: space-between;
+	}
+	.sidenav-client ul li {
+		margin: 0;
+		width: 20%;
+	}
+	.sidenav-client ul .bottom-links {
+		position: relative;
+		bottom: initial;
+		left: initial;
+	
+	    width: 40%;
+	    display: flex;
+	    justify-content: space-between;
+
+	    display: none;
+	}
+	.sidenav-client ul .bottom-links li {
+		width: 50%;
+	}
+	.dashboard {
+		padding: 1rem !important;
+	}
+	.dashboard-logo {
+		margin: 20px 0 !important;
+	}
+	.dashboard .abandoned-cart {
+	    padding: 90px 10px 0 0;
+	    width: 100%;
+	    height: 100vh;
+	    margin-bottom: 60px;
+	}
+	.dashboard .abandoned-cart .price {
+		margin-top: 0;
+	}
+	.modal .prev-step {
+		top: 8px;
+		left: 8px;
+	}
+	#purchase_guide .content {
+	    width: 80%;
+	    padding-top: 0;
+	}
+	#purchase_guide .page-title {
+		margin-top: 20px;
+	}
+
+	/*Client's Portal - Lots Page*/
+	.my-lots .dashboard .content {
+		width: 100%;
+		overflow: auto;
+		margin-bottom: 90px;
+	}
+	.my-lots .dashboard .content .filter-section {
+		text-align: left;
+	}
+	#lots_details_modal .modal-body .content, .checkout-sec .content, #checkout_payment_terms .modal-body .content, #policy_modal .modal-body .content, #transaction_summary .content, .modal .content, #transaction_summary .modal-body .content {
+		width: 90%;
+	}
+	.profile-toggle-div {
+		display: none;
+	}
+	#lots_details_modal .modal-content .prev-step, .purchase-lot-sec .prev-step {
+		top: 10px;
+		left: 10px;
+	}
+	.purchase-lot-sec .close {
+		top: 10px;
+		right: 10px;
+	}
+	.overlay-wrapper, .cart-sec .overlay-wrapper {
+		padding: 10px 20px;
+		justify-content: space-between;
+	}
+	.overlay-wrapper .select-lot-btn {
+	    width: 190px;
+	}
+	.overlay-wrapper h1 {
+		font-size: 24px;
+	}
+	#profile_settings .content, .cart-sec .cart-items-list, #basic_info_modal .modal-body .content, #payment_method2 .modal-body .content, .modal-body .content, .purchase-confirm-sec .content {
+	    width: 90% !important;
+	    margin: 0 auto;
+	    height: auto;
+	}
+	.modal #profileSettingsTabs a {
+		font-size: 14px;
+	}
+	.account-settings .content a, .modal .content .form-group input, .modal .content .form-group select, .account-settings .content #changePassword {
+		font-size: 16px;
+	}
+	.cart-sec {
+		padding: 2rem 0;
+	}
+	.cart-sec .prev-step, .modal .prev-step, .cart-sec .prev-step, .checkout-sec .prev-step, .modal .prev-step, #policy_modal .prev-step, #transaction_summary .prev-step, .modal .prev-step {
+	    left: 10px;
+	    top: 10px;
+	    padding: 0;
+	}
+	.cart-sec .close, .checkout-sec .close, #policy_modal .close, #transaction_summary .close, .modal .close, .purchase-confirm-sec .close {
+		right: 10px;
+		top: 10px;
+	}
+	.close img, .prev-step img {
+		width: 40px;
+		height: 40px;
+	}
+	.cart-sec .overlay-wrapper h1, .checkout-sec .content h1 {
+		font-size: 24px;
+	}
+	.cart-sec .cart-items-list .card h2, #transaction_summary .card .details h2, .purchase-confirm-sec .items-list .card h2 {
+		font-size: 18px;
+	}
+	.cart-sec .cart-items-list .card .lot-code, #transaction_summary .card .lot-code {
+		font-size: 14px;
+	}
+	.cart-sec .cart-items-list .card p, .cart-sec .cart-items-list .card .lot-details p, .checkout-sec .content p, #transaction_summary .card .details p, #transaction_summary .card .details .lot-details p {
+		font-size: 16px;
+	}
+	.cart-sec .cart-items-list .card label, #transaction_summary .card .details label, #checkout_payment_terms .modal-body .overlay-wrapper .payment-terms-details p {
+		font-size: 12px;
+	}
+	#sector_modal .modal-body h1 {
+	    font-size: 16px;
+	    top: 22px;
+	    left: 35%;
+	}
+	.checkout-sec, #checkout_payment_terms .modal-body, #payment_method .modal-body, .modal .modal-body {
+		padding-top: 1rem !important;
+	}
+	.checkout-sec .content {
+		min-height: 82vh;
+		margin: 0 auto;
+	}
+	#checkout_payment_terms .modal-body .overlay-wrapper .d-flex, #payment_method .modal-body .overlay-wrapper .d-flex, #basic_info_modal .modal-body .overlay-wrapper .d-flex, #payment_method2 .modal-body .overlay-wrapper .d-flex {
+		margin-top: 15px !important;
+	}
+	.overlay-wrapper .checkout-btn {
+		width: 40% !important;
+	}
+	#checkout_payment_terms .modal-body .tab-content button, #payment_method .modal-body .payment-options button {
+		width: 90%;
+		font-size: 14px;
+	}
+	#checkout_payment_terms .modal-body .tab-content button img {
+		width: 20px;
+	}
+	#payment_method .modal-body .content {
+		height: 70vh;
+	}
+	#payment_method2 .payment-row button, #payment_method2 .payment-row .bank-wrap {
+		width: 60px;
+		height: 60px;
+		padding: 0;
+	}
+	#payment_method2 .payment-row button img, #payment_method2 .payment-row .bank-wrap img {
+		height: 100%;
+		width: 100%;
+	}
+	#payment_method2 .payment-row .bank-wrap p {
+		display: none;
+	}
+	.purchase-confirm-sec {
+		padding: 4rem 10px;
+	}
+	.purchase-confirm-sec .green {
+		font-size: 16px;
+	}
+}
+@media screen and (max-width: 425px){
+	/*Login Page*/
+	.login-wrpr .container, .registration-wrpr .container{
+		padding: 2rem 0;
+	}
+	.registration-wrpr .container .header {
+	    font-size: 29px;
+	}
+
+	/*Dashboard Page*/
+	#lotDetailsModal footer .select-lot-btn {
+		width: 170px;
+	}
+	footer {
+		justify-content: space-between;
+		padding: 10px 20px;
+	}
+}
+@media screen and (max-width: 414px){
+	#progressbar {
+	    padding: 10px;
+	}
+}
+@media screen and (max-width: 390px){
+	/*Login Page*/
+	.login-wrpr .container, .registration-wrpr .container {
+	    padding: 1rem 0;
+	}
+	.login-wrpr .container .header-wrpr .header {
+	    left: 39%;
+	}
+	.login-wrpr .container .header-wrpr .underline-y {
+	    width: 30%;
+	    left: 37%;
+	}
+	.registration-wrpr .container .header {
+	    font-size: 27px;
+	}
+	.registration-wrpr .container .header-wrpr .underline-y{
+		width: 87%;
+	    bottom: -5px;
+	    left: 3%;
+	}
+	.login-wrpr form .login-btn, .registration-wrpr form .create-account-btn, .login-wrpr form .fb-login-btn, .registration-wrpr form .fb-login-btn, .registration .form-group .next-btn {
+	    width: 75%;
+	}
+
+	/*Registration Page*/
+	#progressbar #personal:before, #progressbar #basic:before, #progressbar #homeAddress:before{
+		font-size: 14px;
+	    padding: 4px 10px;
+	}
+	#progressbar{
+		padding: 10px 0;
+	}
+	#progressbar #basic:before, #progressbar #homeAddress:before{
+		padding: 4px 9px;
+	}
+
+	/*Client Portal*/
+	#checkout_payment_terms .modal-body .content h1, #payment_method .modal-body .content h1, #payment_method2 .modal-body .content h1, .modal-body .content h1 {
+	    font-size: 20px;
+	}
+	.purchase-confirm-sec .items-list .card p, .purchase-confirm-sec .items-list .card label, .purchase-confirm-sec .right-sec label {
+		font-size: 10px;
+	}
+	.purchase-confirm-sec .card .details .lot-details .col-4 {
+		max-width: 100%;
+		flex: 0 0 50%;
+	}
+}
+@media screen and (max-width: 375px){
+	/*Registration Page*/
+	#progressbar li {
+	    font-size: 11px;
+	    display: flex;
+	    align-items: center;
+	}
+	#progressbar #personal:before, #progressbar #basic:before, #progressbar #homeAddress:before {
+	    height: 30px;
+	    width: 30px;
+	    text-align: center;
+	}
+
+	/*Client's Portal - Dashboard*/
+	.dashboard h1 {
+	    font-size: 28px;
+	} 
+	.dashboard .payment-reminder-wrpr .price, .dashboard .payment-reminder-wrpr .pay-now,
+	.dashboard .purchaselot-btn {
+		width: 100%;
+	}
+	.dashboard .payment-reminder-wrpr .pay-now, .dashboard .purchaselot-btn {
+		font-size: 18px;
+	    height: 60px;
+	}
+	.dashboard .payment-reminder-wrpr .price p {
+	    font-size: 16px;
+	}
+	.dashboard .welcome-back, .dashboard .payment-reminder-wrpr, .dashboard .abandoned-cart {
+		padding: 0;
+	}
+	.dashboard .payment-reminder-wrpr p, .dashboard .abandoned-cart p {
+	    font-size: 16px;
+	}
+	.dashboard .abandoned-cart .item .remove-btn {
+	    right: 6px;
+	    top: 6px;
+	}
+	.dashboard .abandoned-cart .item h5, .dashboard .abandoned-cart .item span {
+	    font-size: 14px;
+	}
+}
+@media screen and (max-width: 360px){
+	/*Login Page*/
+	.registration-wrpr .container .header {
+	    font-size: 25px;
+	}
+	.break span{
+		left: 44%;
+	}
+}
+@media screen and (max-width: 320px){
+	/*Login Page*/
+	.login-wrpr .container .header-wrpr .header {
+	    left: 35%;
+	}
+	.login-wrpr .container .header-wrpr .underline-y {
+	    width: 40%;
+	    left: 31%;
+	}
+	.break span{
+		left: 43%;
+	}
+	.registration-wrpr .container .header {
+	    font-size: 22px;
+	}
+	.login-wrpr form label, .registration-wrpr form label, .registration .form-group label, 
+	.login-wrpr form input, .registration-wrpr form input, .registration .form-group input, 
+	.registration .form-group select, .login-wrpr form .login-btn, .registration-wrpr form .create-account-btn, 
+	.login-wrpr form .fb-login-btn, .registration-wrpr form .fb-login-btn, .registration .form-group .next-btn {
+	    font-size: 14px;
+	}
+
+	/*Client's Portal - Dashboard*/
+	.dashboard .payment-reminder-wrpr, .dashboard .abandoned-cart {
+	    margin: 60px auto;
+	}
+}

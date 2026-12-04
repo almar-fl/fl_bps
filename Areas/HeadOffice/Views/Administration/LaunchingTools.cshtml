@@ -1,0 +1,167 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "LaunchingTools";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="launchingToolsModel" v-cloak>
+    <div class="card">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                <i class="fa fa-map-marker-alt"></i> Hold Lots
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="input-group">
+                        <select class="form-control mb-3" style="border-radius: 5px;" v-model="ProjectCode" v-on:change="GetLotList">
+                            <option v-for="item in Projects" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="input-group">
+                        <select class="form-control mb-3" v-model="TableFilterModel.StatusCode" v-on:change="GetLotList">
+                            <option value="LOT_STATUS_A">Available</option>
+                            <option value="LOT_STATUS_H">Hold</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <search-input class="mb-3" v-model="TableFilterModel.SearchTerm" v-on:search="GetLotList"></search-input>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Lot Description</th>
+                                    <th>Total Price</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item in LotList">
+                                    <td>{{item.LotDescription}}</td>
+                                    <td>{{item.NetTotalPrice}}</td>
+                                    <td>{{item.LotStatusName}}</td>
+                                    <td class="text-center">
+                                        <button class="btn btn-success" v-show="item.LotStatusName == 'Hold'" v-on:click="SetLotToAvailable(item.Id, item.Key, item.LotDescription)">
+                                            <i class="fa fa-folder-open"></i> AVAILABLE
+                                        </button>
+                                        <button class="btn btn-secondary" v-show="item.LotStatusName == 'Available'" v-on:click="SetLotToHold(item.Id, item.Key, item.LotDescription)">
+                                            <i class="fa fa-hand"></i> HOLD
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr v-if="LotList.length == 0" class="text-center">
+                                    <td colspan="4" class="text-danger"><i class="fa fa-ban"></i> No data found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                <i class="fa fa-map-marked-alt"></i> Launching Tools
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div v-cloak v-show="ResultMessage.Message != ''" class="alert alert-dismissible notify" v-bind:class="{ 'alert-success' : ResultMessage.IsSuccessful, 'alert-danger' : !ResultMessage.IsSuccessful }" id="notify">
+                @*<a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>*@
+                <strong>
+                    {{ ResultMessage.Message }} <br />
+                </strong>
+            </div>
+            <div class="row mb-3">
+                <div class="col-lg-6 mb-3">
+                    <label class="text-info"><i class="fa fa-file-alt"></i> Assign PA# to Null Payment Transactions </label><br />
+                    <label>Reference No</label>
+                    <input type="text" class="form-control mb-3" v-model="OrderReference1" placeholder="Please Enter Reference No here..." />
+                    <button class="btn btn-primary float-right" v-on:click="CheckNullPAbyOrderRef"><i class="fa fa-check-circle"></i> Assign</button>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label class="text-info"><i class="fa fa-file-alt"></i> Check Empty Temp Lot Transactions </label><br />
+                    <label>Reference No</label>
+                    <input type="text" class="form-control mb-3" v-model="OrderReference2" placeholder="Please Enter Reference No here..." />
+                    <button class="btn btn-primary float-right" v-on:click="CheckEmptyTempLotTransactions"><i class="fa fa-check-circle"></i> Check</button>
+                </div>
+                <div class="col-lg-12 mb-3" align="center">
+                    <hr />
+                    <label class="text-info"><i class="fa fa-search"></i> Check Null PA# </label><br />
+                    <button class="btn btn-secondary" v-on:click="CheckNullPA('OFFICE')"><i class="fa fa-check-circle"></i> Check Office Null PA#</button>
+                    <button class="btn btn-success" v-on:click="CheckNullPA('FLDI')"><i class="fa fa-check-circle"></i> Check Dragonpay Null PA#</button>
+                    <button class="btn btn-warning" v-on:click="CheckNullPA('18071858')"><i class="fa fa-check-circle"></i> Check Pesopay Null PA#</button>
+                    <hr />
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label class="text-info"><i class="fa fa-link"></i> Link Lot</label>
+                    <select class="form-control mb-3" style="border-radius: 5px;" v-model="ProjectCode" v-on:change="">
+                        <option v-for="item in Projects" v-bind:value="item.Value">
+                            {{ item.Text }}
+                        </option>
+                    </select>
+                    <input type="text" class="form-control" v-model="Username" placeholder="Enter Username here..." />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.Username }}</span>
+                    <input type="text" class="form-control mt-3" v-model="PurchaseAgreementNumber" placeholder="Enter Purchase Agreement Number here..." />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.PurchaseAgreementNumber }}</span>
+                    <button class="btn btn-primary float-right mt-3" v-on:click="LinkLot"><i class="fa fa-link"></i> Link</button>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label class="text-info"><i class="fa fa-shopping-cart"></i> Clear Cart</label>
+                    <input type="text" class="form-control" v-model="CartUsername" placeholder="Enter Cart Username here..." />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.CartUsername }}</span>
+                    <button class="btn btn-secondary float-right mt-3" v-on:click="ClearCart"><i class="fa fa-trash"></i> Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var adminUsername = "@AdminWebAuthObject.AdministrationAuthenticatedUser.UN";
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#adminTools").addClass("active");
+            $("#launchingToolsMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Admin Tools");
+    </script>
+    @{
+        <script>
+            //Set Navbar as active
+            $(document).ready(function () {
+                $("#adminTools").addClass("active");
+            });
+        </script>
+
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/LaunchingToolsViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/LaunchingToolsViewModel.js"></script>
+
+        }
+    }
+}
+

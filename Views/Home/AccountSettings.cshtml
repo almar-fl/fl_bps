@@ -1,0 +1,156 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "AccountSettings";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- MAIN -->
+<section class="dashboard account-settings" id="accountSettingsModel" v-cloak>
+    <h1 class="page-title">Account Settings</h1>
+
+    <div class="content">
+        <a href="~/Home/MyProfile">Profile<span>@WebAuthObject.AuthenticatedUser.FN</span></a>
+        <button id="changePassword">Change Password</button>
+        <div id="changePassword_wrapper">
+            <div v-cloak v-show="ResultMessage.Messages.length > 0" v-bind:class="{ 'valid-bg' : ResultMessage.IsSuccessful, 'invalid-bg' : !ResultMessage.IsSuccessful }" class="row">
+                <div class="col-lg-12">
+                    <!--header here-->
+                    <label v-show="ResultMessage.IsSuccessful" class="text-success font-weight-bold">✔️ Change Password Successful</label>
+                    <label v-show="!ResultMessage.IsSuccessful" class="text-danger font-weight-bold">❌ Change Password Failed</label>
+                    <!--body here-->
+                    <ul>
+                        <li v-for="message in ResultMessage.Messages"><small v-bind:class="{ 'text-success' : ResultMessage.IsSuccessful, 'text-danger' : !ResultMessage.IsSuccessful }">{{ message }}</small></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Current Password -->
+            <div class="form-group">
+                <label>Current Password</label>
+                <div class="input-group" id="currentPassword">
+                    <input class="form-control" type="password" v-model="CurrentPassword" v-on:keyup.enter="ChangePassword" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$">
+                    <div class="input-group-addon">
+                        <a href="" class="eyes-close"><img src="~/Content/Images/icons/eye-closed.png"></a>
+                        <a href="" class="eyes-open"><img src="~/Content/Images/icons/eye-open.png"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Password -->
+            <div class="form-group">
+                <label>New Password</label>
+                <div class="input-group" id="newPassword">
+                    <input class="form-control" type="password" v-model="NewPassword" v-on:keyup.enter="ChangePassword" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$">
+                    <div class="input-group-addon">
+                        <a href="" class="eyes-close"><img src="~/Content/Images/icons/eye-closed.png"></a>
+                        <a href="" class="eyes-open"><img src="~/Content/Images/icons/eye-open.png"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirm New Password -->
+            <div class="form-group">
+                <label>Confirm New Password</label>
+                <div class="input-group" id="confirm_newPassword">
+                    <input class="form-control" type="password" v-model="ConfirmPassword" v-on:keyup.enter="ChangePassword" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$">
+                    <div class="input-group-addon">
+                        <a href="" class="eyes-close"><img src="~/Content/Images/icons/eye-closed.png"></a>
+                        <a href="" class="eyes-open"><img src="~/Content/Images/icons/eye-open.png"></a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn save-new-psw" v-on:click="ChangePassword">Save New Password</button>
+        </div>
+        <div class="mt-5"></div>
+        @if (WebAuthObject.AuthenticatedUser.IA)
+        {
+            <a class="" href="~/Home/AgentModule">Agent Module</a>
+        }
+        <a class="" href="~/Home/PrivacyPolicy">Policies and Guidelines</a>
+        <a href="~/Public/ContactUs" target="_blank">Contact Us</a>
+        <a href="#faqs">FAQs</a>
+
+        @using (Html.BeginForm("LogOff", "Public", FormMethod.Post,
+                             new { enctype = "multipart/form-data", id = "logoutForm", @class = "m-0" }))
+        {
+            <a class="mt-5 logout" href="#" onclick="document.getElementById('logoutForm').submit();" tabindex="-1">
+                Log out
+            </a>
+        }
+    </div>
+</section>
+
+@section Scripts{
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AccountSettingsViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AccountSettingsViewModel.js"></script>
+
+        }
+    }
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var userFL = '@WebAuthObject.AuthenticatedUser.FL';
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Account");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Account_Img").src = "/Content/Images/icons/client-portal/account-2.png";
+        });
+
+		$(function() {
+			$('#changePassword_wrapper').hide();
+			$('.eyes-open').hide();
+
+			// Toggle Change Password Div
+			$('#changePassword').click(function() {
+				$('#changePassword_wrapper').slideToggle();
+			});
+
+			// Show/Hide Password on Change Password
+			$("#currentPassword a").on('click', function(event) {
+		        event.preventDefault();
+		        if($('#currentPassword input').attr("type") == "text"){
+		            $('#currentPassword input').attr('type', 'password');
+					$('#currentPassword .eyes-close').show();
+		            $('#currentPassword .eyes-open').hide();
+		        }else if($('#currentPassword input').attr("type") == "password"){
+		            $('#currentPassword input').attr('type', 'text');
+		            $('#currentPassword .eyes-open').show();
+					$('#currentPassword .eyes-close').hide();
+		        }
+		    });
+
+		    $("#newPassword a").on('click', function(event) {
+		        event.preventDefault();
+		        if($('#newPassword input').attr("type") == "text"){
+		            $('#newPassword input').attr('type', 'password');
+					$('#newPassword .eyes-close').show();
+		            $('#newPassword .eyes-open').hide();
+		        }else if($('#newPassword input').attr("type") == "password"){
+		            $('#newPassword input').attr('type', 'text');
+		            $('#newPassword .eyes-open').show();
+					$('#newPassword .eyes-close').hide();
+		        }
+		    });
+
+		    $("#confirm_newPassword a").on('click', function(event) {
+		        event.preventDefault();
+		        if($('#confirm_newPassword input').attr("type") == "text"){
+		            $('#confirm_newPassword input').attr('type', 'password');
+					$('#confirm_newPassword .eyes-close').show();
+		            $('#confirm_newPassword .eyes-open').hide();
+		        }else if($('#confirm_newPassword input').attr("type") == "password"){
+		            $('#confirm_newPassword input').attr('type', 'text');
+		            $('#confirm_newPassword .eyes-open').show();
+					$('#confirm_newPassword .eyes-close').hide();
+		        }
+		    });
+		})
+    </script>
+}

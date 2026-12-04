@@ -1,0 +1,82 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "Online Lot Booking";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<div id="lotBookingModel" class="ph-map-margin" v-cloak>
+    <div class="row m-0">
+        <div class="col-lg-4 mb-3">
+            <div class="">
+                <h4>Let's get started.</h4>
+                <h1 class="text-custom-green">Where's your preferred <br>location?</h1>
+            </div>
+        </div>
+        <div class="col-lg-8" align="left">
+            <button class="btn ph_button luzon_button" v-on:click="SelectLocation('LUZON')">
+                <i class="fa fa-map-marker-alt"></i> Luzon with {{LuzonCount}} Parks <i class="fa fa-arrow-right"></i>
+            </button>
+            <button class="btn ph_button visayas_button" v-on:click="SelectLocation('VISAYAS')">
+                <i class="fa fa-map-marker-alt"></i> Visayas with {{VisayasCount}} Parks <i class="fa fa-arrow-right"></i>
+            </button>
+            <button class="btn ph_button mindanao_button" v-on:click="SelectLocation('MINDANAO')">
+                <i class="fa fa-map-marker-alt"></i> Mindanao with {{MindanaoCount}} Parks <i class="fa fa-arrow-right"></i>
+            </button>
+            <img src="~/Content/Images/philippine-map1.png" class="ph_map m-0" />
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="payOnlyWithCard" tabindex="-1" role="dialog" aria-labelledby="payOnlyWithCard" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-warning font-weight-bold" id="payOnlyWithCard"><i class="fa fa-exclamation-triangle"></i> Notice</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <center>
+                            <img src="~/Content/Images/success-payment.png" width="200" />
+                        </center>
+                    </div>
+                    <div class="col-lg-8">
+                        <h5 class="m-0 font-weight-bold">Online lot purchase will require credit/debit card. Do you want to proceed?</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="yes" data-dismiss="modal"><i class="fa fa-check-circle"></i> Yes</button>
+                <button type="button" class="btn btn-danger" id="no" data-dismiss="modal"><i class="fa fa-ban"></i> No</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        var loc = '';
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Purchase");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Purchase_Img").src = "/Content/Images/icons/client-portal/purchase-2.png";
+        });
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/LotBookingViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/LotBookingViewModel.js"></script>
+
+        }
+    }
+}

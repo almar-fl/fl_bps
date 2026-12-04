@@ -1,0 +1,120 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "VerifyAccount";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+    var Project = ViewBag.Project;
+    var ProspectId = ViewBag.ProspectId;
+    var MobileNo = ViewBag.MobileNo;
+    var IsVerified = ViewBag.IsVerified;
+}
+
+<div class="contact-background mt-10">
+    <div id="verifyAccountModel" v-cloak>
+        <div class="container NoRegisteredMobileNumber-body">
+            <!-- Nested Row within Card Body -->
+            <div>
+                <div class="row">
+                    <div class="col-lg-12 visible-lg visible-md visible-sm visible-xs zero">
+                        <div class="p-5">
+                            <center>
+                                <img src="~/Content/Images/final-logo.png" height="80" class="signin-logo visible-xl visible-lg" />
+                                <img src="~/Content/Images/final-logo.png" height="60" class="signin-logo visible-md visible-sm visible-xs" />
+                            </center>
+
+                            <div class="alert alert-success alert-dismissible mt-5 notify" id="notify-success">
+                                <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                                <h5 class="font-weight-bold" v-for="message in ResultMessage.Messages"><i class="fa fa-check-circle"></i> {{message}}</h5>
+                            </div>
+                            <div class="alert alert-danger alert-dismissible mt-5 notify" id="notify-error">
+                                <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                                <h5 class="font-weight-bold" v-for="message in ResultMessage.Messages"><i class="fa fa-exclamation-triangle"></i> {{message}}</h5>
+                            </div>
+
+                            @if (IsVerified)
+                            {
+                                <div class="row">
+                                    <div class="col-lg-12 mb-5" align="center">
+                                        <h2 class="text-success"><i class="fa fa-user-check"></i> Your account is already verified</h2>
+                                    </div>
+                                    <div class="col-lg-12" align="right">
+                                        <a href="~/Public/Login" class="btn btn-primary"><i class="fa fa-sign-in-alt"></i> Go back to log in page</a>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <h5 class="font-weight-bold text-primary"><i class="fa fa-pen"></i> Please fill all the fields below to create your MyForestLake Customer Portal account.</h5>
+
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <div class="input-group input-group-icon">
+                                                <input type="text" class="form-control" v-model="Username" placeholder="Enter your username here.." />
+                                                <span class="input-group-addon">
+                                                    <span class="icon icon-lg">
+                                                        <i class="fa fa-user"></i>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                            <span class="text-red font-weight-bold">{{ ErrorModel.Username }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <div class="input-group input-group-icon">
+                                                <input type="password" class="form-control" v-model="Password" placeholder="Enter your password here..." />
+                                                <span class="input-group-addon">
+                                                    <span class="icon icon-lg">
+                                                        <i class="fa fa-lock"></i>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                            <span class="text-red font-weight-bold">{{ ErrorModel.Password }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="form-group">
+                                            <div class="input-group input-group-icon">
+                                                <input type="password" class="form-control" v-model="ConfirmPassword" placeholder="Enter your password again here..." />
+                                                <span class="input-group-addon">
+                                                    <span class="icon icon-lg">
+                                                        <i class="fa fa-lock"></i>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                            <span class="text-red font-weight-bold">{{ ErrorModel.ConfirmPassword }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12" align="right">
+                                        <button class="btn btn-success" v-on:click="Signup"><i class="fa fa-check-circle"></i> Confirm</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><div class="signin-break"></div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        <script>
+            var Project = '@Project';
+            var ProspectId = '@ProspectId';
+            var MobileNo = '@MobileNo';
+        </script>
+
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/VerifyAccountViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/VerifyAccountViewModel.js"></script>
+
+        }
+    }
+}

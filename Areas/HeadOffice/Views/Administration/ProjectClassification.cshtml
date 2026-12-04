@@ -1,0 +1,160 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Project Classification";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+<div id="projectClassificationModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Project Classifications
+
+            </h5>
+            <button class="btn btn-primary m-0 float-right" v-on:click="AddNew" data-toggle="modal"><i class="fa fa-plus"></i> Add new</button>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="table-responsive mb-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Project</th>
+                            <th class="text-center">Single Site?</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in List">
+                            <td data-label="Name">{{ item.Name }}</td>
+                            <td data-label="Project"> {{ item.ProjectCode }} </td>
+                            <td data-label="Single Site?">
+                                &nbsp;
+                                <input class="form-control pull-left" type="checkbox" v-model="item.IsSingle" disabled />
+                            </td>
+                            <td data-label="Action" class="no-break" align="center">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-warning p-3" v-on:click="Edit(item.Id)"><i class="fas fa-edit fa-box-size"></i> </button>
+                                    <span class="custom-tooltiptext text-uppercase">EDIT</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-danger p-3" v-on:click="Delete(item.Id)"><i class="fas fa-trash-alt fa-box-size"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">DELETE</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr v-if="List.length == 0">
+                            <td class="text-center" colspan="4">No record found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL -->
+    <div class="modal fade" id="ProjectClassification-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl mb-3" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Project Classifications</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Project Code:</label>
+                                <select class="form-control form__validate--focused" v-model="ProjectCode" v-on:change="GetLandOwners" required>
+                                    <option v-for="option in Projects" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                            </div>
+                        </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Land Owner:</label>
+                                <select class="form-control" v-model="LandOwnerIdKey">
+                                    <option v-for="option in LandOwners" v-bind:value="option.Value">
+                                        {{ option.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Name:</label>
+                                <input type="text" class="form-control" v-model="Name" placeholder="Enter name here..." />
+                            </div>
+                        </div>
+                    </div>
+                            <div class="row mb-3">
+                                <label class="col-4">Single Site?</label>
+                                <input class="col-1 form-control" type="checkbox" v-model="IsSingle" />
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <label>Google Map URL:</label>
+                                        <input type="text" class="form-control" v-model="GoogleMapURL" placeholder="Enter google map url here..." />
+                                    </div>
+                                </div>
+                            </div>
+
+                                    <hr />
+                                    <div class="pull-right">
+                                        <button class="btn btn-success" v-on:click="Save"><i class="fas fa-save"></i> Save</button>
+                                        <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @{
+        <script>
+            //Set Navbar as active
+            $(document).ready(function () {
+                $("#systemConfig").addClass("active");
+                $("#projectClassificationMenu").addClass("active");
+            });
+
+            //Change Title
+            $('#TitleHeader').text("System Configuration");
+        </script>
+
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/ProjectClassificationViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/ProjectClassificationViewModel.js"></script>
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

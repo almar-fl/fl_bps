@@ -1,0 +1,460 @@
+.checkout-sec {
+	height: 100vh;
+	position: relative;
+	padding: 4rem 0 0 0;
+	font-family: 'Rubik' !important;
+}
+.checkout-sec .close, .checkout-sec .prev-step, .modal .prev-step,
+#checkout_payment_terms .close, #checkout_payment_terms .prev-step,
+#policy_modal .close, #policy_modal .prev-step, #transaction_summary .close,
+#transaction_summary .prev-step, .modal .close, .modal .prev-step {
+	/*background: none;
+	opacity: 1 !important;
+	position: fixed;
+	top: 40px;
+	outline: none !important;
+	border: none !important;
+	z-index: 2;
+	cursor: pointer;*/
+}
+.checkout-sec .prev-step, .modal .prev-step, #policy_modal .prev-step,
+#transaction_summary .prev-step, .modal .prev-step {
+	left: 60px;
+}
+.checkout-sec .close, #policy_modal .close, #transaction_summary .close,
+.modal .close {
+	/*right: 60px;*/
+}
+.checkout-sec .page-title, .modal .page-title {
+	text-align: center;
+	font-family: 'Rubik';
+	font-weight: 500;
+	color: #000;
+}
+.overlay-wrapper {
+	background-color: #f8f8f8;
+	border-top: 1px solid #e4e4e4;
+	position: sticky;
+	bottom: 0;
+	width: 100%;
+	padding: 15px 60px;
+
+	display: flex;
+	justify-content: end;
+	align-items: center;
+}
+.overlay-wrapper p {
+    margin: 0;
+    font-family: 'Rubik';
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+}
+.overlay-wrapper h1 {
+    margin: 0;
+    font-family: 'Rubik';
+    font-size: 30px;
+    font-weight: 500;
+    color: #c7b12c;
+}
+.overlay-wrapper h5 {
+	font-family: 'Rubik';
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 22px;
+	color: #00673D;
+	margin-bottom: 15px;
+}
+.overlay-wrapper .checkout-btn {
+	width: 227px;
+	height: 55px;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+	color: #fff;
+	background-color: #00673D;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.checkout-sec .checkout-steps, #checkout_payment_terms .modal-body .checkout-steps,
+#transaction_summary .modal-body .checkout-steps, .modal .modal-body .checkout-steps {
+	font-family: 'Rubik';
+	color: #515151;
+	text-align: center;
+	font-weight: 400;
+}
+.checkout-sec .content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.checkout-sec .content, #checkout_payment_terms .modal-body .content,
+#policy_modal .modal-body .content, #transaction_summary .content,
+.modal .content {
+	width: 50%;
+	min-height: 59vh;
+	margin: 60px auto;
+    margin-bottom: 90px;
+}
+.checkout-sec .content p, #checkout_payment_terms .modal-body .content p,
+#transaction_summary .content p {
+	font-family: 'Rubik';
+	font-size: 22px;
+    color: #737373;
+}
+.checkout-sec .content button, .checkout-sec .content .agent-id-wrapper .validate-btn,
+#checkout_payment_terms .modal-body .content button, .modal .modal-body .content button {
+	font-family: 'Rubik';
+	font-size: 22px;
+	font-weight: 400;
+	background-color: #fff;
+	border: 2px solid #ADB3BC;
+	text-align: center;
+	color: #000;
+	width: 45%;
+	margin-right: 10px;
+	border-radius: 8px;
+	height: 55px;
+}
+.checkout-sec .content button:focus, .checkout-sec .content .agent-id-wrapper .validate-btn {
+	color: #00673D;
+	border: 2px solid #00673D;
+	background-color: #EFEFEF;
+	box-shadow: none;
+}
+.checkout-sec .content .agent-id-wrapper {
+	margin-top: 80px;
+	text-align: center;
+	display: none;
+}
+.checkout-sec .content .agent-id-wrapper label, #policy_modal .modal-body .content p {
+	font-family: 'Rubik';
+	font-weight: 400;
+	color: #515151;
+}
+.checkout-sec .content .agent-id-wrapper input {
+	border: 2px solid #f8f8f8;
+    background-color: #f8f8f8;
+    font-family: 'Rubik';
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+	height: 55px;
+	border-radius: 8px;
+}
+.checkout-sec .content .agent-id-wrapper .form-group {
+	width: 50%;
+	margin-right: 10px;
+}
+.checkout-sec .content .agent-id-wrapper .validate-btn {
+	margin-top: 15px;
+}
+.checkout-sec .content .agent-id-wrapper .validate-btn:hover {
+	background-color: #00673D;
+	border-color: #00673D;
+	color: #fff;
+}
+/*modal css for this page only*/
+#checkout_payment_terms .modal-dialog, #checkout_payment_terms .modal-body,
+#policy_modal .modal-dialog, #transaction_summary .modal-dialog,
+#payment_method .modal-dialog, #payment_method2 .modal-dialog, .modal-dialog {
+	max-width: 100%;
+	margin: 0;
+	height: auto;
+	font-family: 'Rubik' !important;
+}
+#checkout_payment_terms .modal-content, #policy_modal .modal-content,
+#transaction_summary .modal-content, #payment_method .modal-content, #payment_method2 .modal-content,
+.modal-content {
+	border: 0;
+}
+#checkout_payment_terms .modal-body, #policy_modal .modal-body,
+#transaction_summary .modal-body, #payment_method .modal-body, #payment_method2 .modal-body,
+.modal-body {
+	padding: 4rem 0;
+	background-color: #fff;
+}
+#checkout_payment_terms .modal-body h1, #policy_modal .modal-body h1,
+#transaction_summary .modal-body h1, #payment_method .modal-body h1, #payment_method2 .modal-body h1,
+.modal-body h1 {
+    font-family: 'Rubik';
+    text-align: center;
+    font-weight: 500;
+}
+#checkout_payment_terms .modal-body .content, #policy_modal .modal-body .content,
+#transaction_summary .modal-body .content, #payment_method2 .modal-body .content,
+.modal-body .content {
+ 	width: 60%;
+}
+#checkout_payment_terms .modal-body .content h1, #payment_method .modal-body .content h1,
+#payment_method2 .modal-body .content h1, .modal-body .content h1 {
+	font-size: 24px;
+}
+#checkout_payment_terms .modal-body .overlay-wrapper,
+#policy_modal .modal-body .overlay-wrapper {
+	justify-content: space-between;
+}
+#checkout_payment_terms .modal-body #payment_terms_tabs li a{
+	padding: 0;
+    background-color: #fff;
+	color: #ADB3BC;
+	font-weight: 400;
+	margin-right: 15px;
+}
+#checkout_payment_terms .modal-body #payment_terms_tabs li a.active {
+	padding: 0;
+    background-color: #fff;
+    color: #00673D;
+    font-weight: 400;
+    border-bottom: 3px solid #00673D;
+    border-radius: 0;
+    padding-bottom: 4px;
+}
+#checkout_payment_terms .modal-body .tab-content button {
+	border: 2px solid #ADB3BC;
+    height: 49px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #000;
+    margin: auto;
+    margin-bottom: 10px;
+    width: 36%;
+    text-align: center;
+    position: relative;
+    display: block;
+}
+#checkout_payment_terms .modal-body .tab-content button img {
+	float: right;
+}
+#checkout_payment_terms .modal-body .tab-content button:focus,
+#payment_method .modal-body .payment-options button:focus {
+	border-color: #00673D;
+	color: #00673D;
+	font-weight: 500;
+	background-color: #EFEFEF;
+	box-shadow: none;
+}
+#checkout_payment_terms .modal-body .overlay-wrapper .payment-terms-details p,
+#policy_modal .modal-body .overlay-wrapper .payment-terms-details p {
+	color: #515151;
+}
+#checkout_payment_terms .modal-body .overlay-wrapper .payment-sched,
+#policy_modal .modal-body .overlay-wrapper .payment-sched {
+	color: #00673D;
+    font-size: 14px;
+    text-decoration: underline;
+    display: block;
+    margin-top: 8px;
+}
+#checkout_payment_terms .modal-body .overlay-wrapper .price-off,
+#policy_modal .modal-body .overlay-wrapper .price-off {
+	color: #ADB3BC;
+    text-decoration: line-through;
+    display: inline-block;
+}
+#checkout_payment_terms .modal-body .overlay-wrapper .discount,
+#policy_modal .modal-body .overlay-wrapper .discount {
+	margin-left: 8px;
+	color: #C7B12C;
+	font-size: 14px;
+	text-decoration: none !important;
+}
+#transaction_summary .modal-body, .modal .modal-body {
+	height: auto;
+	overflow: auto;
+	padding-bottom: 0;
+}
+#transaction_summary .modal-body .content .card {
+	border: 1px solid #E4E4E4;
+	margin-bottom: 15px;
+	border-radius: 6px;
+	padding: 1rem;
+}
+#transaction_summary .card .lot-no {
+	font-size: 22px;
+	font-weight: 500;
+	color: #00673D;
+}
+#transaction_summary .card .lot-code {
+	font-size: 18px;
+	font-weight: 400;
+	color: #000;
+}
+#transaction_summary .card .lot-details {
+	margin-left: 0;
+    margin-right: 0;
+    background-color: #F8F8F8;
+    border-radius: 6px;
+    padding: 0.75rem 0;
+}
+#transaction_summary .card .lot-details label {
+	font-size: 14px;
+	color: #737373;
+	margin-bottom: 0px;
+}
+#transaction_summary .card .lot-details p {
+	font-size: 20px;
+	font-weight: 400;
+	color: #000;
+	margin-bottom: 0;
+	margin-left: 4px;
+	display: inline-block;
+}
+#transaction_summary .card .border-bottom {
+	border-bottom: 1px solid #EFEFEF;
+	padding: 8px 0;
+	margin-left: 0;
+	margin-right: 0;
+}
+#transaction_summary .card .border-bottom p {
+	margin-bottom: 0;
+	color: #000;
+	font-weight: 400;
+	font-size: 20px;
+}
+#transaction_summary .card .border-bottom label {
+	font-size: 16px;
+	color: #737373;
+	font-weight: 400;
+	margin: 0;
+}
+#transaction_summary .card input {
+	height: 50px;
+	border: 0;
+	background-color: #f8f8f8;
+	border-radius: 8px;
+	color: #000;
+	font-size: 20px;
+	font-weight: 400;
+	box-shadow: none;
+    width: 35%;
+}
+#payment_method2 .payment-row {
+	margin: 15px 0;
+    padding: 1rem;
+    background-color: #F8F8F8;
+}
+#payment_method2 .payment-row h5 {
+	margin-bottom: 15px;
+}
+#payment_method2 .payment-row button, #payment_method2 .payment-row .bank-wrap {
+	background-color: #fff;
+	width: 180px;
+	border: 2px solid #e5e5e5;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	padding: 1rem;
+	height: auto;
+	display: inline-block;
+}
+#payment_method2 .payment-row button:hover, #payment_method2 .payment-row .bank-wrap:hover {
+	border: 2px solid #00673D;
+}
+#payment_method2 .payment-row .bank-wrap img {
+	margin-bottom: 10px;
+}
+#payment_method2 .payment-row .bank-wrap p {
+	color: #000;
+	font-weight: 400;
+	font-size: 16px;
+	margin-bottom: 0;
+}
+.modal .modal-body {
+	/*padding: 4rem 0 0 0 !important;*/
+}
+#payment_method .modal-body .payment-options {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 60px 0;
+}
+#payment_method .modal-body .payment-options button {
+	margin-bottom: 10px;
+}
+#transaction_summary .card .details h2 {
+	color: #00673D;
+}
+#transaction_summary .card .details p {
+	font-size: 18px;
+    font-weight: 400;
+    color: #adb3bc;
+    margin: 0;
+}
+#transaction_summary .card .details label {
+	font-size: 14px;
+    color: #737373;
+    font-weight: 400;
+    margin: 0;
+}
+#transaction_summary .card .details .price {
+	margin-bottom: 0;
+	color: #000;
+	font-weight: 400;
+	font-size: 20px;
+	position: relative;
+}
+#transaction_summary .card .details .discount-off {
+	color: #C7B12C;
+	position: absolute;
+	right: 0;
+	bottom: -30px;
+	font-size: 18px;
+}
+#transaction_summary .card .details .lot-details {
+	margin: 45px 0 15px 0;
+	background-color: #F8F8F8;
+	border-radius: 6px;
+	padding: 0.75rem 0;
+}
+#transaction_summary .card .details .lot-details p {
+	font-size: 20px;
+	font-weight: 400;
+	color: #000;
+	margin-bottom: 0;
+	margin-left: 4px;
+	display: inline-block;
+}
+.border-bottom {
+	border-bottom: 1px solid #dee2e6 !important;
+	padding: 8px 0;
+	margin-left: 0;
+	margin-right: 0;
+}
+#basic_info_modal .content .form-group label {
+	color: #515151;
+}
+#basic_info_modal .content .form-group input, #basic_info_modal .content .form-group select {
+	background-color: #f8f8f8;
+	border-radius: 8px;
+	border: 0;
+	height: 50px;
+	padding: 1rem 1.75rem;
+	font-weight: 400;
+}
+#payment_method .overlay-wrapper, #basic_info_modal .overlay-wrapper,
+#payment_method2 .overlay-wrapper {
+	justify-content: space-between;
+}
+#payment_method .overlay-wrapper .price-breakdown, #basic_info_modal .overlay-wrapper .price-breakdown,
+#payment_method2 .overlay-wrapper .price-breakdown {
+	width: 350px;
+}
+#payment_method .overlay-wrapper .price-breakdown label, #basic_info_modal .overlay-wrapper .price-breakdown label,
+#payment_method2 .overlay-wrapper .price-breakdown label {
+	color: #515151;
+	font-size: 14px;
+	margin-bottom: 0;
+}
+#payment_method .overlay-wrapper .price-breakdown h6,
+#payment_method .overlay-wrapper .price-breakdown p,
+#basic_info_modal .overlay-wrapper .price-breakdown h6,
+#basic_info_modal .overlay-wrapper .price-breakdown p,
+#payment_method2 .overlay-wrapper .price-breakdown h6,
+#payment_method2 .overlay-wrapper .price-breakdown p {
+	font-size: 16px;
+}

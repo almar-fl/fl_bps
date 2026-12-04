@@ -1,0 +1,451 @@
+﻿
+<div v-show="IsStep5Done">
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Lot Details
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <label>Project</label><br />
+                    <h6>{{BookingSummary.Project}}</h6>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label>Lot Description</label><br />
+                    <h6>{{ContractDetails.Lot}}</h6>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label>Contract Balance</label><br />
+                    <h6>{{ ContractDetails.BalanceFormatted}}</h6>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label>Payment Status</label><br />
+                    <h6>{{ContractDetails.PaymentStatus}}</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Interment Schedule
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>Date Of Interment</label><br />
+                    <h6>{{moment(SelectedDate).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Time Of Interment</label><br />
+                    <h6>{{BookingSummary.SelectedTimeSlot}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Type Of Interment</label><br />
+                    <h6>{{BookingSummary.IntermentType}}</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Deceased #1 -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #1
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>Deceased Name</label><br />
+                    <h6>{{IntermentAppointmentDetails.DeceasedFirstName}} {{IntermentAppointmentDetails.DeceasedMiddleName}} {{IntermentAppointmentDetails.DeceasedLastName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Interment</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails.DateOfInterment).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Birth</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails.DateOfBirth).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Death</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails.DateOfDeath).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Interment Body Type</label><br />
+                    <h6>{{IntermentAppointmentDetails.IntermentBodyType}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Relation of the Deceased to the Lot Owner</label><br />
+                    <h6>{{IntermentAppointmentDetails.RelationToLotOwner }}</h6>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <label>Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                    <h6 v-if="IntermentAppointmentDetails.IsSeniorCitizen">Yes</h6>
+                    <h6 v-if="!IntermentAppointmentDetails.IsSeniorCitizen">No</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #2 -->
+    <div class="card mb-3" v-show="HasSecondDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #2
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>Deceased Name</label><br />
+                    <h6>{{IntermentAppointmentDetails2.DeceasedFirstName}} {{IntermentAppointmentDetails2.DeceasedMiddleName}} {{IntermentAppointmentDetails2.DeceasedLastName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Interment</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails2.DateOfInterment).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Birth</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails2.DateOfBirth).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Death</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails2.DateOfDeath).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Interment Body Type</label><br />
+                    <h6>{{IntermentAppointmentDetails2.IntermentBodyType}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Relation of the Deceased to the Lot Owner</label><br />
+                    <h6>{{IntermentAppointmentDetails2.RelationToLotOwner }}</h6>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <label>Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                    <h6 v-if="IntermentAppointmentDetails2.IsSeniorCitizen">Yes</h6>
+                    <h6 v-if="!IntermentAppointmentDetails2.IsSeniorCitizen">No</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #3 -->
+    <div class="card mb-3" v-show="HasThirdDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #3
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>Deceased Name</label><br />
+                    <h6>{{IntermentAppointmentDetails3.DeceasedFirstName}} {{IntermentAppointmentDetails3.DeceasedMiddleName}} {{IntermentAppointmentDetails3.DeceasedLastName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Interment</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails3.DateOfInterment).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Birth</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails3.DateOfBirth).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Death</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails3.DateOfDeath).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Interment Body Type</label><br />
+                    <h6>{{IntermentAppointmentDetails3.IntermentBodyType}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Relation of the Deceased to the Lot Owner</label><br />
+                    <h6>{{IntermentAppointmentDetails3.RelationToLotOwner }}</h6>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <label>Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                    <h6 v-if="IntermentAppointmentDetails3.IsSeniorCitizen">Yes</h6>
+                    <h6 v-if="!IntermentAppointmentDetails3.IsSeniorCitizen">No</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #4-->
+    <div class="card mb-3" v-show="HasFourthDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #4
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>Deceased Name</label><br />
+                    <h6>{{IntermentAppointmentDetails4.DeceasedFirstName}} {{IntermentAppointmentDetails4.DeceasedMiddleName}} {{IntermentAppointmentDetails4.DeceasedLastName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Interment</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails4.DateOfInterment).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Birth</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails4.DateOfBirth).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Death</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails4.DateOfDeath).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Interment Body Type</label><br />
+                    <h6>{{IntermentAppointmentDetails4.IntermentBodyType}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Relation of the Deceased to the Lot Owner</label><br />
+                    <h6>{{IntermentAppointmentDetails4.RelationToLotOwner }}</h6>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <label>Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                    <h6 v-if="IntermentAppointmentDetails4.IsSeniorCitizen">Yes</h6>
+                    <h6 v-if="!IntermentAppointmentDetails4.IsSeniorCitizen">No</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #5 -->
+    <div class="card mb-3" v-show="HasFifthDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #5
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>Deceased Name</label><br />
+                    <h6>{{IntermentAppointmentDetails5.DeceasedFirstName}} {{IntermentAppointmentDetails5.DeceasedMiddleName}} {{IntermentAppointmentDetails5.DeceasedLastName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Interment</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails5.DateOfInterment).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Birth</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails5.DateOfBirth).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Death</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails5.DateOfDeath).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Interment Body Type</label><br />
+                    <h6>{{IntermentAppointmentDetails5.IntermentBodyType}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Relation of the Deceased to the Lot Owner</label><br />
+                    <h6>{{IntermentAppointmentDetails5.RelationToLotOwner }}</h6>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <label>Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                    <h6 v-if="IntermentAppointmentDetails5.IsSeniorCitizen">Yes</h6>
+                    <h6 v-if="!IntermentAppointmentDetails5.IsSeniorCitizen">No</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deceased #6 -->
+    <div class="card mb-3" v-show="HasSixthDeceased">
+        <div class="card-header">
+            <h5 class="m-0">
+                Deceased #6
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>Deceased Name</label><br />
+                    <h6>{{IntermentAppointmentDetails6.DeceasedFirstName}} {{IntermentAppointmentDetails6.DeceasedMiddleName}} {{IntermentAppointmentDetails6.DeceasedLastName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Interment</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails6.DateOfInterment).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Birth</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails6.DateOfBirth).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Date of Death</label><br />
+                    <h6>{{moment(IntermentAppointmentDetails6.DateOfDeath).format('LL')}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Interment Body Type</label><br />
+                    <h6>{{IntermentAppointmentDetails6.IntermentBodyType}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Relation of the Deceased to the Lot Owner</label><br />
+                    <h6>{{IntermentAppointmentDetails6.RelationToLotOwner }}</h6>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <label>Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                    <h6 v-if="IntermentAppointmentDetails6.IsSeniorCitizen">Yes</h6>
+                    <h6 v-if="!IntermentAppointmentDetails6.IsSeniorCitizen">No</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marble -->
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Marble Details
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <div class="bg-marble mt-2 ml-auto mr-auto mv-marble">
+                        <div class="container">
+                            <img class="marble-img" :src="ContractDetails.EpitaphImageURL" />
+
+                            <div class="text-center mt-3">
+                                <label class="marble-cursive m-0">{{ ContractDetails.MarbleMessage }}</label>
+                            </div>
+
+                            <div class="text-center">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails.DeceasedFirstName }} {{ IntermentAppointmentDetails.DeceasedMiddleName }} {{ IntermentAppointmentDetails.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails.MarbleDate != '' ? IntermentAppointmentDetails.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasSecondDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails2.DeceasedFirstName }} {{ IntermentAppointmentDetails2.DeceasedMiddleName }} {{ IntermentAppointmentDetails2.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasSecondDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails2.MarbleDate != '' ? IntermentAppointmentDetails2.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasThirdDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails3.DeceasedFirstName }} {{ IntermentAppointmentDetails3.DeceasedMiddleName }} {{ IntermentAppointmentDetails3.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasThirdDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails3.MarbleDate != '' ? IntermentAppointmentDetails3.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasFourthDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails4.DeceasedFirstName }} {{ IntermentAppointmentDetails4.DeceasedMiddleName }} {{ IntermentAppointmentDetails4.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasFourthDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails4.MarbleDate != '' ? IntermentAppointmentDetails4.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasFifthDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails5.DeceasedFirstName }} {{ IntermentAppointmentDetails5.DeceasedMiddleName }} {{ IntermentAppointmentDetails5.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasFifthDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails5.MarbleDate != '' ? IntermentAppointmentDetails5.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center" v-show="HasSixthDeceased">
+                                <label class="marble-bold m-0">{{ IntermentAppointmentDetails6.DeceasedFirstName }} {{ IntermentAppointmentDetails6.DeceasedMiddleName }} {{ IntermentAppointmentDetails6.DeceasedLastName }}</label>
+                            </div>
+                            <div class="text-center" v-show="HasSixthDeceased">
+                                <label class="marble-regular m-0">{{ IntermentAppointmentDetails6.MarbleDate != '' ? IntermentAppointmentDetails6.MarbleDate : '' }}</label>
+                            </div>
+
+                            <div class="text-center mb-3">
+                                <label class="marble-cursive m-0">{{ ContractDetails.MarbleEpitaph }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0">
+                Payment Details
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="bg-success text-white">
+                                    <th>Fees</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Reservation Fee -->
+                                <tr>
+                                    <td colspan="3" class="text-uppercase font-weight-bold text-success">
+                                        Reservation Fee
+                                    </td>
+                                </tr>
+                                <tr v-for="(item, index) in ReservationFee">
+                                    <td data-label="Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{ item.NameOfFee }}</td>
+                                    <td align="right" data-label="Amount">₱{{ item.Amount.toFixed(2) }}</td>
+                                </tr>
+                                <!-- Lot Balance -->
+                                <tr>
+                                    <td colspan="3" class="text-uppercase font-weight-bold text-success">
+                                        Lot Balance
+                                    </td>
+                                </tr>
+                                <tr v-for="(item, index) in LotBalance">
+                                    <td data-label="Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{ item.NameOfFee }}</td>
+                                    <td align="right" data-label="Amount">₱{{ item.Amount.toFixed(2) }}</td>
+                                </tr>
+                                <!-- Interment Fee -->
+                                <tr>
+                                    <td colspan="3" class="text-uppercase font-weight-bold text-success">
+                                        Interment Fee
+                                    </td>
+                                </tr>
+                                <tr v-for="(item, index) in IntermentFees">
+                                    <td data-label="Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{ item.NameOfFee }}</td>
+                                    <td align="right" data-label="Amount">₱{{ item.Amount.toFixed(2) }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" align="right" style="font-size: 1.5rem;">
+                                        Total: <b>₱{{TotalAmountServices.toFixed(2)}}</b> <br />
+                                        <span style="font-size: 10px !important;">Subject to change based on final assessment</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 mb-3" align="right">
+            <button class="btn btn-secondary" v-on:click="ProceedToPrevious" v-show="CurrentStep != 1"><i class="fa fa-arrow-alt-circle-left"></i> PREVIOUS</button>
+            <button class="btn btn-success" v-on:click="Save">PROCEED TO PAYMENT <i class="fa fa-arrow-alt-circle-right"></i></button>
+        </div>
+    </div>
+</div>

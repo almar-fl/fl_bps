@@ -1,0 +1,70 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "ReIssueTransactionReceipt";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+    var status = ViewBag.Status;
+    var message = ViewBag.Message;
+}
+
+<div id="ReIssueTransactionReceiptModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                ReIssue Transaction Receipt
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-3">
+                </div>
+                <div class="col-lg-12">
+                    <input type="text" class="form-control mb-2" v-model="OrderRef" placeholder="Enter Order Reference No. here..." />
+                    <button class="btn btn-primary float-right" v-on:click="ReIssuePABAF">Submit</button>
+
+                    @if (status == "S")
+                    {
+                        <label class="text-success"><i class="fa fa-check-circle"></i> @message</label>
+                    }
+                    else if (status == "F")
+                    {
+                        <label class="text-danger"><i class="fa fa-times-circle"></i> @message</label>
+                    }
+                </div>
+                <div class="col-lg-3">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                </div>
+                <div class="col">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#adminTools").addClass("active");
+            $("#reissueTransansactionReceiptmenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Admin Tools");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/ReIssueTransactionReceiptViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/ReIssueTransactionReceiptViewModel.js"></script>
+
+        }
+    }
+}

@@ -1,0 +1,131 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "ReIssuePABAF";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+    var status = ViewBag.Status;
+    var message = ViewBag.Message;
+}
+
+<div id="ReIssuePABAFModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                ReIssue PAIR and BAF
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="input-group mb-2">
+                        <select class="form-control w-auto mr-2" style="border-radius: 5px;" v-model="ProjectCode">
+                            <option v-for="item in Projects" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                </div>
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table mb-5">
+                            <thead>
+                                <tr>
+                                    <th>Project Code</th>
+                                    <th>Purchase Agreement Number</th>
+                                    <th>Form Type</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item, index) in PurchaseAgreementNumberList" class="">
+                                    <td data-label="Project Code">{{item.ProjectCode}}</td>
+                                    <td data-label="Purchase Agreement Number"><input type="text" class="form-control" v-model="item.PurchaseAgreementNumber" placeholder="Enter Purhase Agreement Number" /></td>
+                                    <td data-label="Form Type">
+                                        <select class="form-control" v-model="item.FormType">
+                                            <option value="PA">Purchase Agreement And Interment Rights</option>
+                                            <option value="BAF">Buyer's Application Form</option>
+                                        </select>
+                                    </td>
+                                    <td data-label="Actions" class="no-break" align="center">
+                                        <button class="btn btn-danger" v-on:click="DeletePANumber(index)"><i class="fa fa-ban"></i> Remove</button>
+                                    </td>
+                                </tr>
+                                <tr class="text-center" v-if="PurchaseAgreementNumberList.length == 0">
+                                    <td colspan="4" class="text-danger"><i class="fa fa-ban"></i> No Purchase Agreement Number added.</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" align="center" class="pt-4">
+                                        <button class="btn btn-success p-3" v-on:click="AddPANumber"><i class="fa fa-plus-circle"></i> Add Another Purchase Agreement Number</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="float-right">
+                            <button class="btn btn-primary" v-on:click="SubmitPANumber"><i class="fa fa-paper-plane"></i> Submit List</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (AdminWebAuthObject.AdministrationAuthenticatedUser.UI == 1)
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="m-0 float-left">
+                    ReIssue PA and BAF
+                </h5>
+            </div>
+            <hr />
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-3">
+                    </div>
+                    <div class="col-lg-12">
+                        <input type="text" class="form-control mb-2" v-model="PurchaseAgreementNumber" placeholder="Enter Order Reference No. here..." />
+                        <button class="btn btn-primary float-right" v-on:click="ReIssuePABAF">Submit</button>
+
+                        @if (status == "S")
+                        {
+                            <label class="text-success"><i class="fa fa-check-circle"></i> @message</label>
+                        }
+                        else if (status == "F")
+                        {
+                            <label class="text-danger"><i class="fa fa-times-circle"></i> @message</label>
+                        }
+                    </div>
+                    <div class="col-lg-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#adminTools").addClass("active");
+            $("#reissuePABAFMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Admin Tools");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/ReIssuePABAFViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/ReIssuePABAFViewModel.js"></script>
+
+        }
+    }
+}

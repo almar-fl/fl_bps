@@ -1,0 +1,161 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "PDFViewer";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+    var filePath = ViewBag.FilePath;
+}
+
+<style>
+    .dashed-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%; /* Full width to center the content */
+    }
+
+    .line {
+        flex: 1;
+        height: 1px;
+        border-top: 1px dashed #000; /* Dashed line */
+    }
+
+    .title {
+        padding: 0 10px; /* Space around the title */
+        background: white; /* Match the background color */
+        white-space: nowrap; /* Prevent line breaks in the title */
+    }
+
+    /* Optional: Style the modal content */
+    #pdfViewerContainer {
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        cursor: grab;
+    }
+
+    .pdf-canvas {
+        cursor: grab;
+        position: absolute;
+    }
+
+        /* When dragging, change the cursor */
+        .pdf-canvas.grabbing {
+            cursor: grabbing;
+        }
+
+    .zoom-controls {
+        position: fixed; /* Position fixed relative to the viewport */
+        right: 10;
+        top: 40%;
+        z-index: 20;
+    }
+</style>
+
+<div class="card">
+    <div class="card-header">
+        <div class="row">
+            <div class="col"></div>
+            <div class="col" align="right">
+                <button class="btn btn-primary" onclick="downloadFile()"><i class="fa fa-file-download"></i> Download</button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="zoom-controls">
+            <!-- Zoom Controls -->
+            <button type="button" class="btn btn-secondary mb-3" onclick="zoomIn()"><i class="fa fa-magnifying-glass-plus"></i></button>
+            <br />
+            <button type="button" class="btn btn-secondary" onclick="zoomOut()"><i class="fa fa-magnifying-glass-minus"></i></button>
+        </div>
+        <!-- PDF Viewer Container -->
+        <div id="pdfViewerContainer" class="mb-3">
+            <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+    <script>
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#intermentMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("PDF Viewer");
+
+        function downloadFile() {
+            const link = document.createElement('a');
+            link.href = "@filePath";  // The file path or URL where the file is hosted
+            link.download = filePath.split('/').pop();  // Set the filename for download (optional)
+            link.click();
+        }
+
+
+        var filePath = "@filePath";
+        // Load the PDF
+        pdfjsLib.getDocument(filePath).promise.then(function (pdfDoc_) {
+            pdfDoc = pdfDoc_;
+            renderPage(pageNum); // Render the first page
+        });
+        // Set the initial zoom level and dragging state
+        let zoomLevel = 3;
+        let pdfDoc = null;
+        let pageNum = 1;
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let offsetX = 0, offsetY = 0;
+        const canvas = document.getElementById('pdfCanvas');
+        const context = canvas.getContext('2d');
+
+        // Render the PDF page with the current zoom level
+        function renderPage(pageNum) {
+            pdfDoc.getPage(pageNum).then(function (page) {
+                const viewport = page.getViewport({ scale: zoomLevel });
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                const renderContext = {
+                    canvasContext: context,
+                    viewport: viewport
+                };
+                page.render(renderContext);
+
+                $('.loading-wrapper').fadeOut();
+            });
+        }
+
+        // Render the PDF page with the current zoom level
+        function zoomIn() {
+            zoomLevel += 0.1; // Increase the zoom level by 0.1
+            renderPage(pageNum); // Re-render the page with the updated zoom level
+        }
+        function zoomOut() {
+            zoomLevel = Math.max(0.1, zoomLevel - 0.1); // Decrease the zoom level by 0.1, but prevent it from going below 0.1
+            renderPage(pageNum); // Re-render the page with the updated zoom level
+        }
+
+        // Mouse event listeners for dragging
+        canvas.addEventListener('mousedown', function (e) {
+            isDragging = true;
+            startX = e.clientX - offsetX;
+            startY = e.clientY - offsetY;
+            canvas.classList.add('grabbing'); // Change cursor to grabbing
+        });
+        window.addEventListener('mousemove', function (e) {
+            if (isDragging) {
+                offsetX = e.clientX - startX;
+                offsetY = e.clientY - startY;
+                canvas.style.transform = `translate(${offsetX}px, ${offsetY}px)`; // Move the canvas
+            }
+        });
+        window.addEventListener('mouseup', function () {
+            isDragging = false;
+            canvas.classList.remove('grabbing'); // Reset cursor
+        });
+    </script>
+}

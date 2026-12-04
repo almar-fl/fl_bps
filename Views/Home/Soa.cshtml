@@ -1,0 +1,285 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Statement of Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .dashboard img {
+        width: auto;
+        height: auto;
+        margin: 0;
+    }
+</style>
+<div id="soaModel" v-cloak class="mt-5">
+    <div class="card mb-4">
+        <div class="card-header">
+            <div class="row">
+                <div class="col">
+                    <h5 class="title-header">
+                        Statement of Account
+                    </h5>
+                </div>
+                <div class="col">
+                    <button class="btn btn-custom-success w-auto mobile-btn float-right" onclick="printSOA('.pdf-page')"><i class="far fa-file-pdf"></i> Export to PDF</button>
+                    @*<small class="float-right mobile-view">&nbsp</small>
+                    <button v-show="IsPayable" v-on:click="Pay" class="btn btn-success mobile-btn float-right mb-2"><i class="fas fa-money-bill-wave"></i> Pay</button>*@
+                </div>
+            </div>
+        </div>
+        <div v-cloak>
+            <div class="card-body">
+                <img src="~/Content/Images/logo.png" style="width:160px !important;" />
+
+                @*<h4 class="text-black">
+                        <strong v-cloak> {{ ReminderText }}</strong>
+                    </h4>*@
+
+                <h4 v-bind:class="{'text-success' : ReminderText == 'FULLY PAID', 'text-danger' : ReminderText == 'NOTICE OF CANCELLATION', 'text-black': '' }">
+                    <strong v-cloak> {{ ReminderText }}</strong>
+                </h4>
+
+
+
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Statement Date:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ moment(SOAHeader.CutOffDate).format('LL') }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <label class="text-black"><strong><u>Buyer's Information</u></strong></label>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Buyer's Name:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black"><strong>{{ SOAHeader.FullName }}</strong></small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Address:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ SOAHeader.FullAddress }}</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Contact No:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ SOAHeader.ContactNo }}</small>
+                            </div>
+                        </div>
+                        <div class="spanner"></div>
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="text-black"><strong><u>Account's Information</u></strong></label>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">PA No:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ SOAHeader.PANo }}</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Lot Description:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ SOAHeader.LotDescription }}</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Net Contract Price:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ SOAHeader.NTP2 | formatNumber }}</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Contract Date:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ moment(SOAHeader.ContractDate).format('LL') }}</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Payment Term:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ SOAHeader.PaymentPlan }}</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <small class="text-black">Principal Balance:</small>
+                            </div>
+                            <div class="col-sm-7">
+                                <small class="text-black">{{ PrincipalBalance | formatNumber }} </small>
+                            </div>
+                        </div>
+                        @*<div class="row">
+                                <div class="col-sm-6">
+                                    <label>Remaining Amortization:</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>-</label>
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+                <hr class="bg-dark" />
+                <label class="text-black m-0"><strong>Statement Summary</strong></label>
+                <hr class="m-0 mb-2 bg-dark" />
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <small class="text-black">Total Amount due from previous months:</small>
+                            </div>
+                            <div class="col-sm-2">
+                                <small class="pull-right text-black mv-pull-left"> {{ SOAPastDue.PreviousMonthDue | formatNumber }} </small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <small class="text-black">Less Payments:</small>
+                            </div>
+                            <div class="col-sm-2">
+                                <small class="pull-right text-black mv-pull-left"> {{ SOAPastDue.PreviousPayments | formatNumber }} </small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <small class="text-black">Total Past Due:</small>
+                            </div>
+                            <div class="col-sm-2">
+                                <hr class="m-0 border-dark w-100 mobile-view" />
+                                <small class="pull-right text-black mv-pull-left"> {{ SOAHeader.PreviousMonthBalance | formatNumber }} </small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <small class="text-black">Add:</small>
+                            </div>
+                            <div class="col-sm-2">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <span class="ml-3 mobile-view"></span>
+                                <small class="text-black">Current Due ({{ DueText }}):</small>
+                            </div>
+                            <div class="col-sm-2">
+                                <small class="pull-right text-black mv-pull-left"> {{ SOAHeader.CurrentMAP - NetComm | formatNumber  }} </small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <span class="ml-3 mobile-view"></span>
+                                <small class="text-black">Penalties from Past Due:</small>
+                            </div>
+                            <div class="col-sm-2">
+                                <small class="pull-right text-black mv-pull-left"> {{ SOAHeader.Penalty | formatNumber }} </small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <small class="text-black"><strong>Total Amount Due:</strong></small>
+                            </div>
+                            <div class="col-sm-2">
+                                <hr class="m-0 border-dark w-100 mobile-view" />
+                                <small class="pull-right text-black mv-pull-left"><strong> {{ TotalAmountDue | formatNumber }} </strong></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="spanner-10"></div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <label class=" text-black"><strong>Last 3 Payments Posted</strong></label>
+                        <div class="table-responsive">
+                            <table class="table table-hover text-black">
+                                <thead class="text-center">
+                                    <tr>
+                                        <th><small><strong>Date</strong></small></th>
+                                        <th><small><strong>OR No.</strong></small></th>
+                                        <th><small><strong>Amount</strong></small></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr v-for="item in SOAPayment">
+                                        <td class="text-center small text-black">{{ moment(item.ORDate).format('L') }}</td>
+                                        <td class="text-center small text-black">{{ item.ORNo }}</td>
+                                        <td class="text-right small text-black">{{ item.ORAmount | formatNumber }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <hr class="bg-dark m-0 mt-2 mb-2" />
+
+                <div v-if="PrincipalBalance > 0">
+                    <small class="text-black m-3">
+                        Our records show that you have a total amount due for this month amounting to <strong> Php {{ TotalAmountDue | formatNumber }}</strong>. We strongly advise you to pay your due amortization as soon as possible to avoid penalty charges. Please be reminded also that continued incurrence of past due amortization will disqualify you from availing Waiver of Unpaid balance of Php 100,000. Consider this reminder as your
+                        <strong v-bind:class="{ 'text-danger' : NoticeText == 'FINAL NOTICE', 'text-black' : '' }">{{ NoticeText }}</strong>.
+                    </small>
+                    <div class="clearfix mt-3"></div>
+                    <small class="text-black m-3">
+                        Please disregard this notice if payment has been made. If you have clarifications on your account status, you may visit Forest Lake Office at {{ ProjectAddress }} or call {{ ProjectContactNo }} should you want to arrange pickup collection with our authorized collectors.
+                    </small>
+
+                    <div class="clearfix mt-3"></div>
+                    <small><strong class="text-black">Respectfully yours,</strong></small>
+                    <div class="clearfix mt-3"></div>
+                    <small><strong class="text-black">Forest Lake</strong></small>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("_SoaForm")
+    @Html.Partial("_AsiaPay")
+
+</div>
+
+@Styles.Render("~/Content/kendo.common.min.css")
+
+@section Scripts{
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Lots");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Lots_Img").src = "/Content/Images/icons/client-portal/lots-2.png";
+        });
+    </script>
+    @Scripts.Render("~/Libraries/javascripts/kendo.all.min.js")
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/SOAViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/SOAViewModel.js"></script>
+
+        }
+    }
+
+}

@@ -1,0 +1,237 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Check PSCloud User";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="findUserModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Find PSCloud User
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+
+            <ul class="nav nav-tabs" id="searchTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" id="find-tab" v-on:click="ClearValues" data-toggle="tab" href="#findUser" role="tab" aria-controls="findUser" aria-selected="true">Find User</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="test-tab" v-on:click="ClearValues" data-toggle="tab" href="#testUser" role="tab" aria-controls="testUser" aria-selected="false">Test User Input</a>
+                </li>
+            </ul>
+
+            <!--Find Prospect Entry-->
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="findUser" role="tabpanel" aria-labelledby="find-tab">
+
+                    <div v-cloak v-show="ResultMessage.Messages != ''" class="alert alert-dismissible notify checkPSCloud-notifier mt-2" v-bind:class="{ 'alert-success' : ResultMessage.IsSuccessful, 'alert-danger' : !ResultMessage.IsSuccessful }" id="notify">
+                        <a class="close pointer" v-on:click="DataDismiss" aria-label="close">&times;</a>
+                        <strong>{{ ResultMessage.Messages }}</strong>
+                    </div>
+
+                    <div class="row mt-2 mb-4">
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">Site<span class="text-danger">*</span></label>
+                            <select class="form-control form__validate--focused" v-model="Project" required>
+                                <option v-for="option in Projects" v-bind:value="option.Value">
+                                    {{ option.Text }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">First Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="First Name" v-model="FirstName" required />
+                            <span class="text-danger" v-cloak>{{ ErrorModel.FirstName }}</span>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">Last Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="LastName" required />
+                            <span class="text-danger" v-cloak>{{ ErrorModel.LastName }}</span>
+                        </div>
+                        <div class="col-sm-12 float-right mt-2 mb-2" align="right">
+                            <button class="btn btn-primary" v-on:click="Search"><i class="fa fa-search"></i> Search</button>
+                            <button class="btn btn-secondary" v-on:click="ClearValues"><i class="fa fa-eraser"></i> Clear</button>
+                        </div>
+                    </div>
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Birthdate</th>
+                                <th>Mobile No.</th>
+                                <th>Email Address</th>
+                                <th>P.A. No.</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-show="ListProspects.length > 0" v-for="item in ListProspects">
+                                <td>
+                                    {{ item.FirstName }}
+                                </td>
+                                <td>
+                                    {{item.Surname}}
+                                </td>
+                                <td>
+                                    {{ moment(item.DateOfBirth).format('L') }}
+                                </td>
+                                <td>
+                                    {{ item.MobileNumber }}
+                                </td>
+                                <td>
+                                    {{ item.EmailAddress }}
+                                </td>
+                                <td>
+                                    {{ item.PANo }}
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary" v-on:click="GetProspect(item)">Edit</button>
+                                </td>
+                            </tr>
+                            <tr v-show="ListProspects.length == 0">
+                                <td class="text-center font-weight-bold text-danger" colspan="7">
+                                    <i class="fa fa-ban"></i> No data was found in our records.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!--Find Prospect Entry Modal-->
+                <div class="modal fade" id="findProspectModal" tabindex="-1" role="dialog" aria-labelledby="findProspectModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="findProspectModalLabel">Prospect</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-lg-12 mb-2">
+                                        <label class="font-weight-bold mb-2">First name</label>
+                                        <input type="text" class="form-control" placeholder="First name" v-model="ProspectFirstname" />
+                                    </div>
+                                    <div class="col-lg-12 mb-2">
+                                        <label class="font-weight-bold mb-2">Last name</label>
+                                        <input type="text" class="form-control" placeholder="Last name" v-model="ProspectLastname" />
+                                    </div>
+                                    <div class="col-lg-12 mb-2">
+                                        <label class="font-weight-bold mb-2">Date Of Birth</label>
+                                        <input type="text" class="form-control" placeholder="MM/dd/yyyy" id="ProspectBirthdate" v-model="ProspectBirthdate" />
+                                    </div>
+                                    <div class="col-lg-12 mb-2">
+                                        <label class="font-weight-bold mb-2">Mobile Number</label>
+                                        <input type="tel" class="form-control" id="ProspectMobilenumber" v-model="ProspectMobilenumber" />
+                                    </div>
+                                    <div class="col-lg-12 mb-2">
+                                        <label class="font-weight-bold mb-2">Email Address</label>
+                                        <input type="text" class="form-control" placeholder="Email address" v-model="ProspectEmailaddress" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary" v-on:click="EditProspect">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Test User Input-->
+                <div class="tab-pane fade" id="testUser" role="tabpanel" aria-labelledby="test-tab">
+                    <div v-cloak v-show="ResultMessage.Messages.length > 0" v-bind:class="{ 'valid-bg' : ResultMessage.IsSuccessful, 'invalid-bg' : !ResultMessage.IsSuccessful }">
+                        <div class="row">
+                            <div class="col-lg-1">
+                                <center>
+                                    <h1 v-bind:class="{ 'text-success m-0' : ResultMessage.IsSuccessful, 'text-danger m-0' : !ResultMessage.IsSuccessful }"><i v-bind:class="{ 'fa fa-user-check fa-2x' : ResultMessage.IsSuccessful, 'fa fa-user-times fa-2x' : !ResultMessage.IsSuccessful }"></i></h1>
+                                </center>
+                            </div>
+                            <div class="col-lg-11">
+                                <!--body here-->
+                                <h4 v-for="message in ResultMessage.Messages" class=" ml-5"><p v-bind:class="{ 'text-success' : ResultMessage.IsSuccessful, 'text-danger' : !ResultMessage.IsSuccessful }">{{ message }}</p></h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">Site<span class="text-danger">*</span></label>
+                            <select class="form-control form__validate--focused" v-model="Project" required>
+                                <option v-for="option in Projects" v-bind:value="option.Value">
+                                    {{ option.Text }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">Purchase Agreement No.<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form__validate--focused" maxlength="7" placeholder="Purchase Agreement No." v-model="PANo" required />
+                            <span class="text-danger" v-cloak>{{ ErrorModel.PANo }}</span>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">Mobile Number<span class="text-danger">*</span></label>
+                            <br /><input type="tel" class="form-control mobileNo" id="mobileNo" />
+                            <span class="text-danger" v-cloak>{{ ErrorModel.MobileNo }}</span>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">First Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="First Name" v-model="FirstName" required />
+                            <span class="text-danger" v-cloak>{{ ErrorModel.FirstName }}</span>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">Last Name<span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="LastName" required />
+                            <span class="text-danger" v-cloak>{{ ErrorModel.LastName }}</span>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="pull-left m-0 mt-2">Date of Birth<span class="text-danger">*</span></label>
+                            <input type="text" id="birthDate" class="date form-control form__validate--focused" minLength="10" placeholder="MM/dd/yyyy" required />
+                            <span class="text-danger" v-cloak>{{ ErrorModel.DateOfBirth }}</span>
+                        </div>
+                    </div>
+
+                    <div class="row float-right">
+                        <button class="btn btn-secondary" v-on:click="ClearValues">Clear</button>
+                        <button class="btn btn-primary" v-on:click="TestUserInput">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#checkPSCloudUserMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Check PSCloud User");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/CheckPSCloudUserViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/CheckPSCloudUserViewModel.js"></script>
+
+        }
+    }
+}
+
+

@@ -1,0 +1,62 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+<html>
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="">
+        <meta name="author" content="">
+
+        <title>MyFORESTLAKE Customer Portal</title>
+        <link rel="icon" href="~/Content/Images/mini-logo.png">
+
+        @Styles.Render("~/Content/fontawesome.css")
+        @Styles.Render("~/Content/interface.css")
+        @Styles.Render("~/Content/custom2.css")
+        @Styles.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.css")
+        @Styles.Render("~/Content/loading.css")
+        @Styles.Render("~/Libraries/leaflet/1.4.0/leaflet.min.css")
+        @Styles.Render("~/Libraries/leaflet-sidebar-master/v1/L.Control.Sidebar.css")
+        @Styles.Render("~/Libraries/intl-mobile-no/intlTelInput.css")
+
+
+    </head>
+    <body style="background-color:#dddddd">
+        <div>
+            @RenderBody()
+        </div>
+        <script>
+            var pscAPI = '@WebAuthObject.PSCApi';
+            var mapAPI = '@WebAuthObject.MapApi';
+        </script>
+        <!-- Bootstrap core JavaScript-->
+        @Scripts.Render("~/Libraries/vue/vue.min.js")
+        @Scripts.Render("~/Libraries/javascripts/jquery.min.js")
+        @Scripts.Render("~/Libraries/axios/axios.min.js")
+        @Scripts.Render("~/Libraries/numeraljs/numeral.min.js")
+
+
+        @Scripts.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.js")
+        @Scripts.Render("~/Libraries/leaflet/1.4.0/leaflet.min.js")
+        @Scripts.Render("~/Libraries/imageViewer2/imgViewer2.min.js")
+        @Scripts.Render("~/Libraries/leaflet-sidebar-master/v1/L.Control.Sidebar.min.js")
+
+        @Scripts.Render("~/Libraries/javascripts/bootstrap.bundle.min.js")
+        @Scripts.Render("~/Libraries/momentjs/moment.min.js")
+        @Scripts.Render("~/Libraries/linq/linq.min.js")
+        @Scripts.Render("~/Scripts/lodash.min.js")
+        @Scripts.Render("~/Libraries/jquery-mask/jquery.mask.min.js")
+
+        @Scripts.Render("~/Libraries/intl-mobile-no/intlTelInput.js")
+        @Scripts.Render("~/Libraries/intl-mobile-no/utils.js")
+
+
+        <!-- Core plugin JavaScript-->
+        @Scripts.Render("~/Libraries/javascripts/jquery.easing.min.js")
+        <script src="@Url.Content("~/ViewModels/ContractQRViewModel.js")" type="text/javascript"></script>
+    </body>
+
+</html>
+

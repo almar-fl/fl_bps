@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Regisration Success";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+
+<section class="registration-wrpr">
+    <div class="row mt-5">
+        <div class="col-lg-12 text-center">
+            <i class="fa fa-check-circle fa-10x text-custom-green"></i>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12 text-center">
+            <h1 class="display-1 text-custom-green">Registration Successful!</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 text-center">
+            <label style="font-size:20px;" class="text-primary"><i class="fas fa-info-circle"></i> Kindly use <b><i>@ViewBag.Username</i></b> as username for your login.</label>
+        </div>
+    </div>
+
+    <br />
+    <div class="row">
+        <div class="col-lg-12 text-center">
+            <a href="~/Public/Login" class="btn btn-primary" name="redirectLoginPage">Go to Login Page <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+</section>

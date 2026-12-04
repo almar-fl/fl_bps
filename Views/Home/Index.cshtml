@@ -1,0 +1,183 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string path;
+    string isViewed;
+    string ProjectCodes = ViewBag.ProjectCodes;
+    string IsFirstLogIn = ViewBag.IsFirstLogIn;
+
+    if (Request.Cookies["ForestLakeWebsiteLotBookingPath"] == null)
+    {
+        path = "";
+        isViewed = "1";
+    }
+    else
+    {
+        path = Request.Cookies["ForestLakeWebsiteLotBookingPath"].Value.ToString();
+        isViewed = Request.Cookies["ForestLakeWebsiteLotBookingIsViewed"].Value.ToString();
+    }
+}
+<style>
+    .h-0{
+        height:0 !important;
+    }
+</style>
+
+<div id="dashboardModel" v-cloak>
+    <div class="welcome-back">
+        <img class="dashboard-logo w-auto" src="~/Content/Images/icons/client-portal/dashboard-logo.png">
+        <h1>Great to have you here, <br />@WebAuthObject.AuthenticatedUser.CFN!</h1>
+        <img src="~/Content/Images/dashboard-img.png">
+        <p>Do you want to start purchasing a lot?</p>
+
+        <a href="~/LotBooking" class="btn btn-custom-success pt-3 pb-3 w-50">Let's go</a>
+        <a href="~/Home/PrivacyPolicy" class="guidelines">Check out our purchase guidelines ></a>
+    </div>
+
+
+
+    <div v-if="ProjectCodes != ''">
+        <hr class="shadow mt-5 mb-5" />
+        <h1 class="text-center mb-3">Lot Investment Tracker</h1>
+        <div class="row mb-3">
+            <div class="col-lg-4">
+                <select class="custom-select" v-model="SelectedLot" v-on:change="ViewInvestment()">
+                    <option value="">Please select a lot below</option>
+                    <option v-for="item in AccountInformations" v-bind:value="[item.ProjectCode ,item.LotIdKey, item.PurchaseAgreementNumber]">
+                        {{item.PurchaseAgreementNumber}}
+                    </option>
+                </select>
+            </div>
+            <div class="col-lg-8">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-3 mb-3">
+                <div class="card">
+                    <div class="card-header bg-custom-success text-center">
+                        <h5 class="mb-0">Purchase Price</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <h2 class="text-custom-warning mb-0">₱{{SelectedLotAmount | formatNumber }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 mb-3">
+                <div class="card">
+                    <div class="card-header bg-custom-success text-center">
+                        <h5 class="mb-0">Current Price</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <h2 class="text-custom-warning mb-0">₱{{SelectedCurrentAmount | formatNumber }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 mb-3">
+                <div class="card">
+                    <div class="card-header bg-custom-success text-center">
+                        <h5 class="mb-0">Annual Percentage Return</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <h2 class="text-custom-warning mb-0">{{AnnualPercentageReturn | formatNumber }}%</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 mb-3">
+                <div class="card">
+                    <div class="card-header bg-custom-success text-center">
+                        <h5 class="mb-0">Risk Level</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <h2 class="text-custom-warning mb-0"><i class="fa fa-arrow-down-short-wide"></i> Low</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div v-show="!HasPriceIncrease" v-cloak>
+            <h4 class="text-custom-warning text-center mt-5 mb-5 mt-3"><i class="fa fa-chart-line"></i> No price increase recorded.</h4>
+        </div>
+        <div v-show="HasPriceIncrease" class="row" v-cloak>
+            <div class="col-lg-12">
+                <canvas id="myChart" class="w-100" v-show="AccountInformations.length != 0" :class="{ 'h-0': HasPriceIncrease == false }"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- This div will appear only as a Payment Reminder on Home -->
+    <div v-if="ProjectCodes != ''">
+        <hr class="shadow" />
+        <h1 class="text-center" v-if="NoPaymentReminder">Your payment reminder</h1>
+        <div class="payment-reminder-wrpr" v-for="item in AccountInformations" v-if="item.Status == 'Unpaid'" v-cloak>
+            <p class="m-0">The next Lot Invoice for {{item.PurchaseAgreementNumber}} will be available in <span class="days">{{moment(item.DueDateFormatted).endOf('day').fromNow()}}</span></p>
+            <p class="text-custom-warning"><small><i class="fa fa-info-circle"></i> Please pay before your due date</small></p>
+
+            <div class="price">
+                <h1>₱{{ item.AmountFormatted }}</h1>
+                <p>Due on <span class="date">{{ moment(item.DueDateFormatted).format('MMMM Do YYYY') }}</span></p>
+            </div>
+
+            <button class="btn btn-custom-success" style="width: 321px; height: 60px;" v-on:click="PaySOA(item)"><i class="fa fa-money-bill-1-wave"></i> Pay Now</button>
+        </div>
+        <div v-if="NoPaymentReminder" class="mt-3">
+            <h4 class="text-custom-warning text-center"><i class="fa fa-info-circle"></i> No payment reminder for today.</h4>
+        </div>
+    </div>
+
+    <input type="hidden" id="path" value="@path" />
+    <input type="hidden" id="isViewed" value="@isViewed" />
+
+    @*Raffle Modal*@
+    <div class="modal fade" id="raffleModal" tabindex="-1" role="dialog" aria-labelledby="raffleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="position: absolute; top: 10; right: 10; font-size: 50px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <img src="~/Content/Images/Customer Portal Raffle Ticket.png" class="w-100 h-auto m-0" />
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var userPC = '@ProjectCodes';
+        var ProjectCodes = "@ProjectCodes";
+        let isfirstlogin = false;
+        if ("@IsFirstLogIn" == "True") {
+            isfirstlogin = true;
+        }
+        else {
+            isfirstlogin = false;
+        }
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Home");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Home_Img").src = "/Content/Images/icons/client-portal/home.png";
+        });
+
+
+    </script>
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/Libraries/chartjs/chart.min.js"></script>
+            <script src="~/ViewModels/DashboardViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/Libraries/chartjs/chart.min.js"></script>
+            <script src="~/ViewModels/DashboardViewModel.js"></script>
+
+
+        }
+    }
+
+}

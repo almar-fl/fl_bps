@@ -1,0 +1,127 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<div id="registerModel" v-cloak>
+    <section class="registration-wrpr">
+        <div class="row">
+            <div class="col-12">
+                <div class="container p-0">
+                    <div class="header-wrpr">
+                        <h3 class="header">Register as a lot owner</h3>
+                        <div class="underline-y"></div>
+                        @*<img src="~/Content/Images/final-logo.png" width="300" />*@
+                    </div>
+
+                    <div class="form-group m-0 mt-4 mb-3">
+                        <label>Select Project/Site</label>
+                        <select class="form-control form-control-lg" v-model="Project" v-on:change="Reset" required>
+                            <option v-for="option in Projects" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger font-weight-bold">{{ ErrorModel.Project }}</span>
+                    </div>
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Purchase Agreement Number</label>
+                        <div class="input-group input-group-lg">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2">{{Project}}-PA</span>
+                            </div>
+                            @*<input type="text" class="form-control" placeholder="Purchase Agreement Number" aria-label="Purchase Agreement Number"
+                                   aria-describedby="basic-addon2" data-toggle="tooltip" data-placement="bottom" title="<img src='/Content/Images/PANumber-Instruction.png' width='400'/>"
+                                   maxlength="7" v-model="PANo" required>*@
+                            <input type="text" class="form-control" placeholder="Purchase Agreement Number" aria-label="Purchase Agreement Number"
+                                   aria-describedby="basic-addon2" maxlength="7" v-model="PANo" required>
+                        </div>
+                        <span class="text-danger font-weight-bold">{{ ErrorModel.PANo }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>First name</label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" placeholder="First name" aria-label="First name" aria-describedby="basic-addon2" v-model="Firstname">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger font-weight-bold">{{ ErrorModel.Firstname }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Last name</label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" placeholder="Last name" aria-label="Last name" aria-describedby="basic-addon2" v-model="Lastname">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger font-weight-bold">{{ ErrorModel.Lastname }}</span>
+                    </div>
+
+                    <h5 class="font-weight-bold text-danger" v-if="IsNotValidated"><i class="fa fa-times-circle"></i> Your account does not exist please contact our customer support for further assistance.</h5>
+                    <h5 class="font-weight-bold text-success" v-if="IsValidated"><i class="fa fa-check-circle"></i> You have been validated as existing customer. Please fill all the fields below.</h5>
+
+                    <div v-show="IsValidated">
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Username</label>
+                            <div class="input-group input-group-lg">
+                                <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="basic-addon2" v-model="Username">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                                </div>
+                            </div>
+                            <span class="text-danger font-weight-bold">{{ ErrorModel.Username }}</span>
+                        </div>
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Password</label>
+                            <div class="input-group input-group-lg">
+                                <input type="text" class="form-control" placeholder="Password" aria-label="Password" aria-describedby="basic-addon2" v-model="Password">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                                </div>
+                            </div>
+                            <span class="text-danger font-weight-bold">{{ ErrorModel.Password }}</span>
+                        </div>
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Confirm Password</label>
+                            <div class="input-group input-group-lg">
+                                <input type="text" class="form-control" placeholder="Confirm Password" aria-label="Confirm Password" aria-describedby="basic-addon2" v-model="ConfirmPassword">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                                </div>
+                            </div>
+                            <span class="text-danger font-weight-bold">{{ ErrorModel.ConfirmPassword }}</span>
+                        </div>
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Confirm Password</label>
+                            <input type="tel" class="form-control form-control-lg existingMobileNo" id="existingMobileNo" maxlength="10" />
+                            <span class="text-danger font-weight-bold">{{ ErrorModel.MobileNo }}</span>
+                        </div>
+                    </div>
+                    <button v-if="!IsValidated" id="signin" class="btn btn-success btn-full mt-3 mb-3" v-on:click="Validate"><i class="fa fa-check-circle"></i> Validate</button>
+                    <button v-if="IsValidated" id="signin" class="btn btn-primary btn-full mt-3 mb-3" v-on:click="Signup"><i class="fa fa-edit"></i> Sign up</button>
+                </div>
+            </div>
+
+            <div class="col-6 d-none" style="background:#333;"></div>
+        </div>
+    </section>
+</div>
+
+
+@section Scripts {
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/NoRegisteredMobileNumber.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/NoRegisteredMobileNumber.js"></script>
+
+        }
+    }
+}

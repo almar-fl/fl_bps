@@ -1,0 +1,15 @@
+﻿@model ForestLake.CoreLib.ViewModels.PaymentOptions.PaypalVM
+
+@using (Html.BeginForm("PaypalSubmit", "SoaPayment", FormMethod.Post, new { id = "paypalForm" }))
+{
+    @Html.HiddenFor(m => m.Amount, new { @id = "p_Amount" });
+    @Html.HiddenFor(m => m.Invoice, new { @id = "p_Ref" });
+    @Html.HiddenFor(m => m.ItemName, new { @id = "p_LotDescription" });
+    @Html.HiddenFor(m => m.SucessURL, new { @id = "p_SuccessURL" });
+    @Html.HiddenFor(m => m.CancelURL, new { @id = "p_CancelURL" });
+    @Html.HiddenFor(m => m.FailedURL, new { @id = "p_FailedURL" });
+    @Html.HiddenFor(m => m.PaymentFrom, new { @id = "p_PaymentFrom" });
+    @Html.HiddenFor(m => m.RemainingBalancePrev, new { @id = "p_RemainingBalancePrev" });
+    @Html.HiddenFor(m => m.Penalty, new { @id = "p_Penalty" });
+
+}

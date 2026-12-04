@@ -1,0 +1,82 @@
+﻿@model ForestLake.CoreLib.ViewModels.ContractQrDetailsViewModel
+
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_ContractLayout.cshtml";
+}
+
+<div class="pt-5 pb-5 text-black">
+    <div class="card center bg-white certificate-container" style="border: 20px groove #c8b12f;">
+        <div class="card-body " style="background: url(../../Content/Images/infinity-logo.png) center no-repeat; background-size: 320px 300px;">
+            <center class="mb-5">
+                <img src="~/Content/Images/contract-logo.png" height="100" />
+                <h1 class="certificate-font certificate-title m-0 mt-5">Certificate of Interment Rights</h1>
+                <h6 class="font-weight-bold">FOREST LAKE DEVELOPMENT INC.</h6>
+            </center>
+
+            <h6 class="font-weight-bold">KNOW ALL MEN BY THESE PRESENTS:</h6>
+            <h6>THAT:</h6>
+
+            <h1 class="text-center m-0 certificate-name">
+                @Model.FirstName @Model.MiddleName @Model.Surname
+            </h1>
+
+            <hr class="m-0 certificate-border-dotted" />
+
+            <h6>
+                hereinafter referred to as the <b>GRANTEE</b>, for valuable consideration,
+                has been granted the right to use, for burial of human remains only,
+                the following portion of <b>FOREST LAKE MEMORIAL PARK - <u class="text-uppercase">@Model.Location</u></b> described in
+                <b>PURCHASE AGREEMENT of INTERMENT RIGHTS (PAIR)</b> No. <b><u>@Model.PurchaseAgreementNumber</u></b>
+            </h6>
+
+            <center>
+                <h4>
+                    <div class="row mt-5">
+                        <div class="col-sm-6">
+                            <u>@Model.PhaseDescription</u>
+                        </div>
+                        <div class="col-sm-6">
+                            <u>@Model.SectorDescription@Model.BlockDescription</u>
+                            <span class="ml-5 tablet-view"></span>
+                            <u>@Model.LotNumber</u>
+                            <span class="ml-5 tablet-view"></span>
+                            <u>@Model.ClassDescription</u>
+                        </div>
+                        <div class="col-sm-2">
+                        </div>
+                        <div class="col-sm-2">
+                        </div>
+                    </div>
+                </h4>
+            </center>
+
+            <h6 class="mt-5">
+                This CERTIFICATE OF INTERMENT RIGHTS (CIR) is an authentic and original document and is issued in favor of the abovementioned GRANTEE,
+                his/her heirs, assigns and/or successors-in-interest, subject to the Rules and Regulations governing memorial parks (now existing or in the future)
+                as well as the applicable provisions of the PAIR an its attachments.
+            </h6>
+
+            <h6 class="mt-5">
+                WITNESS MY HAND, this <span id="formatDate"></span> at Parañaque City
+            </h6>
+
+            <div align="right" class="mt-5 mb-5">
+                <div style="max-width:200px" align="center">
+                    <h6 class="m-0">ERWIN F. DELA CRUZ</h6>
+                    <hr class="m-0 certificate-border-dotted" />
+                    <h6 class="m-0">Sales Admin Manager</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/Libraries/momentjs/moment.min.js")
+
+<script>
+    var selectedDate = '@Model.ContractDate';
+    var formatDate = moment(selectedDate).format('LL');
+    document.getElementById("formatDate").innerHTML = formatDate;
+</script>

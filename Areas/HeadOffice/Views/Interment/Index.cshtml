@@ -1,0 +1,182 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="intermentDashboardModel">
+
+    <div class="form-group mb-3" align="right">
+        <select class="form-control text-capitalize w-auto" v-model="ProjectCode" v-on:change="ChangeProject">
+            <option v-for="item in ProjectCodes" v-bind:value="item.Text">
+                {{item.Value}}
+            </option>
+        </select>
+    </div>
+
+
+    <div class="row">
+        <div class="col-lg-4 col-md-6 col-sm-6">
+            <div class="card card-stats">
+                <div class="card-body ">
+                    <div class="row">
+                        <div class="col-5 col-md-4">
+                            <div class="icon-big  icon-warning">
+                                <i class="fa-regular fa-calendar-days text-danger"></i>
+                            </div>
+                        </div>
+                        <div class="col-7 col-md-8">
+                            <div class="numbers">
+                                <p class="card-category">BOOKINGS</p>
+                                <p class="card-title">3</p>
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa-solid fa-hashtag"></i>
+                        Total No. Of Bookings Today
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 col-sm-6">
+            <a href="~/HeadOffice/Approval/LotBookingPaymentApproval" style="text-decoration:none">
+                <div class="card card-stats">
+                    <div class="card-body ">
+                        <div class="row">
+                            <div class="col-5 col-md-4">
+                                <div class="icon-big  icon-warning">
+                                    <i class="fa-solid fa-church text-success"></i>
+                                </div>
+                            </div>
+                            <div class="col-7 col-md-8">
+                                <div class="numbers">
+                                    <p class="card-category">INTERMENTS</p>
+                                    <p class="card-title">5</p><p>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer ">
+                        <hr>
+                        <div class="stats">
+                            <i class="fa-solid fa-hashtag"></i>
+                            Total No. Of Completed Interments
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-4 col-md-6 col-sm-6">
+            <div class="card card-stats">
+                <div class="card-body ">
+                    <div class="row">
+                        <div class="col-5 col-md-4">
+                            <div class="icon-big  icon-warning">
+                                <i class="fa-regular fa-clock text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="col-7 col-md-8">
+                            <div class="numbers">
+                                <p class="card-category">PENDING</p>
+                                <p class="card-title">{{IntermentDashboard.PendingBookingsCount}}</p><p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa-solid fa-hashtag"></i>
+                        Total No. Of Pending Interment Request
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="card card-stats">
+                <div class="card-body ">
+                    <div class="row">
+                        <div class="col-5 col-md-4">
+                            <div class="icon-big  icon-warning">
+                                <i class="fa-solid fa-earth-americas text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="col-7 col-md-8">
+                            <div class="numbers">
+                                <p class="card-category">ONLINE</p>
+                                <p class="card-title">{{IntermentDashboard.OnlineBookingsCount}}</p><p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa-solid fa-hashtag"></i>
+                        Total No. Of Online Bookings
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="card card-stats">
+                <div class="card-body ">
+                    <div class="row">
+                        <div class="col-5 col-md-4">
+                            <div class="icon-big  icon-warning">
+                                <i class="fa-solid fa-briefcase text-secondary"></i>
+                            </div>
+                        </div>
+                        <div class="col-7 col-md-8">
+                            <div class="numbers">
+                                <p class="card-category">OFFICE</p>
+                                <p class="card-title">{{IntermentDashboard.OfficeBookingsCount}}</p><p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa-solid fa-hashtag"></i>
+                        Total No. Of Office Bookings
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#intermentMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Interment Dashboard");
+    </script>
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/HeadOfficeIntermentDashboardViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/HeadOfficeIntermentDashboardViewModel.js"></script>
+
+        }
+    }
+}

@@ -1,0 +1,175 @@
+.cart-sec {
+	height: 100vh;
+	position: relative;
+	padding: 4rem 0;
+	font-family: 'Rubik' !important;
+}
+.cart-sec .close, .cart-sec .prev-step, .modal .prev-step {
+	background: none;
+	opacity: 1 !important;
+	position: fixed;
+	top: 40px;
+	outline: none !important;
+	z-index: 2;
+}
+.cart-sec .prev-step, .modal .prev-step {
+	left: 60px;
+}
+.cart-sec .close {
+	right: 60px;
+}
+.cart-sec .page-title {
+	text-align: center;
+	font-family: 'Rubik';
+	font-weight: 500;
+	color: #000;
+}
+.cart-sec .overlay-wrapper {
+	background-color: #f8f8f8;
+	border-top: 1px solid #e4e4e4;
+	position: sticky;
+	bottom: 0;
+	width: 100%;
+	padding: 15px 60px;
+
+	display: flex;
+	justify-content: end;
+	align-items: center;
+}
+.cart-sec .overlay-wrapper p {
+    margin: 0;
+    font-family: 'Rubik';
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+}
+.cart-sec .overlay-wrapper h1 {
+    margin: 0;
+    font-family: 'Rubik';
+    font-size: 30px;
+    font-weight: 500;
+    color: #c7b12c;
+}
+.cart-sec .overlay-wrapper h5 {
+	font-family: 'Rubik';
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 22px;
+	color: #00673D;
+	margin-bottom: 15px;
+}
+.cart-sec .overlay-wrapper .checkout-btn {
+	width: 227px;
+	height: 55px;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+	color: #fff;
+	background-color: #00673D;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.cart-sec .cart-items-list {
+	width: 50%;
+	min-height: 90%;
+	margin: 60px auto;
+}
+.cart-sec .cart-items-list .item {
+	display: flex;
+    background-color: #F8F8F8;
+    border-radius: 6px;
+    padding: 2rem;
+    margin-top: 15px;
+}
+.cart-sec .cart-items-list .item .details {
+	width: 100%;
+    padding-left: 20px;
+}
+.cart-sec .cart-items-list .item img {
+	width: 340px;
+	border-radius: 8px;
+}
+.cart-sec .cart-items-list .item h5 {
+	font-family: 'Rubik';
+    font-size: 26px;
+}
+.cart-sec .cart-items-list .item p {
+	font-family: 'Rubik';
+    font-size: 18px;
+    font-weight: 400;
+    color: #adb3bc;
+    margin-bottom: 0px;
+}
+.cart-sec .cart-items-list .item .price {
+	font-family: 'Rubik';
+	font-size: 30px;
+	font-weight: 700;
+	color: #000;
+}
+.cart-sec .cart-items-list .item a, .cart-sec .cart-items-list .card a {
+	font-family: 'Rubik';
+	font-size: 16px;
+	font-weight: 400;
+	color: #FF0606;
+	text-decoration: revert;
+	margin-top: 10px;
+	display: block;
+	float: right;
+}
+.cart-sec .cart-items-list .card {
+	border: 1px solid #E4E4E4;
+	margin-bottom: 15px;
+	border-radius: 6px;
+	padding: 1rem;
+}
+.cart-sec .cart-items-list .card h2 {
+	color: #00673D;
+}
+.cart-sec .cart-items-list .card .lot-code {
+	font-size: 18px;
+	font-weight: 400;
+	color: #adb3bc;
+}
+.cart-sec .cart-items-list .card label {
+	font-size: 14px;
+	color: #737373;
+	font-weight: 400;
+	margin: 0;
+}
+.cart-sec .cart-items-list .card p {
+	margin-bottom: 0;
+    color: #000;
+    font-weight: 400;
+    font-size: 20px;
+}
+.cart-sec .cart-items-list .lot-details {
+	margin: 45px 0 15px 0;
+    background-color: #F8F8F8;
+    border-radius: 6px;
+    padding: 0.75rem 0;
+}
+.cart-sec .cart-items-list .card .lot-details p {
+    font-size: 20px;
+    font-weight: 400;
+    color: #000;
+    margin-bottom: 0;
+    margin-left: 4px;
+    display: inline-block;
+}
+.cart-sec .cart-items-list .card .price {
+	position: relative;
+}
+.cart-sec .cart-items-list .card .discount-off {
+    color: #C7B12C;
+    position: absolute;
+    right: 0;
+	bottom: -30px;    
+	font-size: 18px;
+}
+.border-bottom {
+    border-bottom: 1px solid #dee2e6 !important;
+    padding: 8px 0;
+    margin-left: 0;
+    margin-right: 0;
+}

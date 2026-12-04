@@ -1,0 +1,218 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "My Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var projectCodes = ViewBag.ProjectCodes;
+}
+
+
+@Styles.Render("~/Content/my-lots.css")
+
+<style>
+    label{
+        text-align: left !important;
+    }
+</style>
+<!-- DataTales Example -->
+<div id="accountInfoModel" class="my-lots" v-cloak>
+
+    <h1 class="page-title mb-5">My Lots</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <label class="title-header"> Personal Information</label>
+        </div>
+        <div class="card-body">
+            <div class="row mb-2">
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Name:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.LastName}}, {{PersonalInfo.FirstName}} {{PersonalInfo.MiddleName}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Email Address:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.EmailAddress}}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label class="m-0 font-weight-bold">Mobile:</label>
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="m-0" v-cloak>{{PersonalInfo.MobileNo}}</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+            </div>
+        </div>
+    </div>
+
+    <div class="searchContainer mb-3">
+        <button type="submit" class="btn searchButton p-0">
+            <img class="m-0" src="~/Content/Images/icons/client-portal/search.png" style="width:30px;height:30px;">
+        </button>
+
+        <input class="searchBox" type="search" name="" placeholder="Search for your lot" v-model="TableFilterModel.SearchTerm" v-on:search="GetInfo">
+    </div>
+
+    <!-- Filter Wrapper -->
+    @*<div class="filter-section">
+            <label>Filter By:</label>
+            <button class="btn">Partially Paid</button>
+            <button class="btn">Fully Paid</button>
+        </div>*@
+
+    <div class="mobile-lot-pb" v-if="AccountInformations.length != 0">
+        <div class="my-lots-item pb-3" v-for="item in AccountInformations">
+            <!-- Paid Lot -->
+            <div class="card shadow">
+                <div class="details">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2>{{ item.PurchaseAgreementNumber }}</h2>
+                        <p class="paid" v-if="item.Status == 'Paid'">PAID</p>
+                        <p class="overdue" v-if="item.Status == 'Unpaid'">UNPAID</p>
+                        <p class="posted" v-if="item.Status == 'Posted'">POSTED</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border-bottom">
+                        <label>Due Date</label>
+                        <p v-if="item.Status != 'Posted'">{{ moment(item.DueDateFormatted).format('MMMM Do YYYY') }}</p>
+                        <p v-if="item.Status == 'Posted'">{{item.DueDateFormatted}}</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border-bottom">
+                        <label>Amount</label>
+                        <p class="price">₱ {{ item.AmountFormatted }}</p>
+                    </div>
+                    @*<div class="d-flex justify-content-between align-items-center mt-2">
+                            <label>Last Payment Date</label>
+                            <p class="price">Feb 22, 2022</p>
+                        </div>*@
+                    <div class="row lot-details">
+                        <div class="col-4 mb-2">
+                            <label>Phase:</label>
+                            <p>{{ item.PhaseDescription }}</p>
+                        </div>
+                        <div class="col-4 mb-2">
+                            <label>Sector:</label>
+                            <p>{{ item.SectorDescription }}</p>
+                        </div>
+                        <div class="col-4 mb-2">
+                            <label>Block:</label>
+                            <p>{{ item.BlockDescription }}</p>
+                        </div>
+                        <div class="col-4 mb-2">
+                            <label>Class:</label>
+                            <p>{{ item.LotClassDescription }}</p>
+                        </div>
+                        <div class="col-4 mb-2">
+                            <label>Lot Number:</label>
+                            <p>{{ item.LotNumber }}</p>
+                        </div>
+                        <div class="col-12">
+                            <label>Park:</label>
+                            <p>{{ item.Location }}</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <button class="btn pay-button ml-2 mr-2" v-if="item.Amount > 0 && item.Status == 'Unpaid'" v-on:click="PaySOA(item)"><i class="fa fa-money-check-dollar"></i> Pay</button>
+                        <button class="btn soa-button ml-2 mr-2" v-show="item.Amount > 0 && item.Status != '-'" v-on:click="OpenSOA(item)"><i class="fa fa-file"></i> SOA</button>
+                        <button class="btn soa-button ml-2 mr-2" v-show="item.Status != 'Unpaid'" v-on:click="AdvancePayment(item)"><i class="fa fa-money-bill-wave"></i> Advance Payment</button>
+                        <button class="btn more-button ml-2 mr-2" v-on:click="ShowOtherInfo(item)"><i class="fa fa-info-circle"></i> More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div v-if="AccountInformations.length == 0">
+        <h3 class="page-title text-custom-warning"><i class="fa fa-info-circle"></i> No lot information was linked.</h3>
+    </div>
+
+
+    <div class="row">
+        <div class="col-lg-12">
+            <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+        </div>
+    </div>
+
+    @Html.Partial("_AsiaPay")
+
+    <!-- View Map Modal-->
+    <div class="modal fade" id="view_map" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col">
+                            <h5 class="modal-title float-left" id="exampleModalLabel">Lot Location</h5>
+                        </div>
+                        <div class="col">
+                            <button class="close pull-right" type="button" data-dismiss="modal" aria-label="Close">
+                                <i class="fa fa-times text-red"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <center>
+                                <img :src="PhaseSectorLegendPath" class="w-75" />
+                            </center>
+                        </div>
+                        @*<div class="col-lg-6">
+                                <img id="mapImage" :src="ImagePath" width="300" />
+                            </div>*@
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var userPC = '@projectCodes';
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Lots");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Lots_Img").src = "/Content/Images/icons/client-portal/lots-2.png";
+        });
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AccountInformationViewModel.min.js">
+
+            </script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AccountInformationViewModel.js">
+
+            </script>
+
+        }
+    }
+}

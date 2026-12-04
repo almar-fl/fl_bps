@@ -1,0 +1,132 @@
+.purchase-confirm-sec {
+	height: 100vh;
+	position: relative;
+	padding: 4rem 0;
+	font-family: 'Rubik' !important;
+}
+.purchase-confirm-sec .content {
+	width: 65%;
+	margin: 30px auto;
+}
+.purchase-confirm-sec .close {
+	background: none;
+	opacity: 1 !important;
+	position: fixed;
+	top: 40px;
+	right: 60px;
+	outline: none !important;
+	border: none !important;
+	z-index: 2;
+	cursor: pointer;
+}
+.purchase-confirm-sec .page-title {
+	text-align: center;
+	font-family: 'Playfair Display';
+	font-weight: 600;
+	color: #000;
+}
+.purchase-confirm-sec .green {
+	text-align: center;
+    color: #00673D;
+    font-size: 20px;
+    margin-top: 20px;
+}
+.purchase-confirm-sec .items-list .card {
+	display: flex;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    padding: 1rem;
+}
+.purchase-confirm-sec .items-list .card .details {
+	width: 100%;
+}
+.purchase-confirm-sec .items-list .card h2 {
+	font-family: 'Rubik';
+    color: #00673D;
+}
+.purchase-confirm-sec .items-list .card p {
+	font-size: 18px;
+	font-weight: 400;
+	color: #adb3bc;
+}
+.purchase-confirm-sec .items-list .card label {
+	font-size: 14px;
+	color: #737373;
+	font-weight: 400;
+	margin: 0;
+}
+.purchase-confirm-sec .items-list .card .price {
+	margin-bottom: 0;
+	color: #000;
+	font-weight: 400;
+	font-size: 20px;
+	position: relative;
+}
+.purchase-confirm-sec .items-list .card .discount-off {
+	color: #C7B12C;
+	position: absolute;
+	right: 0;
+	bottom: -30px;
+	font-size: 18px;
+}
+.purchase-confirm-sec .card .details .lot-details {
+	margin: 45px 0 15px 0;
+	background-color: #F8F8F8;
+	border-radius: 6px;
+	padding: 0.75rem 0;
+}
+.purchase-confirm-sec .card .details .lot-details p {
+	font-size: 20px;
+	font-weight: 400;
+	color: #000;
+	margin-bottom: 0;
+	margin-left: 4px;
+	display: inline-block;
+}
+.purchase-confirm-sec .right-sec {
+    background-color: #F9F9F9;
+    border-radius: 6px;
+    height: auto;
+    padding: 1rem;
+}
+.purchase-confirm-sec .right-sec label {
+	color: #515151;
+	font-weight: 400;
+	font-size: 15px;
+	margin-bottom: 0;
+}
+.purchase-confirm-sec .right-sec p {
+	color: #000;
+	margin-bottom: 0;
+}
+.purchase-confirm-sec .right-sec .total-price {
+	position: relative;
+	font-size: 22px;
+	font-weight: 500;
+}
+.purchase-confirm-sec .right-sec .total-price span {
+	display: block;
+	position: absolute;
+	bottom: -20px;
+	right: 0;
+	font-size: 14px;
+	color: #515151;
+	font-weight: 400;
+}
+.purchase-confirm-sec .right-sec .view-my-lots {
+	color: #fff;
+    background-color: #00673D;
+    font-weight: 400;
+    padding: 0.5rem 2rem;
+    height: 46px;
+    border-radius: 6px;
+}
+.border-bottom {
+	border-bottom: 1px solid #dee2e6 !important;
+	padding: 8px 0;
+	margin-left: 0;
+	margin-right: 0;
+}
+.right-sec p, .right-sec label {
+	margin-bottom: 0;
+}

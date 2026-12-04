@@ -1,0 +1,156 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Reference";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="referenceModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Reference
+            </h5>
+            <button class="btn btn-primary m-0 float-right" v-on:click="AddNew" data-toggle="modal"><i class="fa fa-plus"></i> Add new</button>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-2">
+                    <div class="input-group">
+                        <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                </div>
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <select class="form-control lookup" v-model="TableFilterModel.Code" v-on:change="GetReference">
+                            <option v-for="(item, index) in ReferenceType" v-bind:value="item.Code">
+                                {{ item.Name }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetReference"></search-input>
+                </div>
+            </div>
+            <div class="table-responsive mb-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Reference Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in ReferenceList">
+                            <td data-label="Code"> {{ item.Code }} </td>
+                            <td data-label="Name"> {{ item.Name }} </td>
+                            <td data-label="Reference Type"> {{ item.ReferenceType.Name }} </td>
+                            <td data-label="Actions" class="no-break" align="center">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-warning p-3" v-on:click="Edit(item.Id)"><i class="fas fa-edit"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">EDIT</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-danger p-3" v-on:click="Delete(item.Id)"><i class="fas fa-trash-alt"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">DELETE</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL -->
+    <div class="modal fade" id="reference-modal" tabindex="-1" role="dialog" aria-labelledby="referenceLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl mb-3" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="referenceLabel">Reference</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-lg-6">
+                            <label>Reference Type ID:</label>
+                            <select class="form-control" v-model="ReferenceTypeId">
+                                <option v-for="item in ReferenceType" v-bind:value="item.Id">
+                                    {{ item.Name }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>Code</label>
+                                <input type="text" class="form-control" v-model="Code" placeholder="Enter code here..." />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <textarea class="form-control" v-model="Name" placeholder="Enter name here..." rows="5"></textarea>
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+                    <div class="pull-right">
+                        <button class="btn btn-success" v-on:click="Save"><i class="fas fa-save"></i> Save</button>
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#systemConfig").addClass("active");
+            $("#referenceMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("System Configuration");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/ReferenceViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/ReferenceViewModel.js"></script>
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

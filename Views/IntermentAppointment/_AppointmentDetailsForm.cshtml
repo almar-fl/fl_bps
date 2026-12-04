@@ -1,0 +1,228 @@
+﻿<!--Interment Appointment Details-->
+<div class="interment-details">
+    <div class="div-pdf-form">
+        <div style="position: relative;display: -webkit-box;display: -ms-flexbox;display: flex;-webkit-box-orient: vertical;-webkit-box-direction: normal;-ms-flex-direction: column;flex-direction: column;min-width: 0;word-wrap: break-word;background-color: #fff;background-clip: border-box;border: 1px solid #e3e6f0;border-radius: 0.35rem;width: 1400px; z-index:-100; position:fixed; top:0;">
+            <div style="-webkit-box-flex: 1;-ms-flex: 1 1 auto;flex: 1 1 auto;padding: 1.25rem;width: 1366px;">
+                <div style='padding: 50px; width: 1366px; font-size: 25px; font-family:Calibri; color:black'>
+                    <div>
+                        <div style='float: left; width:80%;'>
+                            <img src="~/Content/Images/logo.png" width="180" />
+                            <h3 style='margin:0'>Reference #: <strong>{{ AppointmentDetails.ReferenceNo }}</strong></h3>
+                        </div>
+                        <div style='float: left; width:20%;'>
+                            <h3 style='margin:0; float: right;'>Status: <strong>{{ AppointmentDetails.StatusName }}</strong></h3>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width:100%;'>
+                        <hr style='border-bottom: 2px solid black;'>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='float: left; width: 10%; margin-bottom: 0;'>
+                            <strong>Contracts:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 0;'>
+                            <label>{{AppointmentDetails.PANo}}</label>
+                        </div>
+                        <div style='float: left; width: 10%; margin-bottom: 0;'>
+                            <strong>Lot:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 0;'>
+                            <label>{{AppointmentDetails.Lot}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='float: left; width: 10%; margin-bottom: 0;'>
+                            <strong>Projects:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 0;'>
+                            <label>{{AppointmentDetails.ProjectDescription}}</label>
+                        </div>
+                        <div style='float: left; width: 10%; margin-bottom: 0;'>
+                            <strong>Balance:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 0;'>
+                            <label>₱{{AppointmentDetails.BalanceFormatted}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='float: left; width: 25%; margin-bottom: 0;'>
+                            <strong>Appointment Date & Time:</strong>
+                        </div>
+                        <div style='float: left; width: 75%; margin-bottom: 0;'>
+                            <label>{{AppointmentDetails.AppointmentDateTime}}</label>
+                        </div>
+                    </div>
+                    <!-- Form -->
+
+                    <div style='float: left; width:100%;margin-bottom: 20px;'></div>
+
+                    <!-- Table -->
+                    <center style='float: left; width: 100%'>
+                        <table style='width: 100%;border-collapse: collapse; font-size: 20px; color:black'>
+                            <tr>
+                                <th style='padding: 10px; border:2px solid black;'><center>Interment Services</center></th>
+                                <th style='padding: 10px; border:2px solid black;'><center>Amount</center></th>
+                            </tr>
+
+                            <tr v-for="item in IntermentFees">
+                                <td style='border: 2px solid black; padding: 10px;'>{{ item.NameOfFee }}</td>
+                                <td style='border: 2px solid black; padding: 10px;' align='right'>₱{{ item.Amount | formatNumber }}</td>
+                            </tr>
+                        </table>
+                    </center>
+                    <!-- Table -->
+
+                    <div style='float: left; width:100%;margin-bottom: 20px;'></div>
+
+                    <!-- Form -->
+                    <div style='float: left; width:100%;'>
+                        <div style='float: left; width: 20%;'>
+                            <strong>Special Request:</strong>
+                        </div>
+                        <div style='float: left; width: 80%;'>
+                            <label>{{AppointmentDetails.Note}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width:100%;'>
+                        <hr style='border-bottom: 2px solid black;'>
+                    </div>
+
+                    <div style='float: left; width:100%; margin-bottom: 20px;'>
+                        <strong>Deceased Information</strong>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='float: left; width: 12%; margin-bottom: 10px;'>
+                            <strong>Name: </strong>
+                        </div>
+                        <div style='float: left; width: 18%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.NameOfDeceased}}</label>
+                        </div>
+
+                        <div style='float: left; width: 25%; margin-bottom: 10px;'>
+                            <strong>Date of Desired Interment:</strong>
+                        </div>
+                        <div style='float: left; width: 15%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.DateOfInterment}}</label>
+                        </div>
+
+                        <div style='float: left; width: 18%; margin-bottom: 10px;'>
+                            <strong>Authorized Person:</strong>
+                        </div>
+                        <div style='float: left; width: 12%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.AuthorizedPerson}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='float: left; width: 12%; margin-bottom: 10px;'>
+                            <strong>Date of Birth: </strong>
+                        </div>
+                        <div style='float: left; width: 18%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.DateOfBirth}}</label>
+                        </div>
+
+                        <div style='float: left; width: 25%; margin-bottom: 10px;'>
+                            <strong>Date of Death:</strong>
+                        </div>
+                        <div style='float: left; width: 15%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.DateOfDeath}}</label>
+                        </div>
+
+                        <div style='float: left; width: 5%; margin-bottom: 10px;'>
+                            <strong>Age:</strong>
+                        </div>
+                        <div style='float: left; width: 25%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.Age}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width:100%;'>
+                        <hr style='border-bottom: 2px solid black;'>
+                    </div>
+
+                    <div style='float: left; width:100%; margin-bottom: 20px;'>
+                        <strong>Marble Details</strong>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='float: left; width: 10%; margin-bottom: 10px;'>
+                            <strong>Epitaph:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.MarbleEpitaph}}</label>
+                        </div>
+                        <div style='float: left; width: 10%; margin-bottom: 10px;'>
+                            <strong>Character:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.MarbleCharacter}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width: 100%; margin-bottom: 20px;'>
+                        <div style='float: left; width: 10%; margin-bottom: 10px;'>
+                            <strong>Message:</strong>
+                        </div>
+                        <div style='float: left; width: 90%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.MarbleMessage}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='height: 350px; width: 650px; background-image:url("/Content/Images/MarbleWhite.jpg"); margin-left: auto; margin-right: auto; padding: 25px; font-size: 40px;'>
+                            <img :src="AppointmentDetails.EpitaphImageURL" style='position: absolute; width: 50px;'>
+                            <center>
+                                <label style='font-family: Calibri; font-style:oblique'>{{ AppointmentDetails.MarbleEpitaph }}</label><br>
+                                <label style='font-family: Calibri; font-weight:bold'>{{ AppointmentDetails.NameOfDeceased }}</label><br>
+                                <label style='font-family: Calibri; font-size: 25px;'>{{ AppointmentDetails.MarbleDate != '' ? AppointmentDetails.MarbleDate : '' }}</label><br>
+                                <div style="width:100%">
+                                    <label style='font-style:oblique; font-size: 30px;'>{{ AppointmentDetails.MarbleMessage }}</label>
+                                </div>
+                            </center>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width:100%;'>
+                        <hr style='border-bottom: 2px solid black;'>
+                    </div>
+
+                    <div style='float: left; width:100%; margin-bottom: 20px;'>
+                        <strong>Funeral Home Details</strong>
+                    </div>
+
+                    <div style='float: left; width: 100%'>
+                        <div style='float: left; width: 10%; margin-bottom: 10px;'>
+                            <strong>Name:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.FuneralHomeName}}</label>
+                        </div>
+                        <div style='float: left; width: 10%; margin-bottom: 10px;'>
+                            <strong>Contact No:</strong>
+                        </div>
+                        <div style='float: left; width: 40%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.FuneralContactNo}}</label>
+                        </div>
+                    </div>
+
+                    <div style='float: left; width: 100%; margin-bottom: 20px;'>
+                        <div style='float: left; width: 10%; margin-bottom: 10px;'>
+                            <strong>Address:</strong>
+                        </div>
+                        <div style='float: left; width: 90%; margin-bottom: 10px;'>
+                            <label>{{AppointmentDetails.FuneralHomeAddress}}</label>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

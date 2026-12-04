@@ -1,0 +1,183 @@
+.purchase-lot-sec {
+	height: 100vh;
+	background-color: #CEE9CB;
+	position: relative;
+}
+.purchase-lot-sec .close, .purchase-lot-sec .prev-step, .modal .prev-step {
+	background: none;
+	opacity: 1 !important;
+	position: fixed;
+	top: 40px;
+	outline: none !important;
+	z-index: 2;
+	padding: 0;
+}
+.purchase-lot-sec .prev-step, .modal .prev-step {
+	left: 60px;
+}
+.purchase-lot-sec .close {
+	right: 60px;
+}
+.overlay-wrapper {
+	background-color: #f8f8f8;
+	border-top: 1px solid #e4e4e4;
+	position: sticky;
+	bottom: 0;
+	width: 100%;
+	padding: 15px 60px;
+}
+.overlay-wrapper p {
+    margin: 0;
+    font-family: 'Rubik';
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+}
+.overlay-wrapper h1 {
+    margin: 0;
+    font-family: 'Rubik';
+    font-size: 30px;
+    font-weight: 500;
+    color: #c7b12c;
+}
+.overlay-wrapper h5 {
+	font-family: 'Rubik';
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 22px;
+	color: #00673D;
+	margin-bottom: 15px;
+}
+.overlay-wrapper .select-lot-btn {
+	width: 227px;
+	height: 55px;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+	color: #fff;
+	background-color: #00673D;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.overlay-wrapper .images-list img {
+	width: 91px;
+	height: 70px;
+	border-radius: 8px;
+	margin-right: 10px;
+}
+.overlay-wrapper .images-list img:hover {
+	border: 3px solid #00673D;
+}
+.overlay-wrapper .images-list span {
+	font-family: 'Rubik';
+	font-size: 14px;
+	font-weight: 400;
+	color: #515151;
+}
+.overlay-wrapper .right-side {
+	display: flex;
+	justify-content: end;
+	align-items: center;
+}
+
+
+/*modal css for this page only*/
+#sector_modal .modal-dialog, #sector_modal .modal-body {
+	max-width: 100%;
+	margin: 0;
+	height: 100vh;
+}
+#sector_modal .modal-content {
+	border: 0;
+}
+#sector_modal .modal-body {
+	padding: 4rem;
+	background-color: #F2F2F7;;
+}
+#sector_modal .modal-body h1 {
+    font-family: 'Rubik';
+    text-align: center;
+    font-weight: 500;
+}
+/*start: temporary css*/
+#sector_modal .modal-body .sector-map {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 80%;
+	width: 90%;
+	background-color: #fff;
+	margin: 60px auto;
+}
+/*end: temporary css*/
+#sector_modal .modal-body .right-nav {
+	position: absolute;
+	right: 0;
+	top: 0;
+	height: 100%;
+	background: #fff;
+	padding: 2rem 1rem;
+	width: 340px;
+	border-left: 1px solid #efefef;
+}
+#sector_modal .modal-body .right-nav p {
+	margin-bottom: 8px;
+	font-family: 'Rubik';
+	font-size: 14px;
+	font-weight: 400;
+}
+#sector_modal .modal-body .right-nav button {    
+	width: 31%;
+    margin-bottom: 10px;
+    background-color: #fff;
+    border: 2px solid #ADB3BC;
+    border-radius: 20px;
+    color: #000;
+    font-family: 'Rubik';
+    font-weight: 500;
+    text-align: center;
+}
+#sector_modal .modal-body .right-nav button.active {
+    color: #00673D;
+    border: 2px solid #00673D;
+    background-color: #EFEFEF;
+}
+#sector_modal .modal-body .right-nav button span {
+	font-size: 13px;
+	font-weight: 400;
+}
+#sector_modal .modal-body .bottom-select {
+	position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+#sector_modal .modal-body .bottom-select p {
+	font-family: 'Rubik';
+	font-size: 12px;
+	font-weight: 400;
+	color: #000;
+}
+#sector_modal .modal-body .bottom-select img {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+}
+#sector_modal .modal-body .bottom-select button {
+	width: 227px;
+	height: 55px;
+	font-family: 'Rubik';
+	font-size: 18px;
+	font-weight: 400;
+	color: #fff;
+	background-color: #00673D;
+	border-radius: 0.25rem;
+	text-align: center;
+	border: 0;
+	margin-top: 20px;
+}
+#sector_modal .modal-body .right-nav .note {
+	display: none;
+}

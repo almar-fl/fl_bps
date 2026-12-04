@@ -1,0 +1,558 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Styles.Render("~/Libraries/dropzone/dropzone.min.css")
+@Styles.Render("~/Content/my-lots.css")
+@Styles.Render("~/Content/request-interment.css")
+
+<style>
+    .fa {
+        height: 18px;
+        width: 18px;
+    }
+
+    .custom-tooltip {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+        .custom-tooltip .custom-tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #006a40;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%; /* Position above the button */
+            left: 50%;
+            margin-left: -60px; /* Center the tooltip */
+            opacity: 0;
+            transition: opacity 0.5s;
+            font-size: 14px;
+        }
+
+            .custom-tooltip .custom-tooltiptext::after {
+                content: "";
+                position: absolute;
+                top: 100%; /* At the bottom of the tooltip */
+                left: 50%;
+                margin-left: -5px; /* Center the arrow */
+                border-width: 5px;
+                border-style: solid;
+                border-color: #006a40 transparent transparent transparent; /* Arrow color */
+            }
+
+        .custom-tooltip:hover .custom-tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    #csv-input {
+        display: none;
+    }
+
+    .btn {
+        cursor: pointer;
+    }
+
+    .signature-pad {
+        border: 1px solid black;
+        max-width: 450px;
+        height: 200px;
+    }
+
+    .icon-button-box {
+        display: flex;
+        justify-content: left;
+        align-items: flex-start;
+        color: white !important;
+    }
+
+    .icon-button {
+        margin: 10px;
+    }
+
+</style>
+
+<div id="intermentViewAppointment" class="my-lots mb-5" v-cloak>
+    <h1 class="page-title mb-5">My Interment<br />Schedule List</h1>
+    <div class="row">
+        <div class="col-lg-5 mb-3" align="left">
+            <a href="~/IntermentAppointment/Request" class="btn btn-custom-primary w-auto no-break"><i class="fa fa-calendar-plus"></i> CREATE APPOINTMENT</a>
+        </div>
+        <div class="col-lg-2 mb-3" align="right">
+            <div class="input-group w-auto no-break">
+                <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+            </div>
+        </div>
+        <div class="col-lg-2 mb-3" align="right">
+            <select class="form-control" v-on:change="GetAppointments" v-model="TableFilterModel.StatusCode">
+                <option v-for="option in Statuses" v-bind:value="option.Code">
+                    {{ option.Name }}
+                </option>
+            </select>
+        </div>
+        <div class="col-lg-3 mb-3" align="right">
+            <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetAppointments" v-on:input="GetAppointments"></search-input>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <table class="table">
+                <thead class="bg-custom-success">
+                    <tr>
+                        <th>IO #</th>
+                        <th>PA#</th>
+                        <th>Date and Time of Interment</th>
+                        <th>Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="item in IntermentAppointments">
+                        <td data-label="Reference #">{{item.ReferenceNo}}</td>
+                        <td data-label="PA#">{{item.PANo}}</td>
+                        <td data-label="Date and Time of Interment" class="no-wrap">
+                            {{moment(item.DateOfInterment).format('LL')}} ({{moment(item.TimeOfAppointment, 'HH:mm').format('h:mm A')}} - {{moment(item.EndTimeOfAppointment, 'HH:mm').format('h:mm A')}})
+                        </td>
+                        <td data-label="Status" class="text-uppercase font-weight-bold text-custom-warning no-break" v-show="item.Status.Code == 'INTERMENT_STATUS_PENDING'">
+                            <i class="fa fa-clock"></i> {{item.Status.Name}}
+                        </td>
+                        <td data-label="Status" class="text-uppercase font-weight-bold text-info no-break" v-show="item.Status.Code == 'INTERMENT_STATUS_APPROVED'">
+                            <i class="fa-solid fa-thumbs-up"></i> {{item.Status.Name}}
+                        </td>
+                        <td data-label="Status" class="text-uppercase font-weight-bold text-secondary no-break" v-show="item.Status.Code == 'INTERMENT_STATUS_COMPLETED'">
+                            <i class="fa-solid fa-list-check"></i> {{item.Status.Name}}
+                        </td>
+                        <td data-label="Status" class="text-uppercase font-weight-bold text-custom-success no-break" v-show="item.Status.Code == 'INTERMENT_STATUS_DONE'">
+                            <i class="fa-solid fa-check"></i> {{item.Status.Name}}
+                        </td>
+                        <td data-label="Status" class="text-uppercase font-weight-bold text-danger no-break" v-show="item.Status.Code == 'INTERMENT_STATUS_CANCELLED'">
+                            <i class="fa-solid fa-ban"></i> {{item.Status.Name}}
+                        </td>
+                        <td data-label="Action" align="center" class="no-break">
+                            <div class="custom-tooltip">
+                                <button class="btn btn-custom-success w-auto p-2" v-on:click="GetAppointmentDetails(item.Id)" data-toggle="modal" data-target="#intermentDetailsModal">
+                                    <i class="fa fa-info-circle"></i>
+                                </button>
+                                <span class="custom-tooltiptext">Interment <br /> Details</span>
+                            </div>
+                            <div class="custom-tooltip">
+                                <button class="btn btn-custom-warning w-auto p-2" v-on:click="GetAppointmentDetails(item.Id)" data-toggle="modal" data-target="#intermentRequirementsModal">
+                                    <i class="fa fa-folder-open"></i>
+                                </button>
+                                <span class="custom-tooltiptext">Interment <br /> Requirements</span>
+                            </div>
+                            <div class="custom-tooltip">
+                                <button class="btn btn-custom-secondary w-auto p-2" v-on:click="GetAppointmentDetails(item.Id)" data-toggle="modal" data-target="#intermentFeesModal">
+                                    <i class="fa fa-file-invoice"></i>
+                                </button>
+                                <span class="custom-tooltiptext">Interment <br /> Fees</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr v-show="IntermentAppointments.length == 0" align="center">
+                        <td colspan="5" class="text-danger pt-3 pb-3"><i class="fa fa-ban"></i> No Interment Appointments found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+        </div>
+    </div>
+
+    <!-- Intement Details Modal -->
+    <div class="modal fade p-0 pb-5" id="intermentDetailsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog pb-5" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-3 h-auto" v-if="SelectedIntermentAppointmentDetails.length > 0">
+                    <div class="row">
+                        <div class="col-lg-12" align="right">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="col-lg-12" align="center">
+                            <label class="title-header text-custom-green">Interment Details</label><br />
+                            <label class="m-0">Review your booked interment details</label>
+                            <hr />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-lg-12">
+                            <div class="lined-title">
+                                <span>Lot Details</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Project</label><br />
+                            <label>{{ SelectedIntermentAppointmentDetails[0].IntermentAppointment.PANo }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Lot Description</label><br />
+                            <label>{{ SelectedIntermentAppointmentDetails[0].IntermentAppointment.LotDescription }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Contract Balance</label><br />
+                            <label>{{ SelectedIntermentAppointmentDetails[0].IntermentAppointment.Balance.toFixed(2) }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Payment Status</label><br />
+                            <label v-show="SelectedIntermentAppointmentDetails[0].IntermentAppointment.Balance > 0">Not Paid</label>
+                            <label v-show="SelectedIntermentAppointmentDetails[0].IntermentAppointment.Balance == 0">Paid</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-lg-12">
+                            <div class="lined-title">
+                                <span>Interment Schedule</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <label class="font-weight-bold">Date Of Interment</label><br />
+                            <label>{{ moment(SelectedIntermentAppointmentDetails[0].IntermentAppointment.DateOfInterment).format('LL') }}</label>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <label class="font-weight-bold">Time Of Interment</label><br />
+                            <label>{{ moment(SelectedIntermentAppointmentDetails[0].IntermentAppointment.TimeOfAppointment, 'HH:mm').format('h:mm A') }} - {{ moment(SelectedIntermentAppointmentDetails[0].IntermentAppointment.EndTimeOfAppointment, 'HH:mm').format('h:mm A') }}</label>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <label class="font-weight-bold">Payment Status</label><br />
+                            <label v-show="SelectedIntermentAppointmentDetails[0].IntermentAppointment.IntermentType == 'PREMIUM_INTERMENT'">Premium Interment</label>
+                            <label v-show="SelectedIntermentAppointmentDetails[0].IntermentAppointment.IntermentType == 'STANDARD_INTERMENT'">Standard Interment</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3" v-for="(item, index) in SelectedIntermentAppointmentDetails">
+                        <div class="col-lg-12">
+                            <div class="lined-title">
+                                <span v-show="index == 0">Deceased #1</span>
+                                <span v-show="index == 1">Deceased #2</span>
+                                <span v-show="index == 2">Deceased #3</span>
+                                <span v-show="index == 3">Deceased #4</span>
+                                <span v-show="index == 4">Deceased #5</span>
+                                <span v-show="index == 5">Deceased #6</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Deceased Name</label><br />
+                            <label>{{ item.DeceasedFirstName }} {{ item.DeceasedMiddleName }} {{ item.DeceasedLastName }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Date of Interment</label><br />
+                            <label>{{ moment(SelectedIntermentAppointmentDetails[0].DateOfInterment).format('LL') }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Date of Birth</label><br />
+                            <label>{{ moment(item.DateOfBirth).format('LL') }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Date of Death</label><br />
+                            <label>{{ moment(item.DateOfDeath).format('LL') }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Interment Body Type</label><br />
+                            <label v-show="item.IntermentBodyType == 'F'">Full Body</label>
+                            <label v-show="item.IntermentBodyType == 'B'">Bone</label>
+                            <label v-show="item.IntermentBodyType == 'A'">Ash</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Relation of the Deceased to the Lot Owner</label><br />
+                            <label>{{ item.RelationToLotOwner }}</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Is the deceased a Senior Citizen or a Person with Disabilities?</label><br />
+                            <label v-show="item.IsSeniorCitizen">Yes</label>
+                            <label v-show="!item.IsSeniorCitizen">No</label>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="font-weight-bold">Senior Citizen Number</label><br />
+                            <label>{{ item.SeniorCitizenIdNumber }}</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-custom-secondary w-auto" data-dismiss="modal"><i class="fa fa-times"></i> CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Intement Requirements Modal -->
+    <div class="modal fade p-0 pb-5" id="intermentRequirementsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false" style="overflow-y: auto !important">
+        <div class="modal-dialog pb-5" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-3 h-auto">
+                    <div class="row">
+                        <div class="col-lg-12" align="right">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="col-lg-12" align="center">
+                            <label class="title-header text-custom-green">Interment Requirements</label><br />
+                            <label class="m-0">Check all the required interment requirements to proceed to your interment booking</label>
+                            <hr />
+                        </div>
+                    </div>
+                    <div class="row" v-for="(details, index) in SelectedIntermentAppointmentDetails">
+                        <div class="col-lg-12">
+
+                            <div class="lined-title">
+                                <span v-show="index == 0">Requirements for {{ details.DeceasedFirstName }} {{ details.DeceasedMiddleName }} {{ details.DeceasedLastName }}</span>
+                                <span v-show="index == 1">Requirements for {{ details.DeceasedFirstName }} {{ details.DeceasedMiddleName }} {{ details.DeceasedLastName }}</span>
+                                <span v-show="index == 2">Requirements for {{ details.DeceasedFirstName }} {{ details.DeceasedMiddleName }} {{ details.DeceasedLastName }}</span>
+                                <span v-show="index == 3">Requirements for {{ details.DeceasedFirstName }} {{ details.DeceasedMiddleName }} {{ details.DeceasedLastName }}</span>
+                                <span v-show="index == 4">Requirements for {{ details.DeceasedFirstName }} {{ details.DeceasedMiddleName }} {{ details.DeceasedLastName }}</span>
+                                <span v-show="index == 5">Requirements for {{ details.DeceasedFirstName }} {{ details.DeceasedMiddleName }} {{ details.DeceasedLastName }}</span>
+                            </div>
+
+                            <table class="table table-hover">
+                                <thead class="bg-custom-success">
+                                    <tr>
+                                        <th>Requirements</th>
+                                        <th>Status</th>
+                                        <th>Submission Date</th>
+                                        <th>Remarks</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in SelectedIntermentAppointmentRequirements" v-show="details.Id == item.IntermentAppointmentDetailsId">
+                                        <td data-label="Requirements">{{item.RequirementsName}}</td>
+                                        <td data-label="Status" class="text-uppercase font-weight-bold text-custom-warning no-break" v-show="item.StatusCode == 'INTERMENT_REQUIREMENT_STATUS_PENDING'">
+                                            {{item.Status}}
+                                        </td>
+                                        <td data-label="Status" class="text-uppercase font-weight-bold text-secondary no-break" v-show="item.StatusCode == 'INTERMENT_REQUIREMENT_STATUS_SUBMITTED'">
+                                            {{item.Status}}
+                                        </td>
+                                        <td data-label="Submission Date" v-show="item.SubmissionDate == '1900-01-01T00:00:00'">Date not available.</td>
+                                        <td data-label="Submission Date" v-show="item.SubmissionDate != '1900-01-01T00:00:00'">{{moment(item.SubmissionDate).format('LL')}}</td>
+                                        <td data-label="Remarks">{{item.Remarks}}</td>
+                                        <td data-label="Action" align="center" class="no-break">
+                                            <div class="custom-tooltip">
+                                                <button class="btn btn-custom-success w-auto p-2" v-on:click="SetRequirement(item, item.IntermentAppointmentId, item.IntermentAppointmentDetailsId, item.Id, item.Requirements, item.RequirementsName)" data-toggle="modal" data-target="#uploadRequirementsModal">
+                                                    <i class="fa fa-search"></i>
+                                                </button>
+                                                <span class="custom-tooltiptext">View <br /> Requirement</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr v-show="IntermentAppointments.length == 0" align="center">
+                                        <td colspan="5" class="text-danger pt-3 pb-3"><i class="fa fa-ban"></i> No Interment Appointments found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-custom-secondary w-auto" data-dismiss="modal"><i class="fa fa-times"></i> CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <input type="hidden" id="clearRequirements" />
+    <!-- Upload Requirements Modal -->
+    <div class="modal fade" id="uploadRequirementsModal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" style="overflow-y: auto !important">
+        <div class="modal-dialog pb-5" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-3 h-auto">
+                    <div class="row">
+                        <div class="col-lg-12" align="right">
+                            <button type="button" class="close" v-on:click="CloseUploadRequirementModal">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="col-lg-12" align="center">
+                            <label class="title-header text-custom-green">{{RequirementName}}</label><br />
+                            <label class="m-0">Please submit the requirement by clicking the upload button below.</label>
+                            <hr />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- SUBMIT REQUIREMENT -->
+                        <div class="col-lg-6 mb-3">
+                            <h5 class="text-custom-success mt-3 mb-3" v-show="SelectedIntermentRequirement.FilePath == ''">
+                                Submit your file here:
+                            </h5>
+                            <h5 class="text-custom-success mt-3 mb-3" v-show="SelectedIntermentRequirement.FilePath != ''">
+                                Change your submitted file here:
+                            </h5>
+                            <form action="/API/transaction/UploadIntermentRequirement" class="dropzone" id="my-dropzone"></form>
+                            <button class="btn btn-custom-success text-uppercase" v-on:click="UploadRequirement" id="SubmitReq" disabled>
+                                <i class="fa fa-paper-plane"></i> Submit Requirement
+                            </button>
+                        </div>
+                        <div class="col-lg-6 mb-3">
+                            <h5 class="text-custom-success mb-3" v-show="SelectedIntermentRequirement.FilePath != ''">
+                                Preview of submitted file:
+                            </h5>
+
+                            <div v-show="SelectedIntermentRequirement.FilePath != ''">
+                                <img v-bind:src="SelectedIntermentRequirement.FilePath" class="w-100 h-auto m-0" v-show="RequirementExtension == 'png' || RequirementExtension == 'jpg'" />
+                                <a :href="SelectedIntermentRequirement.FilePath" target="_blank" v-show="RequirementExtension == 'pdf'" class="text-custom-warning font-weight-bold">Click here to view PDF File</a>
+                            </div>
+                            <div v-show="SelectedIntermentRequirement.FilePath == ''">
+                                <h6 class="text-danger">No file has been submitted.</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row" v-show="RequirementCode == 'INTERMENT_REQUIREMENT_CASKET_MEASUREMENT_FORM'">
+                        <div class="col-lg-12" align="center">
+                            <label class="title-header text-custom-green">Generate {{RequirementName}}</label><br />
+                            <label class="m-0">
+                                If you want an auto-generated pdf file, 
+                                place your signature on the signature pad then click save and generate button.
+                            </label>
+                            <hr />
+                        </div>
+
+                        <!-- SIGNATURE PAD -->
+                        <div class="col-lg-12 mb-3">
+
+                            <div class="w-100" align="center">
+                                <label>Place your signature here:</label><br>
+                                <canvas id="signatureCanvas" class="signature-pad mb-3" width="450" height="200"></canvas><br>
+
+                                <span v-if="RequirementCode == 'INTERMENT_REQUIREMENT_CASKET_MEASUREMENT_FORM'">
+                                    <button class="btn btn-custom-success w-auto text-uppercase" v-on:click="GenerateCasketMeasurementForm">
+                                        <i class="fa fa-file-pdf"></i> SAVE & GENERATE PDF
+                                    </button>
+                                    <button class="btn btn-custom-secondary w-auto text-uppercase" v-on:click="DownloadFile('../../FileStash/IntermentPDF/Casket-Measurement-Form.pdf')">
+                                        <i class="fa fa-download"></i> DOWNLOAD DEFAULT PDF
+                                    </button>
+                                </span>
+
+                                <button class="btn btn-custom-danger w-auto" v-on:click="ClearSignature">
+                                    <i class="fa fa-eraser"></i> CLEAR SIGNATURE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" v-on:click="CloseUploadRequirementModal">CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Interment Fees Modal -->
+    <div class="modal fade" id="intermentFeesModal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog pb-5" role="document">
+            <div class="modal-content">
+                <div class="modal-body p-3 h-auto">
+                    <div class="row">
+                        <div class="col-lg-12" align="right">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="col-lg-12" align="center">
+                            <label class="title-header text-custom-green">Interment Fees</label><br />
+                            <label class="m-0">Full payment of the final assessment does not guarantee that Forest Lake will proceed with the interment service as scheduled unless all pending requirements are submitted at least 72 hours before the appointed time.</label>
+                            <hr />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <!-- Initial Assessment -->
+                        <div class="col-lg-6">
+                            <h5>Initial Assessment</h5>
+                            <table class="table">
+                                <thead class="bg-custom-success">
+                                    <tr>
+                                        <th>Name Of Fees</th>
+                                        <th>Amount</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in SelectedIntermentAppointmentFees" v-show="item.TypeOfFees == 'INITIAL'">
+                                        <td data-label="Name Of Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{item.NameOfFee}}</td>
+                                        <td data-label="Amount" class="text-right">₱{{item.Amount.toFixed(2)}}</td>
+                                        <td data-label="Remarks">{{item.Remarks}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total Amount:</td>
+                                        <td class="text-right font-weight-bold">₱{{TotalFees.toFixed(2)}}</td>
+                                        <td></td>
+                                    </tr>
+                                    <tr v-show="SelectedIntermentAppointmentRequirements.length == 0" align="center">
+                                        <td colspan="5" class="text-danger pt-3 pb-3"><i class="fa fa-ban"></i> No Interment Appointments found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Final Assessment -->
+                        <div class="col-lg-6">
+                            <h5>Final Assessment</h5>
+                            <table class="table">
+                                <thead class="bg-custom-success">
+                                    <tr>
+                                        <th>Name Of Fees</th>
+                                        <th>Amount</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in FinalIntermentAppointmentFees">
+                                        <td data-label="Name Of Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{item.NameOfFee}}</td>
+                                        <td data-label="Amount" class="text-right">₱{{item.Amount.toFixed(2)}}</td>
+                                        <td data-label="Remarks">{{item.Remarks}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Total Amount:</td>
+                                        <td class="text-right font-weight-bold">₱{{FinalTotalFees.toFixed(2)}}</td>
+                                        <td></td>
+                                    </tr>
+                                    <tr v-show="SelectedIntermentAppointmentRequirements.length == 0" align="center">
+                                        <td colspan="5" class="text-danger pt-3 pb-3"><i class="fa fa-ban"></i> No Interment Appointments found.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts{
+    @{
+        <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
+
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="@Url.Content("~/Libraries/dropzone/dropzone.min.js")" type="text/javascript"></script>
+            <script src="@Url.Content("~/ViewModels/ViewIntermentAppointmentViewModel.js")" type="text/javascript"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/Libraries/dropzone/dropzone.min.js")" type="text/javascript"></script>
+            <script src="@Url.Content("~/ViewModels/ViewIntermentAppointmentViewModel.js")" type="text/javascript"></script>
+        }
+    }
+}
+

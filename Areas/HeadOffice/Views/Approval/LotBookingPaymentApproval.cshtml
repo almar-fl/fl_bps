@@ -1,0 +1,530 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Lot Booking Payment Approval";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+    var dateTimeNow = DateTime.Now;
+
+}
+
+@Styles.Render("~/Areas/assets/sweetalert2/sweetalert2.min.css")
+
+<style>
+    input[type=checkbox] {
+        /* Double-sized Checkboxes */
+        -ms-transform: scale(1.5); /* IE */
+        -moz-transform: scale(1.5); /* FF */
+        -webkit-transform: scale(1.5); /* Safari and Chrome */
+        -o-transform: scale(1.5); /* Opera */
+        transform: scale(1.5);
+        padding: 10px;
+    }
+</style>
+
+<div id="lotBookingApprovalModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <div class="float-left">
+                <h5 class="m-0 float-left">
+                    Lot Booking Payment Approval
+                </h5>
+            </div>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-lg-4">
+                    <div class="input-group mb-3">
+                        <select class="form-control mr-2" style="border-radius: 5px;" v-model="ProjectCode" v-on:change="ChangeProject">
+                            <option v-for="item in Projects" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                        <row-selector style="border-radius: 5px" v-model="TableFilterModel.NumberOfRows"></row-selector>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" class="form-control" data-toggle="tooltip" data-placement="top" title="Current PA# Series" placeholder="Current PA# Series..." v-model="CurrentPA" maxlength="7" />
+                        <div class="input-group-append">
+                            <button class="btn btn-success b-0" data-toggle="tooltip" data-placement="top" title="Update PA# Series" v-on:click="UpdatePASeries"><i class="fa fa-save"></i></button>
+                            <button class="btn btn-secondary b-0" data-toggle="tooltip" data-placement="top" title="Refresh PA# Series" v-on:click="GetCurrentNumberSeries"><i class="fa fa-sync"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                </div>
+                <div class="col-lg-4">
+                    <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetList"></search-input>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-lg-12">
+                    <table class="table table-hover" id="LotBookingApprovalTable">
+                        <thead class="table-warning">
+                            <tr>
+                                <th><input type="checkbox" class="pointer" v-on:click="SelectAll" v-model="isCheckAll" /></th>
+                                <th>Reference No.</th>
+                                <th>Customer Name</th>
+                                <th v-if="ProjectCode == 'GNE'">Agent Name</th>
+                                <th>Lot</th>
+                                <th v-if="ProjectCode != 'GNE'">Ends in</th>
+                                <th v-if="ProjectCode == 'GNE'">Net Commission</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item, index) in ApprovalList" v-if="ApprovalList.length > 0">
+                                <td align="center"><input type="checkbox" class="tableCheck pointer" v-model="SelectedLotBooking" v-on:change="UpdateSelectAll" :value="{Id:item.Id, IsManualPA: ManualPAList[index].IsManualPA, ManualPANo:ManualPAList[index].ManualPANo, NetComm:0}" /></td>
+                                <td data-label="Reference No.">
+                                    {{ item.ReferenceNo }}
+                                </td>
+                                <td data-label="Customer Name">{{ item.CustomerName }} </td>
+                                <td data-label="Agent Name" v-if="ProjectCode == 'GNE'">{{ item.AgentFullName }} </td>
+                                <td data-label="Lot">{{ item.Lot }} </td>
+                                <td data-label="Ends in" v-if="ProjectCode != 'GNE'"><span class="text-warning font-weight-bold">{{  moment(String(item.ExpirationDate)).format('hh:mm a') }}</span></td>
+                                <td data-label="Net Commission" v-if="ProjectCode == 'GNE'">₱{{item.NetComm}}</td>
+                                <td data-label="Actions" class="no-break" align="center">
+                                    <div class="mb-3" v-show="ProjectCode == 'GNE'">
+                                        <input class="form-check-input pointer" type="checkbox" id="IsManualPANo" v-model="ManualPAList[index].IsManualPA" />
+                                        <label class="form-check-label pointer" for="IsManualPANo">
+                                            Is Manual PA No?
+                                        </label>
+                                        <input class="form-control mt-2" v-show="ManualPAList[index].IsManualPA" v-model="ManualPAList[index].ManualPANo" placeholder="Enter PA No" />
+                                    </div>
+                                    <div class="custom-tooltip">
+                                        <button class="btn btn-primary btn-icon btn-sm" v-on:click="SetViewLotBooking(item.Id)" data-toggle="modal" data-target="#viewModal"><i class="fa fa-eye"></i><br /><small></small></button>
+                                        <span class="custom-tooltiptext text-uppercase">VIEW</span>
+                                    </div>
+                                    <div class="custom-tooltip">
+                                        <button class="btn btn-success btn-icon btn-sm" v-on:click="SetApprove(item.Id, item.CreatedBy, NetComm[index], ManualPAList[index].IsManualPA, ManualPAList[index].ManualPANo)"><i class="fa fa-check-circle"></i><br /><small></small></button>
+                                        <span class="custom-tooltiptext text-uppercase">APPROVE</span>
+                                    </div>
+                                    <div class="custom-tooltip">
+                                        <button class="btn btn-warning btn-icon btn-sm" v-on:click="SetExtend(item.Id)" :disabled="item.IsExtended"><i class="fa fa-clock"></i><br /><small></small></button>
+                                        <span class="custom-tooltiptext text-uppercase">EXTEND</span>
+                                    </div>
+                                    <div class="custom-tooltip">
+                                        <button class="btn btn-danger btn-icon btn-sm" v-on:click="SetCancelled(item.ReferenceNo, item.Lot)"><i class="fa fa-times-circle"></i><br /><small></small></button>
+                                        <span class="custom-tooltiptext text-uppercase">CANCEL</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr v-if="ApprovalList.length == 0">
+                                <td class="text-center text-danger" colspan="7">
+                                    <i class="fa fa-ban"></i> No record/s found.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="float-left">
+                        <span v-show="SelectedLotBooking.length > 0">
+                            <button class="btn btn-success mb-1" v-on:click="SetMultipleApprove()"><i class="fa fa-check-circle"></i> Multiple Approve</button>
+                            <button class="btn btn-danger mb-1" v-on:click="SetMultipleCancelled()"><i class="fa fa-times-circle"></i> Multiple Cancel</button>
+                        </span>
+                        <button id="openViewModalButton" data-toggle="modal" data-target="#viewModal" hidden></button>
+                    </div>
+                    <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div class="modal fade" id="viewModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Lot Booking</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-lg-12">
+                            <h5 class="text-primary">Transaction Details</h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Customer Name</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.CustomerName" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Lot Description</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.Lot" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Net Total Price 1</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.NetTotalPrice1.toFixed(2)" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Discount One</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.DiscountOne.toFixed(2)" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Discount Two</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.DiscountOne.toFixed(2)" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Net Total Price 2</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.NetTotalPrice2.toFixed(2)" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>MCF Reserved</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.MCFReserved.toFixed(2)" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>VAT Accrued</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.VATAccrued.toFixed(2)" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Lot List Price</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.LotListPrice.toFixed(2)" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Collector</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <select class="form-control" v-model="SelectedCollector" v-on:change="ChangeCollector()">
+                                            <option v-for="option in Collectors" v-bind:value="option.Id">
+                                                {{ option.Code }} - {{ option.CollectorName }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Agent ID</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.AgentId" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Agent Name</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control mb-3" v-model="LotBooking.AgentName" disabled />
+                                        <button class="float-right btn btn-primary" data-toggle="modal" data-target="#changeAgentModal" v-on:click="CloseViewModal"><i class="fa fa-edit"></i> Change Agent</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Payment Plan</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.PaymentPlan" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-lg-4">
+                                    <label>Payment Plan Details</label>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="form-group m-0">
+                                        <input type="text" class="form-control" v-model="LotBooking.PaymentPlanDescription" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row mb-3">
+                        <div class="col-lg-12">
+                            <h5 class="text-primary">Customer ID</h5>
+                        </div>
+                    </div>
+                    <div class="row" align="center">
+                        <div class="col-lg-12 mb-1">
+                            <a :href="LotBooking.CustomerID" class="" download>
+                                <img v-bind:src="LotBooking.CustomerID" width="350" height="200" />
+                            </a>
+                        </div>
+                        <div class="col-lg-12">
+                            <small class="text-secondary font-weight-bold"><i class="fa fa-download"></i> Click the image to download</small>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="row mb-3">
+                        <div class="col-lg-12">
+                            <h5 class="text-primary">Payment Schedule</h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Due Date</th>
+                                        @*<th>Particulars</th>*@
+                                        <th>Amount Due</th>
+                                        <th>Interest</th>
+                                        <th>Principal</th>
+                                        <th>MCF</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr v-for="item in BillingDetails" class="text-center">
+                                        <td class="text-left text-secondary font-weight-bold">{{ moment(String(item.DueDate)).format('MMMM D, YYYY') }}</td>
+                                        @*<td>{{ item.SequenceNo }}</td>*@
+                                        <td>{{ item.Amount }}</td>
+                                        <td>{{ item.Interest }}</td>
+                                        <td>{{ item.Principal }}</td>
+                                        <td>{{ item.MCF }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="modal-footer">
+                        <button type="button" class="btn btn-success" v-on:click="Approve"><i class="fa fa-check"></i> Yes</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal"><i class="fa fa-times"></i> No</button>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Agent Modal -->
+    <div class="modal fade" id="changeAgentModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agent List</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table id="AgentTable" class="table table-bordered table-hover w-100">
+                        <thead>
+                            <tr>
+                                <td>Agent ID</td>
+                                <td>Agent Name</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in AllAgents" class="pointer" v-on:click="ChangeAgent(item.Id, item.Key, ProjectCode)">
+                                <td>{{ item.AgentId }}</td>
+                                <td>{{ item.FullName }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Customer Information Modal -->
+    <div class="modal fade" id="NoCustomerInformationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title m-0 text-primary font-weight-bold">MyForestLake Notification</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12 mb-3">
+                            <label class="text-danger"><i class="fa fa-exclamation-triangle"></i> The system has detected that this customer has a missing information. Please fill the parameters below.</label>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoCivilStatus">
+                            <label class="m-0">Civil Status:</label>
+                            <select class="form-control" v-model="RequiredParameter.CivilStatus" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in CivilStatus" v-bind:value="option.ComposedId">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.CivilStatus}}</label>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoNationality">
+                            <label class="m-0">Nationality:</label>
+                            <select class="form-control" v-model="RequiredParameter.Nationalities" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Nationalities" v-bind:value="option.ComposedId">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Nationalities}}</label>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoGender">
+                            <label class="m-0">Gender:</label>
+                            <select class="form-control" v-model="RequiredParameter.Genders" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Genders" v-bind:value="option.Value">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Genders}}</label>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoProvince">
+                            <label class="m-0">Province:</label>
+                            <select class="form-control" v-model="RequiredParameter.Provinces" v-on:change="SetProvinces()">
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Provinces" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Provinces}}</label>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoProvince || this.NoCity">
+                            <label class="m-0">Town/City:</label>
+                            <select class="form-control" v-model="RequiredParameter.TownCities" v-on:change="SetTownOrCities()" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in TownCities" v-if="option.ProvinceComposedId == RequiredParameter.Provinces" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.TownCities}}</label>
+                        </div>
+                        <div class="col-lg-12 mb-3 d-none" v-if="this.NoProvince || this.NoCity || this.NoBarangay">
+                            <label class="m-0">District</label>
+                            <select class="form-control" v-model="RequiredParameter.Districts" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Districts" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoProvince || this.NoCity || this.NoBarangay">
+                            <label class="m-0">Barangay:</label>
+                            <select class="form-control" v-model="RequiredParameter.Barangays" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in Barangays" v-bind:value="option.ComposedId">
+                                    {{option.Value}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.Barangays}}</label>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoPostalAddress">
+                            <label class="m-0">Mailing Option:</label>
+                            <select class="form-control" v-model="RequiredParameter.PostalAddressTypes" required>
+                                <option value="" selected disabled>- Select an option below -</option>
+                                <option v-for="option in PostalAddressTypes" v-bind:value="option.ComposedId">
+                                    {{option.Text}}
+                                </option>
+                            </select>
+                            <label class="m-0 text-danger">{{ErrorModel.PostalAddressTypes}}</label>
+                        </div>
+                        <div class="col-lg-12 mb-3" v-if="this.NoPlaceOfBirth">
+                            <label class="m-0">Place of Birth:</label>
+                            <input type="text" class="form-control text-uppercase" v-model="RequiredParameter.PlaceOfBirth" />
+                            <label class="m-0 text-danger">{{ErrorModel.PlaceOfBirth}}</label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" v-on:click="UpdateCustomer"><i class="fa fa-save"></i> Save</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal"><i class="fa fa-times"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/Areas/assets/sweetalert2/sweetalert2.all.min.js")
+
+    <script>
+        var currentUser = "@AdminWebAuthObject.AdministrationAuthenticatedUser.";
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#approvals").addClass("active");
+            $("#lotBookingMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Approvals");
+    </script>
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/LotBookingPaymentApprovalViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/LotBookingPaymentApprovalViewModel.js"></script>
+
+        }
+    }
+}

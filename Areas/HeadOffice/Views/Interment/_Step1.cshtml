@@ -1,0 +1,57 @@
+﻿
+<div v-show="IsStep1Done">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div id='calendar'></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Slide Container -->
+    <div id="intermentScheduleContainer">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="m-0 text-center">
+                    Interment Schedule
+                </h6>
+            </div>
+            <hr />
+            <div class="card-body pt-0" v-show="TimeSlot.length != 0">
+                <input type="button" id="TriggerTimeSlotFunction" style="position: absolute; z-index: -100" />
+                <input type="button" id="GetSelectedDate" v-on:click="GetSelectedDate" style="position: absolute; z-index: -100" />
+                <input type="text" id="SelectedDate" style="position: absolute; z-index: -100" />
+
+                <div class="form-group mb-3">
+                    <h6>Date:</h6>
+                    <input type="text" class="form-control" v-model="SelectedDate" disabled />
+                </div>
+                <div class="form-group mb-3">
+                    <h6>Type Of Interment</h6>
+                    <select class="form-control" v-model="IntermentType" v-on:change="GetIntermentType">
+                        <option value="" selected>-Choose your preferred type-</option>
+                        <option value="STANDARD_INTERMENT" v-show="HasStandardInterment">Standard</option>
+                        <option value="PREMIUM_INTERMENT" v-show="HasPremiumInterment">Premium</option>
+                    </select>
+                    <small class="text-danger">{{ ErrorModel.IntermentType }}</small>
+                </div>
+                <div class="form-group">
+                    <h6 class="mb-2">Choose a time slot</h6>
+                    <div class="radio-wrapper-33 mb-2" v-for="item in TimeSlot">
+                        <label :for="'TimeSlot' + item.Id" class="pt-2 pb-2 w-100">
+                            <input type="radio" v-bind:id="'TimeSlot' + item.Id" :value="item.Id" v-model="SelectedTimeSlot" v-on:click="GetSelectedTime(item.Id)" :disabled="item.IsAvailable">
+                            <span v-bind:class="{'m-0' : !item.IsAvailable, 'disabled-form-check-label' : item.IsAvailable}">{{moment(item.StartTime, "HH:mm").format("hh:mm A") }} - {{moment(item.EndTime, "HH:mm").format("hh:mm A") }}</span>
+                        </label>
+                    </div>
+                    <small class="text-danger">{{ ErrorModel.SelectedTimeSlot }}</small>
+                </div>
+            </div>
+            <div class="card-footer pt-0">
+                <button class="btn btn-primary w-100 mb-1" v-on:click="ProceedToNext">NEXT <i class="fa fa-arrow-alt-circle-right"></i></button>
+                <button class="btn btn-danger w-100" v-on:click="CloseIntermentScheduleContainer"><i class="fa fa-ban"></i> CANCEL</button>
+            </div>
+        </div>
+    </div>
+</div>

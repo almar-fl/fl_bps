@@ -1,0 +1,148 @@
+﻿
+
+<div class="row mb-3" v-show="IsStep2Done">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-12" align="center">
+                        <label class="title-header text-custom-green">Date Of Interment</label>
+                        <hr />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 mb-3">
+                        <div id='calendar'></div>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="text-center m-0">Interment Schedule</h4>
+                            </div>
+                            <div class="card-body">
+                                <input type="button" id="TriggerTimeSlotFunction" style="position: absolute; z-index: -100" />
+                                <input type="button" id="GetSelectedDate" v-on:click="GetSelectedDate" style="position: absolute; z-index: -100" />
+                                <input type="text" id="SelectedDate" style="position: absolute; z-index: -100" />
+
+                                <div v-show="TimeSlot.length == 0" v-cloak>
+                                    <label class="text-current">Please select a date on the calendar.</label>
+                                </div>
+                                <div class="mb-3" v-show="TimeSlot.length != 0" v-cloak>
+                                    <label class="font-weight-bold m-0">Date:</label> <label class="m-0">{{SelectedDate}}</label>
+                                </div>
+
+                                <div class="mb-3" v-show="TimeSlot.length != 0" v-cloak>
+                                    <label class="font-weight-bold">Type of Interment Service <i class="fa fa-info-circle text-current pointer" data-toggle="modal" data-target="#typeOfIntermentModal"></i></label>
+                                    <select class="form-control" v-model="IntermentType" v-on:change="GetIntermentType">
+                                        <option value="" selected>-Choose your preferred type-</option>
+                                        <option value="STANDARD_INTERMENT" v-show="HasStandardInterment">Standard</option>
+                                        <option value="PREMIUM_INTERMENT" v-show="HasPremiumInterment">Premium</option>
+                                    </select>
+                                    <span class="text-danger">{{ ErrorModel.IntermentType }}</span>
+                                </div>
+
+                                <!-- Type Of Interment Modal -->
+                                <div class="modal fade p-0" id="typeOfIntermentModal" tabindex="-1" role="dialog" aria-labelledby="typeOfIntermentModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content h-auto">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title" id="typeOfIntermentModalLabel">Type Of Interment</h4>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body p-3 h-auto">
+                                                <div class="row">
+                                                    <div class="col-lg-12">
+                                                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                                                            <li class="nav-item" v-show="HasStandardInterment">
+                                                                <a class="nav-link active font-weight-bold text-custom-success" id="standardIntermentTab" data-toggle="tab" href="#standardInterment" role="tab" aria-controls="standardInterment" aria-selected="true">Standard Interment</a>
+                                                            </li>
+                                                            <li class="nav-item" v-show="HasPremiumInterment">
+                                                                <a class="nav-link font-weight-bold text-custom-success" id="premiumIntermentTab" data-toggle="tab" href="#premiumInterment" role="tab" aria-controls="premiumInterment" aria-selected="false">Premium Interment</a>
+                                                            </li>
+                                                        </ul>
+                                                        <div class="tab-content" id="myTabContent">
+                                                            <!-- Standard Interment -->
+                                                            <div v-show="HasStandardInterment" class="tab-pane fade show active pt-3" id="standardInterment" role="tabpanel" aria-labelledby="standardIntermentTab">
+                                                                <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                                                                    <ol class="carousel-indicators">
+                                                                        <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                                                                        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                                                                    </ol>
+                                                                    <div class="carousel-inner">
+                                                                        <div class="carousel-item active">
+                                                                            <img class="d-block w-100 m-0" style="width:60vh; height:auto" src="/Content/Images/standard_interment1.jpg" alt="First slide">
+                                                                        </div>
+                                                                        <div class="carousel-item">
+                                                                            <img class="d-block w-100 m-0" style="width:60vh; height:auto" src="/Content/Images/standard_interment2.jpg" alt="Second slide">
+                                                                        </div>
+                                                                    </div>
+                                                                    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                                                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                                        <span class="sr-only">Previous</span>
+                                                                    </a>
+                                                                    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                                                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                                        <span class="sr-only">Next</span>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Premium Interment -->
+                                                            <div v-show="HasPremiumInterment" class="tab-pane fade pt-3" id="premiumInterment" role="tabpanel" aria-labelledby="premiumIntermentTab">
+                                                                <div id="premiumCarouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                                                                    <ol class="carousel-indicators">
+                                                                        <li data-target="#premiumCarouselExampleIndicators" data-slide-to="0" class="active"></li>
+                                                                        <li data-target="#premiumCarouselExampleIndicators" data-slide-to="1"></li>
+                                                                        <li data-target="#premiumCarouselExampleIndicators" data-slide-to="2"></li>
+                                                                    </ol>
+                                                                    <div class="carousel-inner">
+                                                                        <div class="carousel-item active">
+                                                                            <img class="d-block w-100 m-0" style="width:60vh; height:auto" src="~/Content/Images/premium_interment1.jpg" alt="First slide">
+                                                                        </div>
+                                                                        <div class="carousel-item">
+                                                                            <img class="d-block w-100 m-0" style="width:60vh; height:auto" src="/Content/Images/premium_interment2.jpg" alt="Second slide">
+                                                                        </div>
+                                                                        <div class="carousel-item">
+                                                                            <img class="d-block w-100 m-0" style="width:60vh; height:auto" src="~/Content/Images/premium_interment3.jpg" alt="Third slide">
+                                                                        </div>
+                                                                    </div>
+                                                                    <a class="carousel-control-prev" href="#premiumCarouselExampleIndicators" role="button" data-slide="prev">
+                                                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                                        <span class="sr-only">Previous</span>
+                                                                    </a>
+                                                                    <a class="carousel-control-next" href="#premiumCarouselExampleIndicators" role="button" data-slide="next">
+                                                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                                        <span class="sr-only">Next</span>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div v-show="TimeSlot.length != 0" v-cloak>
+                                    <label class="font-weight-bold">Choose your preferred time slot.</label>
+                                    <div class="" v-for="item in TimeSlot">
+                                        <div class="radio-wrapper-7 mb-2">
+                                            <label class="radio-wrapper-7" :for="'TimeSlot' + item.Id">
+                                                <input type="radio" v-bind:id="'TimeSlot' + item.Id" :value="item.Id" v-model="SelectedTimeSlot" :disabled="item.IsAvailable" v-on:click="GetSelectedTime(item.Id)" />
+                                                <span v-bind:class="{'m-0' : !item.IsAvailable, 'disabled-form-check-label' : item.IsAvailable}">{{moment(item.StartTime, 'HH:mm').format('hh:mm A')}} - {{moment(item.EndTime, 'HH:mm').format('hh:mm A')}}</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <span class="text-danger mb-3">{{ ErrorModel.SelectedTimeSlot }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

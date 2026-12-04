@@ -1,0 +1,91 @@
+﻿
+
+<div class="cart-container" id="cart">
+    <div class="cart-counter">
+        <button class="btn btn-danger btn-counter p-0" style="opacity:100%; font-size:10px!important" disabled>
+            {{CartCount}}
+        </button>
+    </div>
+
+    <button type="button" class="btn btn-custom-success sticky-cart-button" v-on:click="ViewCart()" style="padding:10px !important;">
+        <i class="fa fa-shopping-cart mb-2"></i><br />
+        C<br />
+        A<br />
+        R<br />
+        T
+    </button>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal fade p-0" id="cartModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-weight-bold"><i class="fa fa-shopping-cart"></i> Shopping Cart</h5>
+                <button type="button" class="close text-danger" data-dismiss="modal" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="bg-custom-warning">
+                            <tr>
+                                <th>Classification</th>
+                                <th>Lot Description</th>
+                                <th class="text-center">Price</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in CartList">
+                                <td class="text-nowrap" v-if="item.LotClassCode == 'STD'">
+                                    <img src="~/Content/Images/standard.png" v-on:click="ApplyPromo(item.LotDescription, item.NetTotalPrice)" style="width: 30px !important; height: auto !important;" /> STANDARD
+                                </td>
+                                <td class="text-nowrap" v-if="item.LotClassCode == 'PRM'">
+                                    <img src="~/Content/Images/premium.png" v-on:click="ApplyPromo(item.LotDescription, item.NetTotalPrice)" style="width: 30px !important; height: auto !important;" /> PREMIUM
+                                </td>
+                                <td class="text-nowrap" v-if="item.LotClassCode == 'SPR'">
+                                    <img src="~/Content/Images/special-premium.png" v-on:click="ApplyPromo(item.LotDescription, item.NetTotalPrice)" style="width: 30px !important; height: auto !important;" /> SPECIAL PREMIUM
+                                </td>
+                                <td class="text-nowrap" v-if="item.LotClassCode == 'EST'">
+                                    <img src="~/Content/Images/estate.png" v-on:click="ApplyPromo(item.LotDescription, item.NetTotalPrice)" style="width: 30px !important; height: auto !important;" /> ESTATE
+                                </td>
+                                <td>{{ item.LotDescription }}</td>
+                                <td class="text-center">₱{{ Number(item.NetTotalPrice).toLocaleString(2)}}</td>
+                                <td class="text-center">
+                                    <button class="btn btn-outline-danger" v-on:click="RemoveCart(item.CartDetailsId)"><i class="fa fa-trash-alt"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" align="center" v-if="CartList.length == 0">
+                                    <h5 class="text-danger font-weight-bold"><i class="fa fa-ban"></i> Your Shopping cart is empty</h5>
+                                </td>
+                            </tr>
+                            @*<tr class="text-center">
+                                <td>CLO2/B022/003 PRM</td>
+                                <td>₱47,000.00</td>
+                                <td>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" id="advance-payment">₱</span>
+                                        </div>
+                                        <input type="text" class="form-control" placeholder="Enter Advance Payment here..." aria-label="advance-payment" aria-describedby="advance-payment">
+                                    </div>
+                                </td>*@
+                        </tbody>
+                        @*<tr class="text-center">
+                            <td>CLO2/B022/003 PRM</td>
+                            <td>₱47,000.00</td>
+                            <td><button class="btn btn-danger"><i class="fa fa-trash-alt"></i></button></td>
+                        </tr>*@
+                    </table>
+                </div>
+                <h5 class="m-0 text-right mt-3">Total Amount: <b>₱{{TotalLotsAmount}}</b></h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" v-on:click="CheckOut()" class="btn btn-custom-success w-auto">Proceed to checkout <i class="fa fa-arrow-circle-right"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

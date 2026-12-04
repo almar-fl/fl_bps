@@ -1,0 +1,165 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "CreatePortalAsAgent";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+
+<div id="registerModel" v-cloak>
+    <section class="registration-wrpr">
+        <div class="row">
+            <div class="col-12">
+                <div class="container p-0">
+                    <div class="header-wrpr">
+                        <h3 class="header">Register as an Agent</h3>
+                        <div class="underline-y"></div>
+                        @*<img src="~/Content/Images/final-logo.png" width="300" />*@
+                    </div>
+
+                    <div v-cloak v-show="ResultMessage.Messages.length > 0" v-bind:class="{ 'alert alert-success' : ResultMessage.IsSuccessful, 'alert alert-danger' : !ResultMessage.IsSuccessful }" class="mt-3">
+                        <!--header here-->
+                        <label v-show="ResultMessage.IsSuccessful" class="m-0 text-success"><i class="fa fa-user-check"></i> Registration Successful</label>
+                        <label v-show="!ResultMessage.IsSuccessful" class="m-0 text-danger"><i class="fa fa-user-times"></i> Registration Failed</label>
+
+                        <hr class="mt-1 mb-1" />
+
+                        <!--body here-->
+                        <div v-for="message in ResultMessage.Messages">
+                            <small> <p class="m-0" v-bind:class="{ 'text-success' : ResultMessage.IsSuccessful, 'text-danger' : !ResultMessage.IsSuccessful }">{{ message }}</p></small>
+                        </div>
+                    </div>
+                    <div class="form-group m-0 mt-4 mb-3">
+                        <label>Select Project/Site</label>
+                        <select class="form-control form-control-lg" v-model="Project" v-on:change="Reset" required>
+                            <option v-for="option in Projects" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger ">{{ ErrorModel.Project }}</span>
+                    </div>
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input pointer" id="IsDigitalAgent" v-model="IsDigitalAgent">
+                            <label class="custom-control-label text-info pointer" for="IsDigitalAgent">Are you a Digital Agent?</label>
+                        </div>
+                    </div>
+                    <div class="form-group m-0 mt-3 mb-3" v-show="!IsDigitalAgent">
+                        <label class="mb-2">Agent Level<span class="text-danger">*</span></label>
+                        <select class="form-control form-control-lg" v-model="AgentLevel" v-on:change="SetAgentLevels()" required>
+                            <option value="" selected disabled>- Select an option below -</option>
+                            <option v-for="option in AgentLevels" v-if="option.Value != 'RB' && option.Value != 'DL' && option.Value != 'SD'" v-bind:value="option.ComposedId">
+                                {{option.Value}} - {{option.Text}}
+                            </option>
+                        </select>
+                        <span class="text-danger " v-cloak>{{ ErrorModel.AgentLevel }}</span>
+                    </div>
+                    <div class="form-group m-0 mt-3 mb-3" v-show="!IsDigitalAgent">
+                        <label>Agent ID</label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" aria-label="7 digit Agent ID"
+                                   aria-describedby="basic-addon2" maxlength="10" v-model="AgentID" required>
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2">-{{AgentLevelCode}}</span>
+                            </div>
+                        </div>
+                        <span class="text-danger ">{{ ErrorModel.AgentID }}</span>
+                    </div>
+                    <div class="form-group m-0 mt-3 mb-3" v-show="IsDigitalAgent">
+                        <label>Digital Agent ID</label>
+                        <div class="input-group input-group-lg">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2">{{Project}}-AGT</span>
+                            </div>
+                            <input type="text" class="form-control" aria-label="7 digit Digital Agent ID"
+                                   aria-describedby="basic-addon2" maxlength="7" v-model="DigitalAgentID" required>
+                        </div>
+                        <span class="text-danger ">{{ ErrorModel.DigitalAgentID }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>First name</label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" aria-label="First name" aria-describedby="basic-addon2" v-model="Firstname">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger ">{{ ErrorModel.Firstname }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Last name</label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" aria-label="Last name" aria-describedby="basic-addon2" v-model="Lastname">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger ">{{ ErrorModel.Lastname }}</span>
+                    </div>
+
+                    <span class=" text-danger mt-3 mb-3" v-if="IsNotValidated"><i class="fa fa-times-circle"></i> Your agent entry does not exist. please contact our customer support for further assistance.</span>
+                    <span class=" text-success mt-3 mb-3" v-if="IsValidated"><i class="fa fa-check-circle"></i> Your agent entry has been validated. Please fill all the fields below.</span>
+
+                    <div v-show="IsValidated">
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Username</label>
+                            <div class="input-group input-group-lg">
+                                <input type="text" class="form-control" aria-label="Username" aria-describedby="basic-addon2" v-model="Username">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                                </div>
+                            </div>
+                            <span class="text-danger ">{{ ErrorModel.Username }}</span>
+                        </div>
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Password</label>
+                            <div class="input-group input-group-lg">
+                                <input type="password" class="form-control" aria-label="Password" aria-describedby="basic-addon2" v-model="Password">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                                </div>
+                            </div>
+                            <span class="text-danger ">{{ ErrorModel.Password }}</span>
+                        </div>
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Confirm Password</label>
+                            <div class="input-group input-group-lg">
+                                <input type="password" class="form-control" aria-label="Confirm Password" aria-describedby="basic-addon2" v-model="ConfirmPassword">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                                </div>
+                            </div>
+                            <span class="text-danger ">{{ ErrorModel.ConfirmPassword }}</span>
+                        </div>
+                        <div class="form-group m-0 mt-3 mb-3">
+                            <label>Latest Mobile Number</label>
+                            <input type="tel" class="form-control form-control-lg existingMobileNo" id="existingMobileNo" maxlength="10" />
+                            <span class="text-danger ">{{ ErrorModel.MobileNo }}</span>
+                        </div>
+                    </div>
+                    <button v-if="!IsValidated" id="signin" class="btn btn-success btn-full mt-3 mb-3" v-on:click="Validate"><i class="fa fa-check-circle"></i> Validate</button>
+                    <button v-if="IsValidated" id="signin" class="btn btn-primary btn-full mt-3 mb-3" v-on:click="Signup" onclick="scrollToTop()"><i class="fa fa-edit"></i> Sign up</button>
+                </div>
+            </div>
+
+            <div class="col-6 d-none" style="background:#333;"></div>
+        </div>
+    </section>
+</div>
+
+
+@section Scripts {
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/CreatePortalAsAgent.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/CreatePortalAsAgent.js"></script>
+
+        }
+    }
+}
+

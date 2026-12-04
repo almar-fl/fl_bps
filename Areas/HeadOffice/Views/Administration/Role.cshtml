@@ -1,0 +1,241 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Roles";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+<div id="roleModel">
+    <div class="card shadow mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Roles
+            </h5>
+            <button class="btn btn-primary m-0 float-right" v-on:click="AddNew" data-toggle="modal"><i class="fa fa-plus"></i> Add new</button>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="pull-right mb-2">
+                <search-input v-model="TableFilterModel.SearchTerm" v-on:search="GetRole"></search-input>
+            </div>
+            <div class="pull-left mb-2">
+                <div class="input-group">
+                    <row-selector v-model="TableFilterModel.NumberOfRows"></row-selector>
+                </div>
+            </div>
+            <div class="table-responsive mb-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Active</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in RoleList">
+                            <td data-label="Code"> {{ item.Code }} </td>
+                            <td data-label="Name"> {{ item.Name }} </td>
+                            <td data-label="Description"> {{ item.Description }} </td>
+                            <td data-label="Active">
+                                &nbsp;
+                                <input class="form-control pull-left" type="checkbox" v-model="item.IsActive" disabled />
+                            </td>
+                            <td data-label="Action" class="no-break" align="center">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-warning p-3" v-on:click="Edit(item.Id)"><i class="fas fa-edit fa-box-size"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">EDIT</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-success p-3" v-on:click="EditRoleAccess(item.Id)"><i class="fas fa-user-check fa-box-size    "></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">ROLE <br /> ACCESS</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <table-pagination v-on:page-click="TablePageClick" v-on:next-page="TableNextPage" :totalrows="TableFilterModel.TotalRows" :noofrows="TableFilterModel.NumberOfRows" :pageindex="TableFilterModel.PageIndex"></table-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--ROLE MODAL -->
+    <div class="modal fade" id="role-modal" tabindex="-1" role="dialog" aria-labelledby="role-label" aria-hidden="true">
+        <div class="modal-dialog modal-xl mb-3" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="role-label">Role</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Code</label>
+                                <input class="form-control" type="text" v-model="Code" placeholder="Enter code here..." />
+                            </div>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input class="form-control" type="text" v-model="Name" placeholder="Enter name here..." />
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input class="form-control" type="text" v-model="Description" placeholder="Enter description here..." />
+                            </div>
+                            <div class="row mb-2">
+                                <label class="col-4">Is Active:</label>
+                                <input class="col-1 form-control" type="checkbox" v-bind:value="IsActive" v-model="IsActive" />
+
+                            </div>
+                            <hr />
+                            <div class="pull-right">
+                                <button class="btn btn-success" v-on:click="Save"><i class="fas fa-save"></i> Save</button>
+                                <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--ROLE ACCESS MODAL -->
+    <div class="modal fade in" id="roleaccess-modal" tabindex="-1" role="dialog" aria-labelledby="roleaccess-label" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="roleaccess-label">Role Access</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <button class="btn btn-primary pull-right mb-2" v-on:click="AddNewRoleAccess" data-toggle="modal" data-dismiss="modal"><i class="fa fa-plus"></i> Add access</button>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>App Module</th>
+                                    <th>Bindings</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item in List1">
+                                    <td data-label="App Module"> {{ item.AppModule.Name }} </td>
+                                    <td data-label="Bindings"> {{ item.Bindings }} </td>
+                                    <td data-label="Action" class="no-break" align="center">
+                                        <button class="btn btn-warning" v-on:click="EditRoleAccesses(item.Id)"><i class="fas fa-edit"></i> Edit</button>
+                                        <button class="btn btn-danger" v-on:click="DeleteRoleAccess(item.Id)"><i class="fas fa-trash-alt"></i> Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--ADD ROLE ACCESS MODAL -->
+    <div class="modal fade in" id="addroleaccess-modal" tabindex="-1" role="dialog" aria-labelledby="addroleaccess-label" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addroleaccess-label">Add Role Access</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-2">
+                        <input class="col-8 form-control" type="text" v-model="RoleAccess.RoleId" hidden />
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>App Module</label>
+                                <select v-if="RoleAccess.Id == 0" class="form-control" v-on:change="GetBindings" v-model="RoleAccess.AppModuleId">
+                                    <option v-for="item in AppModules" v-bind:value="item.Value">
+                                        {{ item.Text }}
+                                    </option>
+                                </select>
+                                <input v-if="RoleAccess.Id > 0" type="text" class="form-control" name="appModule" v-model="RoleAccess.AppModuleName" disabled="disabled" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <label>Bindings:</label>
+                            <table v-show="Bindings.length > 0" class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Selected</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="item in Bindings">
+                                        <td class="text-center" data-label="Selected">
+                                            <input type="checkbox" name="name" v-model="item.IsSelected" />
+                                        <td data-label="Actions" class="no-break" align="center"> {{ item.Name }} </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="pull-right">
+                        <button class="btn btn-success" v-on:click="SaveRoleAccess"><i class="fas fa-save"></i> Save</button>
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#users").addClass("active");
+            $("#rolesMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Users");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/RoleViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/RoleViewModel.js"></script>
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

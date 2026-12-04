@@ -1,0 +1,142 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Contact Us";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<div id="contactModel">
+    <section class="registration-wrpr">
+        <div class="row">
+            <div class="col-12">
+                <div class="container p-0">
+                    <div class="header-wrpr">
+                        <h3 class="header">Send us your inquiry</h3>
+                        <div class="underline-y"></div>
+                    </div>
+                    <div class="alert alert-success alert-dismissible mt-5 notify" id="notify-success" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h5 class="m-0 text-custom-success"><i class="fa fa-bell"></i> Notification</h5>
+                        <hr class="mt-1 mb-1" />
+                        <label>Message sent successfully! We will address your query within 24-48 hours.</label>
+                    </div>
+                    <div class="alert alert-danger alert-dismissible mt-5 notify" id="notify-error" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h5 class="m-0 text-danger"><i class="fa fa-bell"></i> Notification</h5>
+                        <hr class="mt-1 mb-1" />
+                        <label>Message sent unsuccessfully! Please wait for a while and resend your message.</label>
+                    </div>
+
+                    <div class="form-group m-0 mt-4 mb-3">
+                        <label>Select Project/Site</label>
+                        <select class=" form-control form-control-lg" v-model="ContactUs.Project">
+                            <option v-for="option in Projects" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Project }}</span>
+                    </div>
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Purchase Agreement Number</label>
+                        <div class="input-group input-group-lg">
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2">{{ContactUs.Project}}-PA</span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Last 7 digits of your PA number" v-model="ContactUs.PurchaseAgreementNumber" />
+                        </div>
+                        <span class="text-danger">{{ ErrorModel.PurchaseAgreementNumber }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-4 mb-3">
+                        <label>Has a Customer Portal Account? <span class="text-danger">*</span></label>
+                        <select class=" form-control form-control-lg" v-model="ContactUs.HasCustomerPortal">
+                            <option selected>Yes</option>
+                            <option>No</option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.HasCustomerPortal }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3" v-if="ContactUs.HasCustomerPortal == 'Yes'">
+                        <label>Username <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control form-control-lg" id="name" placeholder="Enter your username here..." v-model="ContactUs.Username" />
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Username }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Full name <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control form-control-lg" id="name" placeholder="Enter your name here..." v-model="ContactUs.Name" />
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-user"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Name }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Email Address <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control form-control-lg" id="email" placeholder="Enter your email here..." v-model="ContactUs.Email" />
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-at"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Email }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Contact No <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-lg">
+                            <input type="number" class="form-control input-lg" id="contactNo" placeholder="Enter your contact no here..." v-model="ContactUs.ContactNo" />
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-phone-alt"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.ContactNo }}</span>
+                    </div>
+
+                    <div class="form-group m-0 mt-3 mb-3">
+                        <label>Message <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-lg">
+                            <textarea class="form-control form-control-lg" rows="3" id="message" placeholder="Enter your message here..." v-model="ContactUs.Message"></textarea>
+                            <div class="input-group-append">
+                                <span class="input-group-text" id="basic-addon2"><i class="fa fa-envelope"></i></span>
+                            </div>
+                        </div>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Message }}</span>
+                    </div>
+
+                    <a onclick="scrollToTop()" id="signin" class="btn btn-success float-right" v-on:click="SendInquiry"><i class="fas fa-paper-plane"></i> Send Inquiry</a>
+                </div>
+            </div>
+
+            <div class="col-6 d-none" style="background:#333;"></div>
+        </div>
+    </section>
+</div>
+<br />
+<br />
+<br />
+
+
+@section Scripts {
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/ContactUsViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/ContactUsViewModel.js"></script>
+
+        }
+    }
+}

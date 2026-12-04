@@ -1,0 +1,219 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="AdminDashboardModel">
+    <div class="form-group mb-3" align="right" v-show="ProjectCodes.length > 1">
+        <select class="form-control text-capitalize w-auto" v-model="ProjectCode" v-on:change="ChangeProject">
+            <option v-for="item in ProjectCodes" v-bind:value="item.Text">
+                {{item.Value}}
+            </option>
+        </select>
+    </div>
+    <div class="row">
+        <div class="col-lg-3 col-md-6 col-sm-6">
+            <div class="card card-stats">
+                <div class="card-body ">
+                    <div class="row">
+                        <div class="col-5 col-md-4">
+                            <div class="icon-big text-center icon-warning">
+                                <i class="nc-icon nc-single-02 text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="col-7 col-md-8">
+                            <div class="numbers">
+                                <p class="card-category">Online Customers</p>
+                                <p class="card-title">{{CustomerCount}}</p>
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa fa-refresh"></i>
+                        Update Now
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+            <a href="~/HeadOffice/Approval/LotBookingPaymentApproval" style="text-decoration:none">
+                <div class="card card-stats">
+                    <div class="card-body ">
+                        <div class="row">
+                            <div class="col-5 col-md-4">
+                                <div class="icon-big text-center icon-warning">
+                                    <i class="nc-icon nc-cart-simple text-danger"></i>
+                                </div>
+                            </div>
+                            <div class="col-7 col-md-8">
+                                <div class="numbers">
+                                    <p class="card-category">For Approval</p>
+                                    <p class="card-title">{{PendingApprovalCount}}</p><p>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer ">
+                        <hr>
+                        <div class="stats">
+                            <i class="fa fa-clock"></i>
+                            For Today
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+            <div class="card card-stats">
+                <div class="card-body ">
+                    <div class="row">
+                        <div class="col-5 col-md-4">
+                            <div class="icon-big text-center icon-warning">
+                                <i class="nc-icon nc-money-coins text-success"></i>
+                            </div>
+                        </div>
+                        <div class="col-7 col-md-8">
+                            <div class="numbers">
+                                <p class="card-category">Collection</p>
+                                <p class="card-title">₱{{CollectionCount.toFixed(2)}}</p><p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa fa-calendar"></i>
+                        For this month
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+            <div class="card card-stats">
+                <div class="card-body ">
+                    <div class="row">
+                        <div class="col-5 col-md-4">
+                            <div class="icon-big text-center icon-warning">
+                                <i class="nc-icon nc-chart-bar-32 text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="col-7 col-md-8">
+                            <div class="numbers">
+                                <p class="card-category">Lot Sales</p>
+                                <p class="card-title">₱53.3M</p><p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa fa-calendar"></i>
+                        Year To Date
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card ">
+                <div class="card-header ">
+                    <h5 class="card-title">Customer Portal Online Collection</h5>
+                    <p class="card-category">For the year @DateTime.Now.Year</p>
+                </div>
+                <div class="card-body ">
+                    <canvas id=SalesChart class="w-100"></canvas>
+                </div>
+                <div class="card-footer ">
+                    <hr>
+                    <div class="stats">
+                        <i class="fa fa-history"></i> Updated 3 minutes ago
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card ">
+                <div class="card-header ">
+                    <h5 class="card-title">Email Statistics</h5>
+                    <p class="card-category">Last Campaign Performance</p>
+                </div>
+                <div class="card-body ">
+                    <canvas id="chartEmail"></canvas>
+                </div>
+                <div class="card-footer ">
+                    <div class="legend">
+                        <i class="fa fa-circle text-primary"></i> Opened
+                        <i class="fa fa-circle text-warning"></i> Read
+                        <i class="fa fa-circle text-danger"></i> Deleted
+                        <i class="fa fa-circle text-gray"></i> Unopened
+                    </div>
+                    <hr>
+                    <div class="stats">
+                        <i class="fa fa-calendar"></i> Number of emails sent
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card card-chart">
+                <div class="card-header">
+                    <h5 class="card-title">NASDAQ: AAPL</h5>
+                    <p class="card-category">Line Chart with Points</p>
+                </div>
+                <div class="card-body">
+                    <canvas id="speedChart" height="100"></canvas>
+                </div>
+                <div class="card-footer">
+                    <div class="chart-legend">
+                        <i class="fa fa-circle text-info"></i> Tesla Model S
+                        <i class="fa fa-circle text-warning"></i> BMW 5 Series
+                    </div>
+                    <hr />
+                    <div class="card-stats">
+                        <i class="fa fa-check"></i> Data information certified
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    @{
+        <script>
+            //Set Navbar as active
+            $(document).ready(function () {
+                $("#dashboard").addClass("active");
+            });
+
+            //Change Title
+            $('#TitleHeader').text("Dashboard");
+        </script>
+
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AdminDashboardViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AdminDashboardViewModel.js"></script>
+
+        }
+    }
+}

@@ -1,0 +1,272 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "User";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+}
+<div id="houserModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Users
+            </h5>
+            <button class="btn btn-primary m-0 float-right" v-on:click="AddNew" data-toggle="modal"><i class="fa fa-plus"></i> Add new</button>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="table-responsive mb-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Middle Name</th>
+                            <th>Last Name</th>
+                            <th>Email Address</th>
+                            <th>Username</th>
+                            <th>Is Active</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in List">
+                            <td data-label="First Name"> {{ item.FirstName }} </td>
+                            <td data-label="Middle Name"> {{ item.MiddleName }} </td>
+                            <td data-label="Last Name"> {{ item.LastName }} </td>
+                            <td data-label="Email Address"> {{ item.EmailAddress }} </td>
+                            <td data-label="Username"> {{ item.Username }} </td>
+                            <td data-label="Is Active">
+                                &nbsp;
+                                <input class="form-control pull-left" type="checkbox" v-model="item.IsActive" disabled />
+                            </td>
+                            <td data-label="Actions" class="no-break" align="center">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-warning p-3" v-on:click="Edit(item.Id)"><i class="fas fa-edit"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">EDIT</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-info p-3" v-on:click="Delete(item.Id)"><i class="fas fa-undo"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">RESET<br />PASSWORD</span>
+                                </div>
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-success p-3" v-on:click="GetUserRoles(item.Id)"><i class="fas fa-user-tag"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">USER<br />ROLE</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL -->
+    <div class="modal fade" id="houser-modal" tabindex="-1" role="dialog" aria-labelledby="userLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl mb-3" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="userLabel">User</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input class="form-control" type="text" v-model="FirstName" placeholder="Enter first name here..." />
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Middle Name</label>
+                                <input class="form-control" type="text" v-model="MiddleName" placeholder="Enter middle name here..." />
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input class="form-control" type="text" v-model="LastName" placeholder="Enter last name here..." />
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input class="form-control" type="text" v-model="EmailAddress" placeholder="Enter email address here..." />
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input class="form-control" :disabled="Id > 0" type="text" v-model="Username"  placeholder="Enter username here..."/>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Is Active</label>
+                                <input class="form-control" type="checkbox" v-model="IsActive" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="card">
+                        <div class="card-header">
+                            <label class="text-primary font-weight-bold m-0">Projects</label>
+                        </div>
+                        <div class="card-body admin-user-modal">
+                            <div class="row">
+                                <div v-for="item in ListProjects" class="col-lg-4 mb-4">
+                                    <div class="row">
+                                        <div class="col">
+                                            <span>{{ item.Code }}</span>
+                                        </div>
+                                        <div class="col">
+                                            <input class="" type="checkbox" v-model="item.IsChecked" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="pull-right">
+                        <button class="btn btn-success" v-on:click="Save"><i class="fas fa-save"></i> Save</button>
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL USER ROLE -->
+    <div class="modal fade in" id="userRole-modal" tabindex="-1" role="dialog" aria-labelledby="userRole-label" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="userRole-label">User Role</h5>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row mb-2">
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input class="form-control" type="text" v-model="FirstName" disabled="disabled" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Middle Name</label>
+                                <input class="form-control" type="text" v-model="MiddleName" disabled="disabled" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input class="form-control" type="text" v-model="LastName" disabled="disabled" />
+                            </div>
+                        </div>
+                    </div>  
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            Role
+                                        </th>
+                                        <th>
+                                            Main Role?
+                                        </th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(item, index) in UserRoles">
+                                        <td>
+                                        <td data-label="Code">
+                                            <select v-if="item.Id == 0" class="form-control" v-model="item.RoleId">
+                                                <option v-for="role in Roles" v-bind:value="role.Value">
+                                                    {{ role.Text }}
+                                                </option>
+                                            </select>
+                                            <label v-if="item.Id > 0"> {{ item.Role.Name }}</label>
+                                        </td>
+                                        <td data-label="Main Role?">
+                                            <input type="checkbox" name="isMainRole" v-on:click="SelectMainRole(item, $event)" v-model="item.IsMainRole" />
+                                        </td>
+                                        <td data-label="Action">
+                                            <button class="btn btn-danger" v-on:click="DeleteUserRole(index)" type="button"><i class="fas fa-trash"></i> Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr v-if="UserRoles.length == 0">
+                                        <td class="text-center" colspan="3">
+                                            No record was found.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3">
+                                            <button style="width:100%" v-on:click="AddUserRole" class="btn btn-primary" type="button"><i class="fas fa-plus-circle"></i> Add Role</button>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <hr />
+                    <div class="pull-right">
+                        <button class="btn btn-success" v-on:click="SaveUserRole"><i class="fas fa-save"></i> Save User Role</button>
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#users").addClass("active");
+            $("#userListMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Users");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/HOUserViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/HOUserViewModel.js"></script>
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

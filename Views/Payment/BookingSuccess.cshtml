@@ -1,0 +1,89 @@
+﻿@model ForestLake.CoreLib.ViewModels.BookingMessageViewModel
+@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "Lot Booking Successful Payment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    bool IsOffice = Convert.ToBoolean(Request.Params["IsOffice"]);
+}
+
+
+
+<div class="card mb-4 container-top-margin">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-4 p-0">
+                <center>
+                    <img src="~/Content/Images/success-payment.png" class="shadows" style="height:auto; width: 200px;" />
+                </center>
+            </div>
+            <div class="col-lg-8 p-0">
+                <center>
+                    <h1 class="text-custom-success">Thank you for choosing ForestLake!</h1>
+                </center>
+                @{
+                    if (Model.IsPaidOnline)
+                    {
+                        <label>Your lot booking was successful! We have emailed the <span class="font-weight-bold font-italic">Buyer's Application Form</span> and <span class="font-weight-bold font-italic">Purchase Agreement</span>.</label>
+                        <br />
+                        <label>If you haven't received any email or SMS from us about your transaction, kindly contact our customer service.</label>
+                        <br />
+                        if (Model.BookingList.Count() > 0)
+                        {
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr class="table-success">
+                                        <th>Purchase Agreement Number</th>
+                                        <th>
+                                            Reference #
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.BookingList)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @item.PANo
+                                            </td>
+                                            <td>
+                                                @item.RefNo
+                                            </td>
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+                        }
+
+                    }
+
+                    else if (IsOffice)
+                    {
+                        <label>Your lot booking was successful. You may now pay at our nearest office and use your full name <strong>@WebAuthObject.AuthenticatedUser.FN</strong> as reference of your lot booking. Please be reminded that this lot booking is effective only after 30 minutes upon booking and do not forget to bring any government issued ID.</label>
+                    }
+
+                    else
+                    {
+                        <label>Your lot booking was successful. You may now pay at our nearest office and use your full name <strong>@WebAuthObject.AuthenticatedUser.FN</strong> as reference of your lot booking. Please be reminded that this lot booking is effective only after 30 minutes upon booking and do not forget to bring any government issued ID.</label>
+                    }
+                }
+
+
+            </div>
+        </div>
+        <a href="~/Home" class="btn btn-custom-success w-auto float-right"><i class="fa fa-arrow-circle-left"></i> Go back to Home</a>
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Purchase");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Purchase_Img").src = "/Content/Images/icons/client-portal/purchase-2.png";
+        });
+    </script>
+}

@@ -1,0 +1,241 @@
+﻿@model ForestLake.CoreLib.ViewModels.BookingMessageViewModel
+@{
+    ViewBag.Title = "BookingStatus";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var param1 = Request.Params["param1"];
+    var pa = Request.Params["param2"];
+    var PANo = Request.Params["txnid"];
+    var RefNo = Request.Params["refno"];
+    var status = Request.Params["status"];
+}
+
+@{
+    if (status == "S" && @param1 == "LB")
+    {
+        <div class="card mb-4 container-top-margin">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-4 p-0">
+                        <center>
+                            <img src="~/Content/Images/success-payment.png" class="shadows" style="height:auto; width: 200px;" />
+                        </center>
+                    </div>
+                    <div class="col-lg-8 p-0">
+                        <center>
+                            <h1 class="text-custom-success">Thank you for choosing ForestLake!</h1>
+                        </center>
+                        @{
+                            if (Model.IsPaidOnline)
+                            {
+                                <label>Your lot booking was successful! We have emailed the <span class="font-weight-bold font-italic">Buyer's Application Form</span> and <span class="font-weight-bold font-italic">Purchase Agreement</span>. If you haven't received any email or SMS from us about your transaction, kindly contact our customer service.</label>
+                                <br />
+                                if (Model.BookingList.Count() > 0)
+                                {
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr class="table-success">
+                                                <th>Purchase Agreement Number</th>
+                                                <th>
+                                                    Reference #
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.BookingList)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @item.PANo
+                                                    </td>
+                                                    <td>
+                                                        @item.RefNo
+                                                    </td>
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                }
+
+                            }
+                            else
+                            {
+                                <label>Your lot booking was successful. We will update you on your email address and mobile number once your lot booking is completed. Below is your lot booking reference no.</label>
+                            }
+                        }
+                    </div>
+                </div>
+                <a href="~/Home" class="btn btn-custom-success w-auto float-right"><i class="fa fa-arrow-circle-left"></i> Go back to Home</a>
+            </div>
+        </div>
+
+        @*Raffle Modal*@
+        <div class="modal fade" id="raffleModal" tabindex="-1" role="dialog" aria-labelledby="raffleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="position: absolute; top: 10; right: 10; font-size: 50px;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <img src="~/Content/Images/Customer Portal Raffle Ticket.png" class="w-100 h-auto m-0" />
+                </div>
+            </div>
+        </div>
+    }
+    else if (status == "P" && @param1 == "LB")
+    {
+        <div class="card mb-4 container-top-margin">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-4 p-0">
+                        <center>
+                            <img src="~/Content/Images/pending-payment.png" class="shadows" style="height:auto; width: 200px;" />
+                        </center>
+                    </div>
+                    <div class="col-lg-8 p-0">
+                        <center>
+                            <h1 class="text-custom-warning">Thank you for choosing ForestLake!</h1>
+                        </center>
+                        <label>Your lot booking is currently on pending. Waiting for your deposit on your specifiied bank. Please check your email for instructions.</label>
+                        <br />
+
+                        @{
+                            if (Model.BookingList.Count() > 0)
+                            {
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr class="table-warning">
+                                            <th>
+                                                Reference #
+                                            </th>
+                                            <th>
+                                                Dragonpay Reference #
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.BookingList)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @item.RefNo
+                                                </td>
+                                                <td>
+                                                    @item.DragonpayRefNo
+                                                </td>
+                                            </tr>
+
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                            else
+                            {
+                                <label>Your lot booking was successful. We will update you on your email address and mobile number once your lot booking is completed. Below is your lot booking reference no.</label>
+                            }
+                        }
+
+                    </div>
+                </div>
+                <a href="~/Home" class="btn btn-custom-success w-auto float-right"><i class="fa fa-arrow-circle-left"></i> Go back to Home</a>
+            </div>
+        </div>
+    }
+    else if (status == "S" && @param1 == "SOA")
+    {
+        <div class="card mb-4 container-top-margin">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-4 p-0">
+                        <center>
+                            <img src="~/Content/Images/success-payment.png" class="shadows" style="height:auto; width: 200px;" />
+                        </center>
+                    </div>
+                    <div class="col-lg-8 p-0">
+                        <center>
+                            <h1 class="text-custom-success">Thank you for choosing ForestLake!</h1>
+                        </center>
+                        <label>Your transaction was successful! Thank you very much for being part of the Forestlake family.</label>
+                        <br />
+                        <label>Reference No: <b>@PANo</b></label>
+
+                    </div>
+                </div>
+                <a href="~/Home" class="btn btn-custom-success w-auto float-right"><i class="fa fa-arrow-circle-left"></i> Go back to Home</a>
+            </div>
+        </div>
+
+        @*Raffle Modal*@
+        <div class="modal fade" id="raffleModal" tabindex="-1" role="dialog" aria-labelledby="raffleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="position: absolute; top: 10; right: 10; font-size: 50px;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <img src="~/Content/Images/Customer Portal Raffle Ticket.png" class="w-100 h-auto m-0" />
+                </div>
+            </div>
+        </div>
+
+    }
+    else if (status == "P" && @param1 == "SOA")
+    {
+        <div class="card mb-4 container-top-margin">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-4 p-0">
+                        <center>
+                            <img src="~/Content/Images/pending-payment.png" class="shadows" style="height:auto; width: 200px;" />
+                        </center>
+                    </div>
+                    <div class="col-lg-8 p-0">
+                        <center>
+                            <h1 class="text-custom-warning">Thank you for choosing ForestLake!</h1>
+                        </center>
+                        <label>Your transaction is currently on pending! Waiting for your deposit on your specifiied bank. Please check your email for instructions.</label>
+                        <br />
+                        <label>Reference No: <b>@PANo</b></label>
+                    </div>
+                </div>
+                <a href="~/Home" class="btn btn-custom-success w-auto float-right"><i class="fa fa-arrow-circle-left"></i> Go back to Home</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card mb-4 container-top-margin">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-4 p-0">
+                        <center>
+                            <img src="~/Content/Images/failed-payment.png" class="shadows" style="height:auto; width: 200px;" />
+                        </center>
+                    </div>
+                    <div class="col-lg-8 p-0">
+                        <center>
+                            <h1 class="text-danger">Sorry for the inconvenience.</h1>
+                        </center>
+                        <label>Your lot booking with MyForestLake Customer Portal was failed. Please contact us if you have any questions or concerns.</label>
+                    </div>
+                </div>
+                <a href="~/Home" class="btn btn-custom-danger w-auto float-right"><i class="fa fa-arrow-circle-left"></i> Go back to Home</a>
+            </div>
+        </div>
+    }
+}
+
+
+
+@section Scripts{
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Purchase");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Purchase_Img").src = "/Content/Images/icons/client-portal/purchase-2.png";
+        });
+
+        @*if ("@status" == "S") {
+            $('#raffleModal').modal('show');
+        }*@
+    </script>
+}

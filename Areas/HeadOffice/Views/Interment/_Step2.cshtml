@@ -1,0 +1,428 @@
+﻿
+<div v-show="IsStep2Done">
+    <div class="card mb-3">
+        <div class="card-header text-center">
+            <h5 class="m-0">
+                Lot Owner Verification
+            </h5>
+            <label class="m-0">Please validate a purchase agreement number first</label>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Purchase Agreement Number</label>
+                        <div class="input-group m-0">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text font-weight-bold text-secondary">{{ ProjectCode }}-PA</span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Enter Purchase Agreement Number here..." v-model="EnteredPANo">
+                        </div>
+                        <small class="text-danger">{{ ErrorModel.EnteredPANo }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Lot Description</label>
+                        <input type="text" class="form-control" placeholder="Please validate a Purchase Agreement Number first..." v-model="ContractDetails.Lot" disabled />
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <button class="btn btn-warning text-uppercase float-right" v-on:click="ValidateContract"><i class="fa-regular fa-circle-check"></i> validate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3" v-show="Customer.FirstName != ''">
+        <div class="card-header">
+            <h5 class="m-0">
+                Lot Owner Status
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-6">
+                    <label>Balance</label><br />
+                    <h5 v-bind:class="{'text-success' : ContractDetails.Balance <= 0, 'text-danger' : ContractDetails.Balance > 0}">₱{{ContractDetails.BalanceFormatted}}</h5>
+                </div>
+                <div class="col-lg-6">
+                    <label>Payment Status</label> <br />
+                    <h5 v-bind:class="{'text-success' : ContractDetails.Balance <= 0, 'text-danger' : ContractDetails.Balance > 0}">{{ContractDetails.PaymentStatus}}</h5>
+                </div>
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="text-primary">
+                                    <th>Type Of Interment</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="Type Of Interment">First Interment</td>
+                                    <td data-label="Status">
+                                        <label v-show="!HasFirstInterment" class="text-success">Available</label>
+                                        <label v-show="HasFirstInterment" class="text-danger">Not Available</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="Type Of Interment">Second Interment</td>
+                                    <td data-label="Status">
+                                        <label v-show="!HasSecondInterment" class="text-success">Available</label>
+                                        <label v-show="HasSecondInterment" class="text-danger">Not Available</label>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3" v-show="Customer.FirstName != ''">
+        <div class="card-header">
+            <h5 class="m-0">
+                Information on Interred
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="text-center">
+                                    <th colspan="4">FIRST INTERMENT</th>
+                                </tr>
+                                <tr class="text-primary">
+                                    <th>Name of the Deceased</th>
+                                    <th>Date of Birth</th>
+                                    <th>Date of Death</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item in IntermentDetails" v-show="IntermentDetails.length != 0">
+                                    <td data-label="Name of the Deceased">{{item.NameOfDeceased}}</td>
+                                    <td data-label="Date of Birth">{{moment(item.DateOfBirth).format('LL')}}</td>
+                                    <td data-label="Date of Death">{{moment(item.DateOfDeath).format('LL')}}</td>
+                                    <td data-label="Action" align="center"><button class="btn btn-primary w-auto" v-on:click="ViewIntermentInfo(item.Index, 'FIRST')" data-toggle="modal" data-target="#intermentDetailsModal"><i class="fa fa-search"></i> VIEW</button></td>
+                                </tr>
+                                <tr v-show="IntermentDetails.length == 0">
+                                    <td colspan="4" class="text-danger text-uppercase pt-5 pb-5 text-center"><i class="fa fa-ban"></i> There is currently no interment found on this lot.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr class="text-center">
+                                    <th colspan="4">SECOND INTERMENT</th>
+                                </tr>
+                                <tr class="text-primary">
+                                    <th>Name of the Deceased</th>
+                                    <th>Date of Birth</th>
+                                    <th>Date of Death</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="item in SecondIntermentDetails" v-show="SecondIntermentDetails.length != 0">
+                                    <td data-label="Name of the Deceased">{{item.NameOfDeceased}}</td>
+                                    <td data-label="Date of Birth">{{moment(item.DateOfBirth).format('LL')}}</td>
+                                    <td data-label="Date of Death">{{moment(item.DateOfDeath).format('LL')}}</td>
+                                    <td data-label="Action" align="center"><button class="btn btn-primary w-auto" v-on:click="ViewIntermentInfo(item.Index, 'SECOND')" data-toggle="modal" data-target="#intermentDetailsModal"><i class="fa fa-search"></i> VIEW</button></td>
+                                </tr>
+                                <tr v-show="SecondIntermentDetails.length == 0">
+                                    <td colspan="4" class="text-danger text-uppercase pt-5 pb-5 text-center"><i class="fa fa-ban"></i> There is currently no interment found on this lot.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3" v-show="Customer.FirstName != ''">
+        <div class="card-header">
+            <h5 class="m-0">
+                Owner's Information
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <label>First Name</label><br />
+                    <h6>{{Customer.FirstName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Middle Name</label><br />
+                    <h6>{{Customer.MiddleName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Last Name</label><br />
+                    <h6>{{Customer.LastName}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Mobile Number</label><br />
+                    <h6>{{Customer.MobileNumber}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Email Address</label><br />
+                    <h6>{{Customer.EmailAddress}}</h6>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <label>Address</label><br />
+                    <h6>{{Customer.Street}}</h6>
+                </div>
+                @*<div class="col-lg-12 mb-3" align="center">
+                    <button class="btn btn-warning" data-toggle="modal" data-target="#RequestForUpdate" v-on:click=""><i class="fa fa-user-edit"></i> REQUEST FOR UPDATE</button>
+                </div>*@
+            </div>
+        </div>
+    </div>
+    <hr style="border-top: 3px dashed rgba(0, 0, 0, .1);"/>
+    <div class="card mb-3" v-show="Customer.FirstName != ''">
+        <div class="card-header">
+            <h5 class="m-0">
+                Who’s transacting?
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-auto mb-3">
+                    <div class="checkbox-wrapper-12">
+                        <div class="cbx">
+                            <input id="cbx-12" type="checkbox" v-model="IsRepresentative"/>
+                            <label for="cbx-12"> </label>
+                            <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                            </svg>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                            <defs>
+                                <filter id="goo-12">
+                                    <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                    <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                    <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                </filter>
+                            </defs>
+                        </svg>
+
+                    </div>
+                </div>
+                <div class="col mb-3 pl-0">
+                    <label class="mt-1 pointer" for="cbx-12">Please check if applicable or ignore if not.</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3" v-show="Customer.FirstName != '' && IsRepresentative">
+        <div class="card-header">
+            <h5 class="m-0">
+                Representative Information
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Name Of Representative</label>
+                        <input type="text" class="form-control" v-model="ContractDetails.RepresentativeFirstName" placeholder="Enter First Name Of Representative here..." />
+                        <small class="text-danger">{{ ErrorModel.RepresentativeFirstName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Name Of Representative</label>
+                        <input type="text" class="form-control" v-model="ContractDetails.RepresentativeMiddleName" placeholder="Enter Middle Name Of Representative here..." />
+                        <small class="text-danger">{{ ErrorModel.RepresentativeMiddleName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Name Of Representative</label>
+                        <input type="text" class="form-control" v-model="ContractDetails.RepresentativeLastName" placeholder="Enter Last Name Of Representative here..." />
+                        <small class="text-danger">{{ ErrorModel.RepresentativeLastName }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Contact No.</label>
+                        <input type="number" class="form-control" v-model="ContractDetails.RepMobileNumber" placeholder="Enter Contact No. here..." />
+                        <small class="text-danger">{{ ErrorModel.RepMobileNumber }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Relation to Lot Owner</label>
+                        <input type="text" class="form-control" v-model="ContractDetails.RepRelationToOwner" placeholder="Enter Relation to Lot Owner here..." />
+                        <small class="text-danger">{{ ErrorModel.RepRelationToOwner }}</small>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <div class="form-group m-0">
+                        <label>Address</label>
+                        <input type="text" class="form-control" v-model="ContractDetails.RepAddress" placeholder="Enter Address here..." />
+                        <small class="text-danger">{{ ErrorModel.RepAddress }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3" v-show="Customer.FirstName != '' && IsRepresentative">
+        <div class="card-header">
+            <h5 class="m-0">
+                Representative Information
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <label>1. Authorization Letter</label>
+                    <form action="/API/Administration/UploadIntermentRequirementRepresentative" class="dropzone m-0" id="requirement_authLetter"></form>
+                    <small class="text-danger">{{ ErrorModel.RepAuthLetter }}</small>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label>2. Lot Owner's Governement Issued ID</label>
+                    <form action="/API/Administration/UploadIntermentRequirementRepresentative" class="dropzone m-0" id="requirement_ownerId"></form>
+                    <small class="text-danger">{{ ErrorModel.RepOwnerId }}</small>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label>3. Representative's Government Issued ID</label>
+                    <form action="/API/Administration/UploadIntermentRequirementRepresentative" class="dropzone m-0" id="requirement_repId"></form>
+                    <small class="text-danger">{{ ErrorModel.RepId }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 mb-3" align="right">
+            <button class="btn btn-secondary" v-on:click="ProceedToPrevious" v-show="CurrentStep != 1"><i class="fa fa-arrow-alt-circle-left"></i> PREVIOUS</button>
+            <button class="btn btn-primary" v-on:click="ProceedToNext">NEXT <i class="fa fa-arrow-alt-circle-right"></i></button>
+        </div>
+    </div>
+
+
+
+
+    <!-- Existing Interment Details Modal -->
+    <div class="modal fade p-0" id="intermentDetailsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content h-auto">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="appConfigLabel">Interment Details</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body p-3 h-auto">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <label class="text-custom-success">Name of the Deceased</label>
+                            <h5>{{SelectedIntermentDetails.NameOfDeceased}}</h5>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="text-custom-success">Date of Birth</label>
+                            <h5>{{moment(SelectedIntermentDetails.DateOfBirth).format('LL')}}</h5>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="text-custom-success">Date of Death</label>
+                            <h5>{{moment(SelectedIntermentDetails.DateOfDeath).format('LL')}}</h5>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <label class="text-custom-success">Date of Interment</label>
+                            <h5>{{moment(SelectedIntermentDetails.DateOfInterment).format('LL')}}</h5>
+                        </div>
+                        <div class="col-lg-4">
+                            <label class="text-custom-success">Interment Body Type</label>
+                            <h5>{{SelectedIntermentDetails.IntermentBodyType}}</h5>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="defaultCheck2" disabled :checked="SelectedIntermentDetails.IsSeniorCitizen">
+                                <h5 class="form-check-label text-custom-success" for="defaultCheck2">
+                                    Is Senior Citizen?
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save changes</button>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+
+    <!-- Request For Update Modal -->
+    <div class="modal fade p-0" id="RequestForUpdate" tabindex="-1" role="dialog" aria-labelledby="RequestForUpdateLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content h-auto">
+                <div class="modal-header">
+                    <h4 class="modal-title text-primary" id="RequestForUpdatelLabel">Request For Update</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body p-3 h-auto" align="left">
+                    <div class="row">
+                        <div class="col-lg-4 mb-3">
+                            <h5 class="text-custom-success" style="text-align: left">First Name</h5>
+                            <input type="text" class="form-control" placeholder="First Name" v-model="ContactUs.FirstName" />
+                            <span class="text-danger" v-cloak>{{ ContactUsErrorModel.FirstName }}</span>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <h5 class="text-custom-success" style="text-align: left">Middle Name</h5>
+                            <input type="text" class="form-control" placeholder="Middle Name" v-model="ContactUs.MiddleName" />
+                            <span class="text-danger" v-cloak>{{ ContactUsErrorModel.MiddleName }}</span>
+                        </div>
+                        <div class="col-lg-4 mb-3">
+                            <h5 class="text-custom-success" style="text-align: left">Last Name</h5>
+                            <input type="text" class="form-control" placeholder="Last Name" v-model="ContactUs.LastName" />
+                            <span class="text-danger" v-cloak>{{ ContactUsErrorModel.LastName }}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 mb-3">
+                            <h5 class="text-custom-success" style="text-align: left">Mobile Number</h5>
+                            <input type="text" class="form-control" placeholder="Mobile Number" v-model="ContactUs.MobileNumber" />
+                            <span class="text-danger" v-cloak>{{ ContactUsErrorModel.MobileNumber }}</span>
+                        </div>
+                        <div class="col-lg-6 mb-3">
+                            <h5 class="text-custom-success" style="text-align: left">Email Address</h5>
+                            <input type="text" class="form-control" placeholder="Email Address" v-model="ContactUs.EmailAddress" />
+                            <span class="text-danger" v-cloak>{{ ContactUsErrorModel.EmailAddress }}</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <h5 class="text-custom-success" style="text-align: left">Message</h5>
+                            <textarea class="form-control" rows="5" placeholder="Please indicate the details that needs to be updated." v-model="ContactUs.Message"></textarea>
+                            <span class="text-danger" v-cloak>{{ ContactUsErrorModel.Message }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-custom-success w-auto" v-on:click="SendInquiry"><i class="fa fa-paper-plane"></i> SEND</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+﻿
+
+<div class="row mb-3" v-if="IsStep4Done">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row" align="center">
+                    <div class="col-lg-12">
+                        <label class="title-header text-custom-green">Initial Assessment Of Fees</label><br />
+                        <label class="m-0">Evaluating your payment status</label>
+                        <hr />
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="m-0 font-weight-bold text-danger">NOTICE:</h5>
+                                <ul style="font-size: 1.15em">
+                                    <li>Visit our office within 24 hours to get the final assessment and pay the balance. Otherwise, the desired schedule will no longer be reserved for you and your reservation fee will be forfeited.</li>
+                                    <li>If you wish to pay now other charges indicated in the initial assessment, put a tick the checkbox beside the item.</li>
+                                    <li>Full payment of the final assessment does not guarantee that Forest Lake will proceed with the interment service as scheduled unless all pending requirements are submitted at least 72 hours before the appointed time.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr class="bg-custom-success text-white">
+                                        <th>Fees</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Reservation Fee -->
+                                    <tr>
+                                        <td colspan="3" class="text-uppercase font-weight-bold text-custom-success">
+                                            Reservation Fee
+                                        </td>
+                                    </tr>
+                                    <tr v-for="(item, index) in ReservationFee" v-show="item.Amount > 0">
+                                        <td data-label="Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{ item.NameOfFee }}</td>
+                                        <td align="right" data-label="Amount">₱{{ item.Amount.toFixed(2) }}</td>
+                                    </tr>
+                                    <!-- Lot Balance -->
+                                    <tr v-show="this.ContractDetails.Balance > 0">
+                                        <td colspan="3" class="text-uppercase font-weight-bold text-custom-success">
+                                            Lot Balance
+                                        </td>
+                                    </tr>
+                                    <tr v-for="(item, index) in LotBalance" v-show="item.Amount > 0">
+                                        <td data-label="Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{ item.NameOfFee }}</td>
+                                        <td align="right" data-label="Amount">₱{{ item.Amount.toFixed(2) }}</td>
+                                    </tr>
+                                    <!-- Interment Fee -->
+                                    <tr>
+                                        <td colspan="3" class="text-uppercase font-weight-bold text-custom-success">
+                                            Interment Fee
+                                        </td>
+                                    </tr>
+                                    <tr v-for="(item, index) in IntermentFees" v-show="item.Amount > 0 && item.NameOfFee != 'Net After Deduction' && item.NameOfFee != 'Net After Discretionary Discount'">
+                                        <td data-label="Fees" v-bind:class="item.IsDisabled ? '' : 'font-weight-bold'">{{ item.NameOfFee }}</td>
+                                        <td align="right" data-label="Amount">₱{{ item.Amount.toFixed(2) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" align="right" style="font-size: 1.5rem;">
+                                            Total: <b>₱{{TotalAmountServices.toFixed(2)}}</b> <br />
+                                            <small>Subject to change based on final assessment</small>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="m-0 font-weight-bold text-current">Payment Options:</h5>
+                                <ol type="1" style="font-size: 1.15em">
+                                    <li>A non-refundable ₱5000.00 reservation fee is required to book your schedule.</li>
+                                    <li>
+                                        In addition to the ₱5000.00 reservation fee, would you like to make a full payment or partial payment of the initial assessment of fees? <br />
+
+                                        <div class="radio-wrapper-7 d-inline mt-2 mr-2">
+                                            <label class="radio-wrapper-7" for="partialPayment">
+                                                <input type="radio" id="partialPayment" v-bind:value="true" v-model="ContractDetails.IsPartialPayment">
+                                                <span>Partial Payment</span>
+                                            </label>
+                                        </div>
+                                        <div class="radio-wrapper-7 d-inline mt-2">
+                                            <label class="radio-wrapper-7" for="fullPayment">
+                                                <input type="radio" id="fullPayment" v-bind:value="false" v-model="ContractDetails.IsPartialPayment">
+                                                <span>Full Payment</span>
+                                            </label>
+                                        </div>
+                                    </li>
+                                    <li v-show="ContractDetails.IsPartialPayment">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                If partial payment, please specify the amount: <br />
+                                                <div class="input-group mt-2">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">₱</span>
+                                                    </div>
+                                                    <input type="number" class="form-control" placeholder="Enter amount" v-model="ContractDetails.PartialPayment" min="0">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="text-danger">{{ErrorModel.PartialPayment}}</span>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

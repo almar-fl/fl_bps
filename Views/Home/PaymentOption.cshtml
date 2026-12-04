@@ -1,0 +1,520 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Payment Options";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var pa = Request.Params["paNo"];
+    var IsAdvancePayment = Request.Params["IsAdvancePayment"];
+}
+
+<div id="paymentOptionModel" v-cloak class="mt-5">
+    <div class="card shadow mb-4">
+        <div class="card-header">
+            <label class="title-header">Choose your preferred payment gateway.</label>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <label class="subtitle-header">
+                                <i class="fa fa-money-bill"></i> Payment Details
+                            </label>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-lg-12 mb-3">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>Previous Balance</th>
+                                                    <th>Current Due Amount</th>
+                                                    <th>Penalty</th>
+                                                    <th>
+
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" v-model="IsAdvancePayment" id="advancePayment"/>
+                                                            <label class="form-check-label pointer" for="advancePayment">Pay Advance Payment?</label>
+                                                        </div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>₱{{ SOAHeader.PreviousMonthBalance.toFixed(2) }}</td>
+                                                    <td>₱{{ SOAHeader.CurrentMAP.toFixed(2)  }}</td>
+                                                    <td>₱{{ SOAHeader.Penalty.toFixed(2)  }}</td>
+                                                    <td style="min-width:200px !important">
+                                                        <div class="input-group nowrap">
+                                                            <div class="input-group-prepend">
+                                                                <span class="input-group-text font-weight-bold text-custom-success">₱</span>
+                                                            </div>
+                                                            <input type="number" min="1" v-model="AdvancePayment" autocomplete="off" class="form-control text-right cart-advance" style="min-width: 100px;" :disabled="!IsAdvancePayment">
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <hr class="mt-2 mb-2"> 
+                                    <div class="row">
+                                        <div class="col">
+                                        <label class="m-0"><b class="text-custom-warning">Total Advance Payment: </b></label>
+                                        </div> 
+                                        <div class="col">
+                                            <label class="m-0 float-lg-right"> ₱{{AdvancePayment}}</label>
+                                        </div>
+                                    </div> 
+                                
+                                    <hr class="mt-2 mb-2"> 
+                                
+                                    <div class="row">
+                                        <div class="col">
+                                        <label class="m-0"><b class="text-custom-warning">Total Due Amount: </b></label>
+                                        </div> 
+                                        <div class="col">
+                                            <label class="m-0 float-lg-right"> ₱{{TotalAmountDue.toFixed(2) }}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <div id="accordionCreditCard">
+                        <div class="card">
+                            <div class="card-header pointer" id="headingCreditCard" data-toggle="collapse" data-target="#collapseCreditCard" aria-expanded="true" aria-controls="collapseCreditCard">
+                                <label class="subtitle-header">
+                                    <i class="fa fa-credit-card"></i> Credit/Debit Card
+                                </label>
+                            </div>
+                            <div id="collapseCreditCard" class="collapse show" aria-labelledby="headingCreditCard" data-parent="#accordionCreditCard">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-4">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <img src="~/Content/Images/pesopay.png" height="88" class="m-0 mb-2 payment-gateway-logo"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <img src="~/Content/Images/visa.jpg" height="20"  class="m-0 mb-2 payment-gateway-mini-logo"/>
+                                                            <img src="~/Content/Images/mastercard.png" height="20" class="m-0 mb-2 payment-gateway-mini-logo"/>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                                <center>
+                                                    <div class="row mt-2">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="Pesopay">
+                                                                <i class="far fa-credit-card"></i> Pay with Pesopay
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <div id="accordionOnlineBanking">
+                        <div class="card">
+                            <div class="card-header pointer" id="headingTwo" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                                <label class="subtitle-header">
+                                    <i class="fa fa-university"></i> Online Banking
+                                </label>
+                            </div>
+                            <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionOnlineBanking">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/bdo-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayBDO">
+                                                                <i class="far fa-credit-card"></i> Pay with BDO
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/bpi-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayBPI">
+                                                                <i class="far fa-credit-card"></i> Pay with BPI
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/unionbank-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayUnionbank">
+                                                                <i class="far fa-credit-card"></i> Pay with Unionbank
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/metrobank-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayMetrobank">
+                                                                <i class="far fa-credit-card"></i> Pay with Metrobank
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/chinabank-Logo.jpg" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayChinabank">
+                                                                <i class="far fa-credit-card"></i> Pay with Chinabank
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/psbank-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayPSBank">
+                                                                <i class="far fa-credit-card"></i> Pay with PSbank
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <div id="accordion">
+                        <div class="card">
+                            <div class="card-header pointer" id="headingOne" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                <label class="subtitle-header">
+                                    <i class="fa fa-university"></i> Non-Bank Over The Counter
+                                </label>
+                            </div>
+
+                            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/bayad-center-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayBayadCenter">
+                                                                <i class="far fa-credit-card"></i> Pay with Bayad Center
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/cebuana-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayCebuana">
+                                                                <i class="far fa-credit-card"></i> Pay with Cebuana Lhuillier
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/ECPay-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayECPay">
+                                                                <i class="far fa-credit-card"></i> Pay with ECPay
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/ml-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayMLhuillier">
+                                                                <i class="far fa-credit-card"></i> Pay with M Lhuillier
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/lbc-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayLBC">
+                                                                <i class="far fa-credit-card"></i> Pay with LBC
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/sm-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpaySM">
+                                                                <i class="far fa-credit-card"></i> Pay with SM
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <div id="accordionEwallet">
+                        <div class="card">
+                            <div class="card-header pointer" id="headingEwallet" data-toggle="collapse" data-target="#collapseEwallet" aria-expanded="true" aria-controls="collapseEwallet">
+                                <label class="subtitle-header">
+                                    <i class="fa fa-wallet"></i> E-Wallet
+                                </label>
+                            </div>
+                            <div id="collapseEwallet" class="collapse show" aria-labelledby="headingEwallet" data-parent="#accordionEwallet">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <img src="~/Content/Images/gcash-logo.png" height="110" class="mb-2 payment-gateway-logo" />
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                                <center>
+                                                    <div class="row mt-2">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayGcash">
+                                                                <i class="far fa-credit-card"></i> Pay with Gcash
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <img src="~/Content/Images/paymaya-logo.png" height="110" class="mb-2 payment-gateway-logo"/>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                                <center>
+                                                    <div class="row mt-2">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayPaymaya">
+                                                                <i class="far fa-credit-card"></i> Pay with Paymaya
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <img src="~/Content/Images/logo-shopeepay.png" height="110" class="mb-2 payment-gateway-logo"/>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                                <center>
+                                                    <div class="row mt-2">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayShopeepay">
+                                                                <i class="far fa-credit-card"></i> Pay with Shopeepay
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 mb-3">
+                    <div id="accordionOthers">
+                        <div class="card">
+                            <div class="card-header pointer" id="headingOthers" data-toggle="collapse" data-target="#collapseOthers" aria-expanded="true" aria-controls="collapseOthers">
+                                <label class="subtitle-header">
+                                    <i class="fa fa-info-circle"></i> Others
+                                </label>
+                            </div>
+                            <div id="collapseOthers" class="collapse show" aria-labelledby="headingOthers" data-parent="#accordionOthers">
+                                <div class="card-body">
+                                    <div class="row">
+                                        @*<div class="col-lg-4">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <img src="~/Content/Images/paypal.png" height="110" />
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                                <center>
+                                                    <div class="row mt-2">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="Paypal_F">
+                                                                <i class="far fa-credit-card"></i> Pay with Paypal
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>*@
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/dragonpay.png" height="110" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="Dragonpay">
+                                                                <i class="far fa-credit-card"></i> Pay with Dragonpay
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 mb-3">
+                                            <div class="card border-bottom-info p-2" align="center">
+                                                <center><img src="~/Content/Images/pay-at-office.png" height="110" class="mb-2 payment-gateway-logo" /></center>
+                                                <center>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <button class="btn btn-custom-success w-auto" v-on:click="Office">
+                                                                <i class="far fa-credit-card"></i> Pay at the Office
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </center>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("_AsiaPay")
+    @*@Html.Partial("_PaypalPartial")*@
+</div>
+
+
+
+
+@Styles.Render("~/Content/kendo.common.min.css")
+
+@section Scripts{
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var pa = '@pa';
+        var IsAdvancePayment = @IsAdvancePayment;
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Lots");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Lots_Img").src = "/Content/Images/icons/client-portal/lots-2.png";
+        });
+    </script>
+
+    @Scripts.Render("~/Libraries/javascripts/kendo.all.min.js")
+    @Scripts.Render("~/Libraries/javascripts/js-sha1.js")
+
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/PaymentOptionsViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/PaymentOptionsViewModel.js"></script>
+
+        }
+    }
+
+}

@@ -1,0 +1,108 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Role Access";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+}
+<div id="roleaccessModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 font-weight-bold text-primary">
+                Role Access
+                <button class="btn btn-primary pull-right" v-on:click="AddNew" data-toggle="modal"><i class="fa fa-plus"></i> Add new</button>
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Role ID</th>
+                                <th>App Module ID</th>
+                                <th>Bindings</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in List">
+                                <td> {{ item.RoleId }} </td>
+                                <td> {{ item.AppModuleId }} </td>
+                                <td> {{ item.Bindings }} </td>
+                                <td>
+                                    <button class="btn btn-success" v-on:click="Edit(item.Id)"><i class="fas fa-edit"></i> Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL -->
+    <div class="modal fade" id="roleaccess-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Role</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-2">
+                        <label class="col-4">Code:</label>
+                        <input class="col-8 form-control" type="text" v-model="Code" />
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-4">Name:</label>
+                        <input class="col-8 form-control" type="text" v-model="Name" />
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-4">Description:</label>
+                        <input class="col-8 form-control" type="text" v-model="Description" />
+                    </div>
+                    <div class="row mb-2">
+                        <label class="col-4">Is Active:</label>
+                        <input class="col-1 form-control" type="checkbox" v-bind:value="IsActive" v-model="IsActive" />
+
+                    </div>
+                    <hr />
+                    <div class="pull-right">
+                        <button class="btn btn-primary" v-on:click="Save"><i class="fas fa-save"></i> Save</button>
+                        <button class="btn btn-danger" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/RoleAccessViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/RoleAccessViewModel.js"></script>
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

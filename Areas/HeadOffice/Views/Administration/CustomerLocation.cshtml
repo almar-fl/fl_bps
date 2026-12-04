@@ -1,0 +1,226 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "Customer Location";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="cusomterLocationModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Set Customer Information and Location
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div v-cloak v-show="ResultMessage.Message != ''" class="alert alert-dismissible notify" v-bind:class="{ 'alert-success' : ResultMessage.IsSuccessful, 'alert-danger' : !ResultMessage.IsSuccessful }" id="notify">
+                <a href="" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <ul class="m-0 p-0 pl-2">
+                    <li v-for="item in ResultMessage.Message">{{ item }}</li>
+                </ul>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label class="m-0">Username<span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form__validate--focused" :disabled="!IsSearch" placeholder="Enter username here..." v-model="Username" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Username }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4"></div>
+                <div class="col-lg-4"></div>
+            </div>
+
+
+            <div v-show="!IsSearch">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class=" m-0 mt-2">First Name</label>
+                            <input type="text" class="form-control" placeholder="First Name" v-model="FirstName" required />
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class=" m-0 mt-2">Middle Name</label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="First Name" v-model="MiddleName" required />
+                    </div>
+                    <div class="col-lg-4">
+                        <label class=" m-0 mt-2">Last Name</label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="LastName" required />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <label class=" m-0 mt-2">Mobile Number</label>
+                        <input type="text" class="form-control" v-model="MobileNo" required />
+                    </div>
+                    <div class="col-lg-4">
+                        <label class=" m-0 mt-2">Email Address</label>
+                        <input type="text" class="form-control" v-model="EmailAddress" required />
+                    </div>
+                    <div class="col-lg-4">
+                        <label class=" m-0 mt-2">Date of Birth</label>
+                        <input type="text" class="form-control" id="DateOfBirth" required />
+                    </div>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h5>Projects</h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div v-for="item in Projects" class="col-lg-4">
+                        <div class="form-check-inline">
+                            <input type="checkbox" v-model="item.IsChecked" class="form-check-input">
+                            <label class="form-check-label">{{ item.Code }}</label>
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h5>Link Agent</h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 mb-2">
+                        <div class="form-check-inline">
+                            <input type="checkbox" v-model="IsAgent" id="IsAgent" class="form-check-input pointer">
+                            <label class="form-check-label pointer" for="IsAgent">Is Agent?</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-2" v-if="IsAgent">
+                        <div class="form-group">
+                            <label class=" m-0 mt-2">Agent ID</label>
+                            <input type="text" class="form-control" v-model="AgentId" min="7" maxlength="8" required />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-2" v-if="IsAgent">
+                        <div class="form-group">
+                            <label class=" m-0 mt-2">Agent Level</label>
+                            <select class="form-control" v-model="AgentLevel" required>
+                                <option value="" selected>- Select an option below -</option>
+                                <option v-for="option in AgentLevels" v-if="option.Value != 'RB' && option.Value != 'DL' && option.Value != 'SD'" v-bind:value="option.Value">
+                                    {{option.Value}} - {{option.Text}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3 float-right">
+                <div class="col-lg-12">
+                    <button v-show="IsSearch" class="btn btn-primary" v-on:click="Search"><i class="fa fa-search"></i> Search</button>
+                    <button v-show="!IsSearch" class="btn btn-success" v-on:click="Save"><i class="fa fa-save"></i> Save</button>
+                    <button v-show="!IsSearch" class="btn btn-warning" v-on:click="ResetPassword"><i class="fa fa-undo"></i> Reset Password</button>
+                    <button class="btn btn-secondary" v-on:click="ClearValues"><i class="fa fa-eraser"></i> Clear</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Find Customer Portal Account
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="row mt-2 mb-4">
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label class=" m-0 mt-2">First Name</label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="First Name" v-model="CustomerPortalFirstName" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.FirstName }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label class=" m-0 mt-2">Last Name</label>
+                        <input type="text" class="form-control form__validate--focused text-uppercase" placeholder="Last Name" v-model="CustomerPortalLastName" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.LastName }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-12 float-right mb-3" align="right">
+                    <button class="btn btn-primary" v-on:click="SearchCustomerPortalAccount"><i class="fa fa-search"></i> Search</button>
+                    <button class="btn btn-secondary" v-on:click="ClearCustomerPortalInfo"><i class="fa fa-eraser"></i>Clear</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Username</th>
+                                    <th>First Name</th>
+                                    <th>Middle Name</th>
+                                    <th>Last Name</th>
+                                    <th>Birthdate</th>
+                                    <th>Mobile No.</th>
+                                    <th>Email Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-show="CustomerPortalAccounts.length > 0" v-for="item in CustomerPortalAccounts">
+                                    <td class="font-weight-bold text-success">
+                                        {{ item.Username }}
+                                    </td>
+                                    <td>
+                                        {{ item.FirstName }}
+                                    </td>
+                                    <td>
+                                        {{ item.MiddleName }}
+                                    </td>
+                                    <td>
+                                        {{item.LastName}}
+                                    </td>
+                                    <td>
+                                        {{item.Birthdate }}
+                                    </td>
+                                    <td>
+                                        {{ item.MobileNumber }}
+                                    </td>
+                                    <td>
+                                        {{ item.EmailAddress }}
+                                    </td>
+                                </tr>
+                                <tr v-show="CustomerPortalAccounts.length == 0">
+                                    <td colspan="7" class="text-danger text-uppercase pt-5 pb-5 text-center"><i class="fa fa-ban"></i> No records found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        <script>
+            //Set Navbar as active
+            $(document).ready(function () {
+                $("#customerInformationMenu").addClass("active");
+            });
+
+            //Change Title
+            $('#TitleHeader').text("Customer Information");
+        </script>
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/CustomerLocationViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/CustomerLocationViewModel.js"></script>
+
+        }
+    }
+}

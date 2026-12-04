@@ -1,0 +1,306 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    var viewPath = ViewContext.RouteData.Values["action"].ToString();
+}
+<html class="fixed">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-60T0036YQS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-60T0036YQS');
+    </script>
+    <!-- Basic -->
+    <meta charset="UTF-8">
+
+    <title>MyFORESTLAKE Customer Portal</title>
+    <link rel="icon" href="~/Content/Images/mini-logo.png">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <!-- Web Fonts  -->
+    @Styles.Render("~/Content/fontawesome.min.css")
+
+    <!-- Vendor CSS -->
+    @Styles.Render("~/Content/bootstrap.min.css")
+    @Styles.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.css")
+
+    <!-- New ForestLake UI -->
+    @Styles.Render("~/Content/forestlake.css")
+    @Styles.Render("~/Content/forestlake-register.css")
+    @Styles.Render("~/Content/forestlake-media-queries.css")
+
+    <!-- Theme Custom CSS -->
+    @Styles.Render("~/Content/PublicLayout.css")
+    @Styles.Render("~/Content/loading.css")
+    @Styles.Render("~/Libraries/intl-mobile-no/intlTelInput.css")
+    @Styles.Render("~/Content/swiper-bundle.min.css")
+</head>
+
+
+
+<body id="page-top">
+    <!-- NAVBAR -->
+    @if (viewPath != "Register" && viewPath != "LogIn" && viewPath != "Login")
+    {
+        <nav class="navbar forest-lake-nav fixed-top">
+            <a class="navbar-brand" href="/Public/Login">
+                <img class="nav-logo" src="~/Content/Images/final-logo.png">
+            </a>
+        </nav>
+    }
+    else
+    {
+    }
+
+
+    @if (!WebAuthObject.IsProductionStage)
+    {
+    }
+
+    <!--loading screen-->
+    <div id="loading-wrapper">
+        <div id="loading-text"><center>LOADING</center></div>
+        <div id="loading-content"></div>
+    </div>
+
+    @RenderBody()
+
+
+    @Scripts.Render("~/Libraries/javascripts/jquery.min.js")
+    @Scripts.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.js")
+    @Scripts.Render("~/Libraries/jquery-mask/jquery.mask.min.js")
+
+    @*@Scripts.Render("~/Libraries/javascripts/jquery-3.5.1.slim.min.js")*@
+    @Scripts.Render("~/Libraries/javascripts/bootstrap.min.js")
+
+    @Scripts.Render("~/Libraries/axios/axios.min.js")
+    @*@Scripts.Render("~/Libraries/vue/vue.min.js")*@
+    @Scripts.Render("~/Libraries/vue/2.5.21/vue.min.js")
+
+    @Scripts.Render("~/Libraries/momentjs/moment.min.js")
+    @Scripts.Render("~/Libraries/linq/linq.min.js")
+    @Scripts.Render("~/Scripts/lodash.min.js")
+
+    @Scripts.Render("~/Libraries/intl-mobile-no/intlTelInput.js")
+    @Scripts.Render("~/Libraries/intl-mobile-no/utils.js")
+
+
+    @Scripts.Render("~/Libraries/swiper/swiper-bundle.min.js")
+    @Scripts.Render("~/Libraries/application/App.min.js")
+    @Scripts.Render("~/Libraries/javascripts/announcement.js")
+    @Scripts.Render("~/Libraries/javascripts/submit.js")
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    @*<script async src="https://www.googletagmanager.com/gtag/js?id=UA-155256817-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+
+            gtag('config', 'UA-155256817-1');
+        </script>*@
+    <!-- ManyChat -->
+    @*<script src="//widget.manychat.com/940709129324152.js" defer="defer"></script>
+        <script src="https://mccdn.me/assets/js/widget.js" defer="defer"></script>*@
+
+    <script>
+        //document.addEventListener('contextmenu', function (e) {
+        //    e.preventDefault();
+        //});
+        //document.onkeydown = function (e) {
+        //    if (event.keyCode == 123) {
+        //        return false;
+        //    }
+        //    if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
+        //        return false;
+        //    }
+        //    if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
+        //        return false;
+        //    }
+        //    if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+        //        return false;
+        //    }
+        //}
+
+        var pscAPI = '@WebAuthObject.PSCApi';
+        var mapAPI = '@WebAuthObject.MapApi';
+
+        axios.interceptors.request.use(config => {
+            config.activity = $('#loading-wrapper').fadeIn();
+            return config;
+        }, error => {
+            error.config.activity.fadeOut();
+            return error;
+        });
+
+        axios.interceptors.response.use(response => {
+            response.config.activity.fadeOut();
+            return response;
+        }, error => {
+            error.config.activity.fadeOut();
+            return error;
+            });
+
+
+        //window.fbAsyncInit = function () {
+        //    FB.init({
+        //        appId: '675021366638737',
+        //        cookie: true,
+        //        xfbml: true,
+        //        version: 'v6.0'
+        //    });
+
+        //    FB.getLoginStatus(function (response) {   // Called after the JS SDK has been initialized.
+        //        statusChangeCallback(response);        // Returns the login status.
+        //    });
+
+        //};
+
+
+
+        //(function (d, s, id) {
+        //    var js, fjs = d.getElementsByTagName(s)[0];
+        //    if (d.getElementById(id)) { return; }
+        //    js = d.createElement(s); js.id = id;
+        //    js.src = "https://connect.facebook.net/en_US/sdk.js";
+        //    fjs.parentNode.insertBefore(js, fjs);
+        //}(document, 'script', 'facebook-jssdk'));
+
+        function statusChangeCallback(response) {  // Called with the results from FB.getLoginStatus().
+
+            if (response.status === 'connected') {   // Logged into your webpage and Facebook.
+                redirectUser();
+            } else {
+                // Not logged into your webpage or we are unable to tell.
+                //console.log(response);
+
+                //FB.login();
+            }
+        }
+
+        $(document).ready(function () {
+            reloadPage();
+        });
+
+        function reloadPage() {
+            // The last "domLoading" Time //
+            var currentDocumentTimestamp =
+                new Date(performance.timing.domLoading).getTime();
+            // Current Time //
+            var now = Date.now();
+            // Ten Seconds //
+            var tenSec = 10 * 1000;
+            // Plus Ten Seconds //
+            var plusTenSec = currentDocumentTimestamp + tenSec;
+            if (now > plusTenSec) {
+                location.reload();
+            } else { }
+        }
+
+        function checkLoginState() {               // Called when a person is finished with the Login Button.
+            FB.getLoginStatus(function (response) {   // See the onlogin handler
+                statusChangeCallback(response);
+            });
+        }
+
+        function redirectUser() {                      // Testing Graph API after login.  See statusChangeCallback() for when this call is made.
+            var retrieveFields = [
+                    'id',
+                    'name',
+                    'email',
+                    'first_name',
+                    'middle_name',
+                    'last_name'
+                ];
+            FB.api('/me', { fields: retrieveFields }, function (response) {
+                var param = {
+                    FirstName: app.notNullOrUndefined(response.first_name) ? response.first_name : '',
+                    MiddleName: app.notNullOrUndefined(response.middle_name) ? response.middle_name : '',
+                    LastName: app.notNullOrUndefined(response.last_name) ? response.last_name : '',
+                    EmailAddress: app.notNullOrUndefined(response.email) ? response.email : '',
+                    UserId: response.id,
+                    Type: 'LOG_IN_FB'
+                }
+
+                axios.post('../Public/LogInUsingSocialMedia', param)
+                //axios.post('../../api/Administration/LogInUsingSocialMedia', param)
+                    .then(postResponse => {
+                        console.log(postResponse);
+                        if (postResponse.data.IsSuccessful) {
+                            if (postResponse.data.Messages[0] == 'NEW_REGISTRATION') {
+                                window.location.href = "/Home/CompleteRegistration";
+                            } else if (postResponse.data.Messages[0] == 'COMPLETED_REGISTRATION') {
+                                window.location.href = "/Home";
+                            }
+                    }
+                });
+            });
+        }
+
+        //function checkLoginState() {
+
+        //    FB.getLoginStatus(function (response) {
+        //        var retrieveFields = [
+        //            'id',
+        //            'name',
+        //            'email',
+        //            'first_name',
+        //            'middle_name',
+        //            'last_name'
+        //        ];
+
+        //        console.log(response, 1);
+        //        if (response.status == 'connected' && !response.error) {
+        //            FB.api('/me', { fields: retrieveFields}, function (data) {
+        //                console.log(JSON.stringify(data), 2);
+        //                //var param = {
+        //                //    FirstName: 'test',
+        //                //    MiddleName: 'test',
+        //                //    LastName: 'test',
+        //                //    EmailAddress: 'test',
+        //                //    UserId: 123,
+        //                //    AccessToken: '098sda9d871923j2389hasdh7123t71g23',
+        //                //    Type: 'Facebook'
+        //                //};
+
+        //                //axios.post('../Public/LogInUsingSocialMedia', param)
+        //                //    .then(logInResponse => {
+        //                //        console.log(logInResponse.data);
+        //                //    });
+        //            });
+        //        } else {
+        //            FB.login(function (logInResponse) {
+        //                // handle the response
+        //                console.log(logInResponse, 1);
+
+        //            }, { scope: 'public_profile,email' });
+        //        }
+        //    });
+        //}
+
+        //Disable f12 to inspect element
+        //$(document).keydown(function(e){
+        //    if(e.which === 123){
+
+        //       return false;
+
+        //    }
+        //});
+
+        $(window).on('load', function () {
+            $("#loading-wrapper").fadeOut();
+        });
+
+        function scrollToTop() {
+          window.scrollTo(0, 0);
+        }
+    </script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Payment Express";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+<style>
+    label{
+        margin: 0 !important;
+    }
+</style>
+
+<div id="SOApaymentContainer">
+    <section class="registration-wrpr">
+        <div class="row mt-3 mb-5">
+            <div class="col-lg-2">
+            </div>
+            <div v-if="IsCancelled" class="col-lg-8 text-center" v-cloak>
+                <h3 class="text-danger">
+                    <i class="fa fa-ban"></i> This contract is already cancelled.
+                </h3>
+                <label>If you have any questions or concerns you contact us by clicking the button below.</label>
+                <br />
+                <br />
+                <a href="/Public/ContactUs" class="btn btn-custom-success w-auto">
+                    <i class="fa fa-phone"></i> Contact Us
+                </a>
+            </div>
+            <div class="col-lg-8" v-if="!IsCancelled" v-cloak>
+                <div class="row">
+                    <div class="col-lg-12" align="center">
+                        <img src="~/Content/Images/pay-express.png" style="height: auto !important; width: 350px !important" />
+                    </div>
+                </div>
+
+                <hr class="hr-divider" />
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <h4 class="text-custom-success m-0"><i class="fa fa-file"></i> Payment Details</h4>
+                    </div>
+                </div>
+
+                <hr class="hr-divider" />
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="payment-express-label">Purchase Agreement Number:</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label><b>{{SOA.PurchaseAgreementNumber}}</b></label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="payment-express-label">Customer Name:</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label><b>{{SOA.FullName}}</b></label>
+                    </div>
+                </div>
+
+                <hr class="hr-divider" />
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="payment-express-label">Balance from previous statement:</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label><b>₱{{Number(SOA.PreviousMonthBalance).toLocaleString()}}</b></label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="payment-express-label">Penalties: </label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label><b>₱{{Number(SOA.Penalty).toLocaleString()}}</b></label>
+                    </div>
+                </div>
+
+                <hr class="hr-divider" />
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="payment-express-label">Current Amortization ({{moment(SOA.DueDate).format('MMMM YYYY')}}):</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label><b>₱{{Number(SOA.Current).toLocaleString()}}</b></label>
+                    </div>
+                </div>
+
+                <hr class="hr-divider" />
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label class="payment-express-label">Total due as of this statement:</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label><b>₱{{Number(SOA.TotalDue).toLocaleString()}}</b></label>
+                    </div>
+                </div>
+
+
+                <hr class="hr-divider" />
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>Last Payment Received: <b>₱{{LASTPAYMENT.Amount}}</b></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>Last Payment Date: <b>{{moment(LASTPAYMENT.OrDate).format('LL')}}</b></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-sm-12 text-center">
+                        <label class="text-custom-warning"><i class="fa fa-info-circle"></i> Please settle your bill on or before {{moment(SOA.DueDate).format('LL')}}.</label>
+                    </div>
+                </div>
+
+                <hr class="hr-divider" />
+                <div class="row mt-10">
+                    <div class="col-sm-12 mb-10">
+                        <h5 class="text-custom-success m-0"><i class="fa fa-money-bill-wave"></i> Choose your preferred payment gateway below</h5>
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-sm-6 mb-10">
+                        <div class="pesopay-container" align="center" style="border: 2px solid #dee2e6; border-top: 10px solid #c8b12f; border-radius: 10px; padding: 20px;">
+                            <img src="~/Content/Images/pesopay.png" height="75" /><br />
+                            <button class="btn btn-custom-success w-auto" v-on:click="Pesopay"><i class="fa fa-credit-card"></i> Pay with Pesopay</button>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 mb-10">
+                        <div class="pesopay-container" align="center" style="border: 2px solid #dee2e6; border-top: 10px solid #c8b12f; border-radius: 10px; padding: 20px;">
+                            <img src="~/Content/Images/gcash-logo.png" height="75" /><br />
+                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayGcash"><i class="fa fa-credit-card"></i> Pay with Gcash</button>
+                        </div>
+                    </div>
+
+                    @*<div class="col-sm-6">
+                <div class="paypal-container" align="center">
+                    <img src="~/Content/Images/paypal.png" height="100" /><br />
+                    <button class="btn btn-primary" v-on:click="Paypal_F"><i class="fa fa-credit-card"></i> Pay with Paypal</button>
+                </div>
+            </div>*@
+                </div>
+            </div>
+            <div class="col-lg-2">
+            </div>
+        </div>
+    </section>
+
+    @Html.Partial("_AsiaPay")
+    @*@Html.Partial("_PaypalPartialSOA")*@
+</div>
+
+
+@section Scripts{
+    <script type="text/javascript">
+        var dragonpayUsername = '@WebAuthObject.DragonPayUsername';
+        var dragonpayPassword = '@WebAuthObject.DragonPayPassword';
+        var dragonpayURL = '@WebAuthObject.DragonPayUrl';
+    </script>
+
+    @Scripts.Render("~/Libraries/javascripts/js-sha1.js")
+
+    <script src="~/ViewModels/SOAPaymentViewModel.js"></script>
+    @{
+        @*if (WebAuthObject.IsProductionStage)
+            {
+                <script src="~/ViewModels/SOAPaymentViewModel.min.js"></script>
+            }
+            else
+            {
+                <script src="~/ViewModels/SOAPaymentViewModel.js"></script>
+
+            }*@
+    }
+
+}

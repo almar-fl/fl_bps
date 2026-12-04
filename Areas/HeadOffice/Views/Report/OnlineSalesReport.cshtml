@@ -1,0 +1,98 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "Online Sales Report";
+}
+
+<div id="salesReportModel">
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Filter Parameters
+            </h5>
+            <button class="btn btn-primary float-lg-right font-weight-bold" type="button" data-toggle="collapse" data-target="#reportFilter">
+                <i class="fas fa-filter"></i> Filter
+            </button>
+        </div>
+        <hr />
+        <div class="card-body collapse" id="reportFilter">
+            <div class="row mb-3">
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Project</label>
+                        <select class="form-control" v-model="ProjectCode">
+                            <option v-for="item in Projects" v-bind:value="item.Value">
+                                {{ item.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group m-0">
+                        <label>Date From</label>
+                        <input type="text" class="form-control date" id="dateFrom" maxlength="10" placeholder="mm/dd/yyyy" />
+                        <span class="text-red" v-cloak>{{ ErrorModel.DateFrom }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group m-0">
+                        <label>Date To</label>
+                        <input type="text" class="form-control date" id="dateTo" maxlength="10" placeholder="mm/dd/yyyy" />
+                        <span class="text-red" v-cloak>{{ ErrorModel.DateTo }}</span>
+                    </div>
+                </div>
+            </div>
+            @*<div class="row mb-3" v-show="ProjectCode == 'HO'">
+                <div class="col-lg-4">
+                    <label class="font-weight-bolder">Note: Record for all sites will be generated.</label>
+                </div>
+            </div>*@
+            <div class="row mb-3" align="right">
+                <div class="col-lg-12">
+                    <button class="btn btn-success" v-on:click="Generate"><i class="fas fa-print"></i> Generate Report</button>
+                    <button class="btn btn-secondary" v-on:click="Reset"><i class="fas fa-redo"></i> Reset Filter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Online Sales Report
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="embed-responsive embed-responsive" style="height:700px;">
+                <iframe id="i_frame" onload="" :src="ReportURL" class="embed-responsive-item"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#reports").addClass("active");
+            $("#onlineSalesReportMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Reports");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/SalesReportViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/SalesReportViewModel.js"></script>
+
+        }
+    }
+}
+

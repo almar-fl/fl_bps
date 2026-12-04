@@ -1,0 +1,235 @@
+﻿
+@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "PreIntermentVaultPreparations";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+    var appointmentId = ViewBag.AppointmentId;
+    var projectCode = ViewBag.ProjectCode;
+    var PurchaseAgreementNumber = ViewBag.PurchaseAgreementNumber;
+}
+
+@Styles.Render("~/Areas/assets/css/customerfeedback.css")
+@Styles.Render("~/Areas/assets/sweetalert2/sweetalert2.min.css")
+
+
+<div id="vaultPreparationsFormModel" v-cloak>
+    <div class="card" v-cloak>
+        <div class="card-header">
+            <div class="row">
+                <div class="col">
+                    <h5 class="m-0">
+                        Vault Preparations
+                    </h5>
+                </div>
+                <div class="col-auto">
+                    <button v-on:click="BackToWorkflow" class="btn btn-secondary"><i class="fa fa-arrow-alt-circle-left"></i> BACK</button>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <div class="dashed-title">
+                        <div class="line"></div>
+                        <div class="title text-uppercase">for full body interment: casket measurement</div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Length</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.Length" placeholder="Enter Length here..." />
+                        <small class="text-danger">{{VaultPreparationsError.Length}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Width</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.Width" placeholder="Enter Width here..." />
+                        <small class="text-danger">{{VaultPreparationsError.Width}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Height</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.Height" placeholder="Enter Height here..." />
+                        <small class="text-danger">{{VaultPreparationsError.Height}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Validated By</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.ValidatedBy" placeholder="Enter Validated By here..." />
+                        <small class="text-danger">{{VaultPreparationsError.ValidatedBy}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Validated</label>
+                        <input type="date" class="form-control" v-model="VaultPreparations.DateValidated" placeholder="Enter Date Validated here..." />
+                        <small class="text-danger">{{VaultPreparationsError.DateValidated}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group m-0">
+                        <label>Type Of Vault</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.TypeOfVault" placeholder="Enter Type Of Vault here..." />
+                        <small class="text-danger">{{VaultPreparationsError.TypeOfVault}}</small>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 mb-3 mt-3">
+                    <div class="dashed-title">
+                        <div class="line"></div>
+                        <div class="title text-uppercase">for mauso interment without structure</div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 mb-3">
+                    <label class="font-weight-bold">Validation of Constructed Vault base specs</label>
+                </div>
+
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Validator</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.ConstructedVaultValidator" placeholder="Enter Validator here..." />
+                        <small class="text-danger">{{VaultPreparationsError.ConstructedVaultValidator}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Validation</label>
+                        <input type="date" class="form-control date pointer" v-model="VaultPreparations.ConstructedVaultValidationDate" placeholder="Enter Date Of Validation here..." />
+                        <small class="text-danger">{{VaultPreparationsError.ConstructedVaultValidationDate}}</small>
+                    </div>
+                </div>
+
+                <div class="col-lg-12 mb-3">
+                    <label class="font-weight-bold">Validation of Size of Vault to be used</label>
+                </div>
+
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Validator</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.SizeOfVaultValidator" placeholder="Enter Validator here..." />
+                        <small class="text-danger">{{VaultPreparationsError.SizeOfVaultValidator}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group m-0">
+                        <label>Date Of Validation</label>
+                        <input type="date" class="form-control date pointer" v-model="VaultPreparations.SizeOfVaultValidationDate" placeholder="Enter Date Of Validation here..." />
+                        <small class="text-danger">{{VaultPreparationsError.SizeOfVaultValidationDate}}</small>
+                    </div>
+                </div>
+
+                <div class="col-auto mb-3 mt-3 pr-2">
+                    <div class="checkbox-wrapper-12">
+                        <div class="cbx">
+                            <input id="HasVaultIssue" type="checkbox" v-model="VaultPreparations.HasVaultIssue" />
+                            <label for="HasVaultIssue"> </label>
+                            <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                            </svg>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                            <defs>
+                                <filter id="goo-12">
+                                    <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                    <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                    <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                </filter>
+                            </defs>
+                        </svg>
+
+                    </div>
+                </div>
+                <div class="col mb-3 mt-3 pl-0">
+                    <h6 class="mt-1 pointer" for="HasVaultIssue">Has a vault issues?</h6>
+                </div>
+
+                <div class="col-lg-12 mb-3 mt-3" v-show="VaultPreparations.HasVaultIssue">
+                    <div class="dashed-title">
+                        <div class="line"></div>
+                        <div class="title text-uppercase">vault issues, if any</div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-3" v-show="VaultPreparations.HasVaultIssue">
+                    <div class="form-group m-0">
+                        <label>Details Of Issues</label>
+                        <textarea cols="4" class="form-control" v-model="VaultPreparations.DetailsOfIssue" placeholder="Enter Details Of Issues here..."></textarea>
+                        <small class="text-danger">{{VaultPreparationsError.DetailsOfIssue}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3" v-show="VaultPreparations.HasVaultIssue">
+                    <div class="form-group m-0">
+                        <label>When Reported</label>
+                        <input type="date" class="form-control date pointer" v-model="VaultPreparations.DateReported" placeholder="Enter When Reported here..." />
+                        <small class="text-danger">{{VaultPreparationsError.DateReported}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3" v-show="VaultPreparations.HasVaultIssue">
+                    <div class="form-group m-0">
+                        <label>Resolution</label>
+                        <textarea cols="4" class="form-control" v-model="VaultPreparations.Resolution" placeholder="Enter Resolution here..."></textarea>
+                        <small class="text-danger">{{VaultPreparationsError.Resolution}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3" v-show="VaultPreparations.HasVaultIssue">
+                    <div class="form-group m-0">
+                        <label>Person Responsible</label>
+                        <input type="text" class="form-control" v-model="VaultPreparations.PersonResponsible" placeholder="Enter Person Responsible here..." />
+                        <small class="text-danger">{{VaultPreparationsError.PersonResponsible}}</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-lg-12" align="right">
+                    <button class="btn btn-success" v-on:click="SaveVaultPreparations"><i class="fa-solid fa-floppy-disk"></i> SAVE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    @section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+        @Scripts.Render("~/Areas/assets/sweetalert2/sweetalert2.all.min.js")
+
+        <script>
+        var appointmentId = "@appointmentId";
+        var projectCode = "@projectCode";
+        var paNo = "@PurchaseAgreementNumber";
+
+        if (appointmentId == "" || projectCode == "" || paNo == "") {
+            window.location.href = "/HeadOffice/Interment/Index";
+        }
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#intermentMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Pre Interment");
+        </script>
+        @{
+            if (WebAuthObject.IsProductionStage)
+            {
+                <script src="~/ViewModels/HeadOffice/PreIntermentVaultPreparationsViewModel.js"></script>
+            }
+            else
+            {
+                <script src="~/ViewModels/HeadOffice/PreIntermentVaultPreparationsViewModel.js"></script>
+
+            }
+        }
+    }

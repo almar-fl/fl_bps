@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Failed";
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<section class="registration-wrpr">
+    <div class="row mt-5">
+        <div class="col-lg-2">
+        </div>
+        <div class="col-lg-8">
+            <center>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-4 mb-3 mt-3">
+                                <img src="~/Content/Images/cancelled-payment.png" class="shadows" width="200" />
+                            </div>
+                            <div class="col-lg-8 mb-3 mt-3" align="right">
+                                <h3 class="text-danger font-weight-bold text-center"><i class="fa fa-exclamation-triangle"></i> Payment Failed</h3>
+                                <label>Sorry but we regret to inform you that we were unable to process your payment. Please contact our customer support by clicking this <a href="/Public/ContactUs">link</a>.</label>
+                                <a href="~/Home" class="btn btn-custom-danger w-auto"><i class="fa fa-arrow-circle-left"></i> Go back to Home</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </center>
+        </div>
+        <div class="col-lg-2">
+        </div>
+    </div>
+</section>

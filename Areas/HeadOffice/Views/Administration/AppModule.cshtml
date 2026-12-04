@@ -1,0 +1,149 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "App Module";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+}
+<div id="appmoduleModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Application Module
+            </h5>
+            <button class="btn btn-primary m-0 float-right" v-on:click="AddNew" data-toggle="modal"><i class="fa fa-plus"></i> Add new</button>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="table-responsive mb-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Bindings</th>
+                            <th>Parent Menu</th>
+                            <th>Path</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in List">
+                            <td data-label="Name"> {{ item.Name }} </td>
+                            <td data-label="Bindings"> {{ item.Bindings }} </td>
+                            <td data-label="Parent Menu"> {{ item.ParentMenu == null ? "-" : item.ParentMenu.Name }} </td>
+                            <td data-label="Path"> {{ item.Path }} </td>
+                            <td data-label="Actions">
+                                <div class="custom-tooltip">
+                                    <button class="btn btn-warning p-3" v-on:click="Edit(item.Id)"><i class="fas fa-edit fa-box-size"></i></button>
+                                    <span class="custom-tooltiptext text-uppercase">EDIT</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL -->
+    <div class="modal fade" id="appmodule-modal" tabindex="-1" role="dialog" aria-labelledby="applicationModuleLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl mb-3" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="applicationModuleLabel">Application Module</h5>
+                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Name:</label>
+                                <input type="text" class="form-control" v-model="Name" placeholder="Enter name here..." />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Description:</label>
+                                <input type="text" class="form-control" v-model="Description" placeholder="Enter description here..." />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Bindings:</label>
+                                <input type="text" class="form-control" v-model="Bindings" placeholder="Enter bindings here..." />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Parent Menu:</label>
+                                <select class="form-control" v-model="ParentMenuId">
+                                    <option v-for="item in AppModules" v-bind:value="item.Value">
+                                        {{ item.Text }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label>Path:</label>
+                                <input type="text" class="form-control" v-model="Path" placeholder="Enter path here..." />
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="pull-right">
+                        <button class="btn btn-success" v-on:click="Save"><i class="fas fa-save"></i> Save</button>
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-ban"></i> Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#systemConfig").addClass("active");
+            $("#applicationModuleMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("System Configuration");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AppModuleViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AppModuleViewModel.js"></script>
+
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

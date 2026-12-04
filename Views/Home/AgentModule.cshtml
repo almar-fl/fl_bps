@@ -1,0 +1,61 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "AgentModule";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var projectCodes = ViewBag.ProjectCodes;
+}
+<style>
+    label {
+        text-align: left !important;
+    }
+    #qrcode img{
+        width: 300px !important;
+        height: 300px !important;
+        margin:0 !important;
+    }
+</style>
+@Styles.Render("~/Content/my-lots.css")
+<!-- DataTales Example -->
+<div id="agentModuleModel" class="my-lots" v-cloak>
+    <h1 class="page-title mb-5">Agent Module</h1>
+    <div class="row">
+        <div class="col-lg-12" align="center">
+            <h4 class="text-custom-success mb-4">Please scan the QR code below to register as a new agent</h4>
+            <div id="qrcode"></div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script type="text/javascript">
+        var userUN = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var userPC = '@projectCodes';
+        var ia = '@WebAuthObject.AuthenticatedUser.IA';
+        var ai = '@WebAuthObject.AuthenticatedUser.AI';
+        var alc = '@WebAuthObject.AuthenticatedUser.ALC';
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Account");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Account_Img").src = "/Content/Images/icons/client-portal/account-2.png";
+        });
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/AgentModuleViewModel.js">
+
+            </script>
+        }
+        else
+        {
+            <script src="~/ViewModels/AgentModuleViewModel.js">
+
+            </script>
+
+        }
+    }
+}

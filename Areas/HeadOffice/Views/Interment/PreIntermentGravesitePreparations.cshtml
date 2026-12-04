@@ -1,0 +1,235 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "PreIntermentGravesitePreparations";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+    var appointmentId = ViewBag.AppointmentId;
+    var projectCode = ViewBag.ProjectCode;
+    var PurchaseAgreementNumber = ViewBag.PurchaseAgreementNumber;
+}
+
+@Styles.Render("~/Areas/assets/css/customerfeedback.css")
+@Styles.Render("~/Libraries/dropzone/dropzone.min.css")
+@Styles.Render("~/Areas/assets/sweetalert2/sweetalert2.min.css")
+
+<style>
+    .signature-pad {
+        border: 1px solid black;
+        max-width: 450px;
+        height: 200px;
+    }
+</style>
+
+<div id="paramModel" v-cloak>
+    <div class="card mb-3" v-show="HasSavedForms">
+        <div class="card-header">
+            <div class="row">
+                <div class="col">
+                    <h5 class="m-0">
+                        Upload Interment Gravesite Preparations
+                    </h5>
+                </div>
+                <div class="col-auto">
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-6">
+                    <form action="/API/Administration/UploadForms" class="dropzone" id="my-dropzone"></form>
+                    <button class="btn btn-success text-uppercase float-right" v-on:click="UploadForms" id="SubmitReq"><i class="fa fa-upload"></i> Submit Requirement</button>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <label>Form Submitted</label><br />
+                    <div v-show="Param.FilePath.toString().slice(-3) == 'jpg' || Param.FilePath.toString().slice(-3) == 'png'">
+                        <img class="w-100 mb-3" :src="Param.FilePath" />
+                        <button class="btn btn-success float-right" v-on:click="DownloadForms(Param.FilePath)"><i class="fa fa-file-download"></i> Download</button>
+                    </div>
+                    <div v-show="Param.FilePath.toString().slice(-3) == 'pdf'">
+                        <a target="_blank" :href="'/HeadOffice/Administration/PDFViewer?filePath=' + Param.FilePath"><i class="fa fa-magnifying-glass"></i> View PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <div class="row">
+                <div class="col">
+                    <h5 class="m-0">
+                        Interment Gravesite Preparations
+                    </h5>
+                </div>
+                <div class="col-auto">
+                    <button v-on:click="BackToWorkflow" class="btn btn-secondary"><i class="fa fa-arrow-alt-circle-left"></i> BACK</button>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="card-body pt-0">
+
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <h5 class="m-0">Lowering of Vault</h5>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group">
+                        <label>Date and Time Completed</label>
+                        <input type="datetime-local" class="form-control" v-model="Param.DateTimeCompleted" />
+                        <small class="text-danger">{{ParamError.DateTimeCompleted}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group">
+                        <label>Painting of Inner or Outer Sides</label>
+                        <div class="mt-2">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="paintingYes" :value="true" v-model="Param.PaintingOfInnerOrOuter">
+                                <label class="form-check-label" for="paintingYes">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="paintingNo" :value="false" v-model="Param.PaintingOfInnerOrOuter">
+                                <label class="form-check-label" for="paintingNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group">
+                        <label>Sealant on rim</label>
+                        <div class="mt-2">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="sealantYes" :value="true" v-model="Param.SealantOnRim">
+                                <label class="form-check-label" for="sealantYes">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="sealantNo" :value="false" v-model="Param.SealantOnRim">
+                                <label class="form-check-label" for="sealantNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border:none; border-top: 2px dashed #006a40; margin: 2rem 0px;" class="mt-0 mb-3" />
+
+
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <h5 class="m-0">Gravesite Set-up</h5>
+                </div>
+                <div class="col-lg-12">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Item</th>
+                                <th>Needed?</th>
+                                <th>In place?</th>
+                                <th>Date and Time Completed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in PreparationItems">
+                                <td>{{item.Number}}</td>
+                                <td>{{item.Name}}</td>
+                                <td>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" :id="`IsNeededYes${item.Number}`" :value="true"  v-model="item.IsNeeded">
+                                        <label class="form-check-label" :for="`IsNeededYes${item.Number}`">Yes</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" :id="`IsNeededNo${item.Number}`" :value="false"  v-model="item.IsNeeded">
+                                        <label class="form-check-label" :for="`IsNeededNo${item.Number}`">No</label>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" :id="`IsInPlaceYes${item.Number}`" :value="true"  v-model="item.IsInPlace">
+                                        <label class="form-check-label" :for="`IsInPlaceYes${item.Number}`">Yes</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" :id="`IsInPlaceNo${item.Number}`" :value="false"  v-model="item.IsInPlace">
+                                        <label class="form-check-label" :for="`IsInPlaceNo${item.Number}`">No</label>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="datetime-local" class="form-control" v-model="item.DateAndTimeCompleted" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            @*<hr style="border:none; border-top: 2px dashed #006a40; margin: 2rem 0px;" class="mt-0" />*@
+
+
+            @*<div class="row" v-show="HasSavedForms">
+            <div class="col-lg-12 mb-3" align="center">
+                <label>Signature:</label><br>
+                <canvas id="signatureCanvas" class="signature-pad" width="450" height="200"></canvas>
+                <br>
+                <small class="text-danger">{{ParamError.Signature}}</small>
+                <br>
+                <button class="btn btn-secondary" v-on:click="ClearSignature"><i class="fa fa-eraser"></i> Clear Signature</button>
+            </div>
+        </div>*@
+
+            <div class="row">
+                <div class="col-lg-12" align="right">
+                    <button class="btn btn-success" v-on:click="Save">
+                        <i class="fa fa-save"></i> SAVE
+                    </button>
+                    @*<button class="btn btn-success" v-on:click="Save" v-show="!HasSavedForms">
+                    <i class="fa fa-save"></i> SAVE
+                </button>
+                <button class="btn btn-success" v-on:click="Save" v-show="HasSavedForms">
+                    <i class="fa fa-save"></i> SAVE & GENERATE
+                </button>
+
+                <a class="btn btn-primary" target="_blank" v-show="IsFileExists" :href="'/HeadOffice/Administration/PDFViewer?filePath=' + FileLink">
+                    <i class="fa fa-magnifying-glass"></i> View Generated PDF
+                </a>*@
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
+    @Scripts.Render("~/Areas/assets/sweetalert2/sweetalert2.all.min.js")
+
+    <script>
+        var appointmentId = "@appointmentId";
+        var projectCode = "@projectCode";
+        var paNo = "@PurchaseAgreementNumber";
+
+        if (appointmentId == "" || projectCode == "" || paNo == "") {
+            window.location.href = "/HeadOffice/Interment/Index";
+        }
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#intermentMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Pre Interment");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="@Url.Content("~/Libraries/dropzone/dropzone.min.js")" type="text/javascript"></script>
+            <script src="~/ViewModels/HeadOffice/PreIntermentGravesitePreparationsViewModel.js"></script>
+        }
+        else
+        {
+            <script src="@Url.Content("~/Libraries/dropzone/dropzone.min.js")" type="text/javascript"></script>
+            <script src="~/ViewModels/HeadOffice/PreIntermentGravesitePreparationsViewModel.js"></script>
+
+        }
+    }
+}

@@ -1,0 +1,685 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "PreIntermentMarbleEngravingForm";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+    var appointmentId = ViewBag.AppointmentId;
+    var projectCode = ViewBag.ProjectCode;
+    var PurchaseAgreementNumber = ViewBag.PurchaseAgreementNumber;
+}
+
+@Styles.Render("~/Areas/assets/css/customerfeedback.css")
+@Styles.Render("~/Areas/assets/sweetalert2/sweetalert2.min.css")
+
+<style>
+    .dashed-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%; /* Full width to center the content */
+    }
+
+    .line {
+        flex: 1;
+        height: 1px;
+        border-top: 1px dashed #000; /* Dashed line */
+    }
+
+    .title {
+        padding: 0 10px; /* Space around the title */
+        background: white; /* Match the background color */
+        white-space: nowrap; /* Prevent line breaks in the title */
+    }
+
+    .signature-pad {
+        border: 1px solid black;
+        max-width: 450px;
+        height: 200px;
+    }
+
+    /* Optional: Style the modal content */
+    #pdfViewerContainer {
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        cursor: grab;
+    }
+
+    .pdf-canvas {
+        cursor: grab;
+        position: absolute;
+    }
+
+        /* When dragging, change the cursor */
+        .pdf-canvas.grabbing {
+            cursor: grabbing;
+        }
+</style>
+
+<div id="marbleEngravingFormModel" v-cloak>
+    <div class="card">
+        <div class="card-header">
+            <div class="row">
+                <div class="col">
+                    <h5 class="m-0">
+                        Marble Engraving Form
+                    </h5>
+                </div>
+                <div class="col-auto">
+                    <button v-on:click="BackToWorkflow" class="btn btn-secondary"><i class="fa fa-arrow-alt-circle-left"></i> BACK</button>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label>IO Reference</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.IOReference" placeholder="Enter IO Reference here..." disabled />
+                        <small class="text-danger">{{MarbleEngravingFormError.IOReference}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label>Interment Date</label>
+                        <input type="text" id="IntermentDate" class="form-control date pointer" v-model="MarbleEngravingForm.IntermentDate" placeholder="Enter Interment Date here..." disabled />
+                        <small class="text-danger">{{MarbleEngravingFormError.IntermentDate}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label>OR Number</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.ORNumber" placeholder="Enter OR Number here..." />
+                        <small class="text-danger">{{MarbleEngravingFormError.ORNumber}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.Amount" placeholder="Enter Amount here..." />
+                        <small class="text-danger">{{MarbleEngravingFormError.Amount}}</small>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border:none; border-top: 2px dashed #006a40; margin: 2rem 0px;" class="mt-0" />
+
+            <div class="row" v-show="DeceasedList.length > 0" v-for="item in DeceasedList">
+                <div class="col-lg-12 mb-3">
+                    <h5 class="m-0">
+                        Deceased Information
+                    </h5>
+                </div>
+                <div class="col-lg-12">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name Of Deceased</th>
+                                <th>Date Of Birth</th>
+                                <th>Date Of Death</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in IntermentAppointmentDetails">
+                                <td>{{ item.DeceasedFirstName }} {{ item.DeceasedMiddleName }} {{ item.DeceasedLastName }}</td>
+                                <td>{{ moment(item.DateOfBirth).format('LL') }}</td>
+                                <td>{{ moment(item.DateOfDeath).format('LL') }}</td>
+                                <td>{{ item.IntermentBodyType }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <hr style="border:none; border-top: 2px dashed #006a40; margin: 2rem 0px;" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <h5 class="m-0">
+                        Specifications
+                    </h5>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group">
+                        <label>Color</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.Color" placeholder="Enter Color here..." />
+                        <small class="text-danger">{{MarbleEngravingFormError.Color}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group">
+                        <label>Font Color</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.FontColor" placeholder="Enter Font Color here..." />
+                        <small class="text-danger">{{MarbleEngravingFormError.FontColor}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-3">
+                    <div class="form-group">
+                        <label>Lettering</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.Lettering" placeholder="Enter Lettering here..." />
+                        <small class="text-danger">{{MarbleEngravingFormError.Lettering}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label>Size 1 (LxWxH)</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.Size1" placeholder="Enter Size 1 here..." />
+                        <small class="text-danger">{{MarbleEngravingFormError.Size1}}</small>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label>Size 2 (LxWxH)</label>
+                        <input type="text" class="form-control" v-model="MarbleEngravingForm.Size2" placeholder="Enter Size 2 here..." />
+                        <small class="text-danger">{{MarbleEngravingFormError.Size2}}</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label>Do you want to add QR code on the marble?</label><br />
+                        <div class="radio-wrapper-22 d-inline mr-2">
+                            <label class="radio-wrapper" for="yes">
+                                <input type="radio" class="radio-input" id="yes" v-bind:value="true" v-model="MarbleEngravingForm.HasQR" />
+                                <span class="radio-tile">
+                                    <span class="radio-icon">
+                                    </span>
+                                    <span class="radio-label">YES</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="radio-wrapper-22 d-inline mr-2">
+                            <label class="radio-wrapper" for="no">
+                                <input type="radio" class="radio-input" id="no" v-bind:value="false" v-model="MarbleEngravingForm.HasQR" />
+                                <span class="radio-tile">
+                                    <span class="radio-icon">
+                                    </span>
+                                    <span class="radio-label">NO</span>
+                                </span>
+                            </label>
+                        </div>
+                        <br />
+                        <small class="text-danger">{{MarbleEngravingFormError.HasQR}}</small>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <hr style="border:none; border-top: 2px dashed #006a40; margin: 2rem 0px;" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 mb-3">
+                    <h5 class="m-0">
+                        Details To Appear On The Marble Maker
+                    </h5>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label>Character:</label>
+                </div>
+                <div class="col-auto">
+                    <div class="checkbox-wrapper-12">
+                        <div class="cbx">
+                            <input id="Cross" type="radio" v-model="MarbleEngravingForm.Character" value="Cross" />
+                            <label for="Cross"> </label>
+                            <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                            </svg>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                            <defs>
+                                <filter id="goo-12">
+                                    <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                    <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                    <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                </filter>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div class="col pl-0">
+                    <label class="mt-1 pointer" for="Cross">Cross</label>
+                </div>
+                <div class="col-auto">
+                    <div class="checkbox-wrapper-12">
+                        <div class="cbx">
+                            <input id="Bible" type="radio" v-model="MarbleEngravingForm.Character" value="Bible" />
+                            <label for="Bible"> </label>
+                            <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                            </svg>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                            <defs>
+                                <filter id="goo-12">
+                                    <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                    <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                    <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                </filter>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div class="col pl-0">
+                    <label class="mt-1 pointer" for="Bible">Bible</label>
+                </div>
+                <div class="col-auto">
+                    <div class="checkbox-wrapper-12">
+                        <div class="cbx">
+                            <input id="Flower" type="radio" v-model="MarbleEngravingForm.Character" value="Flower" />
+                            <label for="Flower"> </label>
+                            <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                            </svg>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                            <defs>
+                                <filter id="goo-12">
+                                    <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                    <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                    <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                </filter>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div class="col pl-0">
+                    <label class="mt-1 pointer" for="Flower">Flower</label>
+                </div>
+                <div class="col-12">
+                    <small class="text-danger">{{MarbleEngravingFormError.Character}}</small>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <hr style="border:none; border-top: 2px dashed #006a40; margin: 2rem 0px;" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <div class="row">
+                        <div class="col-lg-12 mb-3">
+                            <h5 class="m-0">
+                                Farewell Inscription (1 Line)
+                            </h5>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="IN_LOVING_MEMORY" type="radio" v-model="MarbleEngravingForm.FarewellInscription" value="IN_LOVING_MEMORY" />
+                                    <label for="IN_LOVING_MEMORY"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="IN_LOVING_MEMORY">In Loving Memory</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="REST_IN_PEACE" type="radio" v-model="MarbleEngravingForm.FarewellInscription" value="REST_IN_PEACE" />
+                                    <label for="REST_IN_PEACE"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="REST_IN_PEACE">Rest In Peace</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="FOREVER_IN_OUR_HEARTS" type="radio" v-model="MarbleEngravingForm.FarewellInscription" value="FOREVER_IN_OUR_HEARTS" />
+                                    <label for="FOREVER_IN_OUR_HEARTS"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="FOREVER_IN_OUR_HEARTS">Forever In Our Hearts</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="WITH_LOVE_AND_PRAYERS" type="radio" v-model="MarbleEngravingForm.FarewellInscription" value="WITH_LOVE_AND_PRAYERS" />
+                                    <label for="WITH_LOVE_AND_PRAYERS"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="WITH_LOVE_AND_PRAYERS">With Love And Prayers</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="CUSTOM" type="radio" v-model="MarbleEngravingForm.FarewellInscription" value="CUSTOM_INSCRIPTION" />
+                                    <label for="CUSTOM"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="CUSTOM">Custom:</label> <input type="text" class="form-control" v-model="MarbleEngravingForm.CustomFarewellInscription" placeholder="Enter Custom Farewell Inscription" :disabled="MarbleEngravingForm.FarewellInscription != 'CUSTOM_INSCRIPTION'" />
+                            <small class="text-danger" v-show="MarbleEngravingForm.FarewellInscription == 'CUSTOM_INSCRIPTION'">{{MarbleEngravingFormError.CustomFarewellInscription}}</small>
+                        </div>
+                    </div>
+                    <small class="text-danger">{{MarbleEngravingFormError.FarewellInscription}}</small>
+                </div>
+                <div class="col-lg-6 mb-3">
+                    <div class="row">
+                        <div class="col-lg-12 mb-3">
+                            <h5 class="m-0">
+                                Special Remarks/Epitaph (1 Line)
+                            </h5>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="SpecialRemarks1" type="radio" v-model="MarbleEngravingForm.SpecialRemarks" value="Your memories will remain in our hearts" />
+                                    <label for="SpecialRemarks1"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="SpecialRemarks1">Your memories will remain in our hearts</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="SpecialRemarks2" type="radio" v-model="MarbleEngravingForm.SpecialRemarks" value="Your light will shine forever" />
+                                    <label for="SpecialRemarks2"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="SpecialRemarks2">Your light will shine forever</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="SpecialRemarks3" type="radio" v-model="MarbleEngravingForm.SpecialRemarks" value="Ours for awhile; God's forever" />
+                                    <label for="SpecialRemarks3"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="SpecialRemarks3">Ours for awhile; God's forever</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="SpecialRemarks4" type="radio" v-model="MarbleEngravingForm.SpecialRemarks" value="The Lord have you in His divine keeping" />
+                                    <label for="SpecialRemarks4"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="SpecialRemarks4">The Lord have you in His divine keeping</label>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-auto pointer">
+                            <div class="checkbox-wrapper-12">
+                                <div class="cbx">
+                                    <input id="CUSTOM_REMARKS" type="radio" v-model="MarbleEngravingForm.SpecialRemarks" value="CUSTOM_REMARKS" />
+                                    <label for="CUSTOM_REMARKS"> </label>
+                                    <svg width="15" height="14" viewbox="0 0 15 14" fill="none">
+                                        <path d="M2 8.36364L6.23077 12L13 2"> </path>
+                                    </svg>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+                                    <defs>
+                                        <filter id="goo-12">
+                                            <fegaussianblur in="SourceGraphic" stddeviation="4" result="blur"> </fegaussianblur>
+                                            <fecolormatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -7" result="goo-12"> </fecolormatrix>
+                                            <feblend in="SourceGraphic" in2="goo-12"> </feblend>
+                                        </filter>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="col pl-0">
+                            <label class="mt-1 pointer" for="CUSTOM_REMARKS">Custom:</label>
+                            <input type="text" class="form-control" v-model="MarbleEngravingForm.CustomSpecialRemarks" placeholder="Enter Special Remarks" :disabled="MarbleEngravingForm.SpecialRemarks != 'CUSTOM_REMARKS'" />
+                            <small class="text-danger" v-show="MarbleEngravingForm.SpecialRemarks == 'CUSTOM_REMARKS'">{{MarbleEngravingFormError.CustomSpecialRemarks}}</small>
+                        </div>
+                    </div>
+                    <small class="text-danger">{{MarbleEngravingFormError.SpecialRemarks}}</small>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12" align="center">
+                    <label>Signature:</label><br>
+                    <canvas id="signatureCanvas" class="signature-pad" width="450" height="200"></canvas><br>
+                    <small class="text-danger">{{MarbleEngravingFormError.Signature}}</small><br>
+                    <button class="btn btn-secondary" v-on:click="ClearSignature">Clear Signature</button>
+                </div>
+            </div>
+            <hr />
+            @*<div class="row mt-3">
+                <div class="col-lg-12" align="center">
+                    <button class="btn btn-success" v-on:click="Save"><i class="fa-solid fa-save"></i> SAVE</button>
+                    <button class="btn btn-info" v-on:click="GenerateMarbleEngravingForm"><i class="fa-solid fa-print"></i> GENERATE</button>
+                    <button class="btn btn-warning" v-on:click="Save"><i class="fa-solid fa-upload"></i> UPLOAD</button>
+                    <button class="btn btn-primary" v-on:click="DownloadMarbleEngravingForms"><i class="fa-solid fa-download"></i> DOWNLOAD</button>
+                    <button class="btn btn-primary" v-on:click="DownloadGeneratedMarbleEngravingForms"><i class="fa-solid fa-download"></i> DOWNLOAD AUTO-GENERATED</button>
+                    <button class="btn btn-secondary" v-on:click="ViewMarbleEngravingForms" data-toggle="modal" data-target="#pdfModal">
+                        <i class="fa-solid fa-eye"></i> VIEW FORM
+                    </button>
+                    <button class="btn btn-secondary" v-on:click="ViewGeneratedMarbleEngravingForms" data-toggle="modal" data-target="#pdfModal">
+                        <i class="fa-solid fa-eye"></i> VIEW AUTO-GENERATED FORM
+                    </button>
+                </div>
+            </div>*@
+            <div class="row">
+                <div class="col-lg-12" align="right">
+                    <button class="btn btn-success" v-on:click="Save" v-show="!HasSavedForms">
+                        <i class="fa fa-save"></i> SAVE
+                    </button>
+                    <button class="btn btn-success" v-on:click="Save" v-show="HasSavedForms">
+                        <i class="fa fa-save"></i> SAVE & GENERATE
+                    </button>
+
+                    <button class="btn btn-secondary" v-on:click="DownloadMarbleEngravingForms">
+                        <i class="fa-solid fa-download"></i> DOWNLOAD DEFAULT PDF
+                    </button>
+
+                    <a class="btn btn-primary" target="_blank" v-show="IsFileExists" :href="'/HeadOffice/Administration/PDFViewer?filePath=' + FileLink">
+                        <i class="fa fa-magnifying-glass"></i> View Generated PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Modal -->
+    <!-- Modal -->
+    <div class="modal fade" id="pdfModal" tabindex="-1" role="dialog" aria-labelledby="pdfModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="pdfModalLabel">PDF Viewer</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- PDF Viewer Container -->
+                    <div id="pdfViewerContainer">
+                        <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center" align="center">
+                    <!-- Zoom Controls -->
+                    <button type="button" class="btn btn-secondary" v-on:click="ZoomIn"><i class="fa fa-magnifying-glass-plus"></i> Zoom In</button>
+                    <span>&nbsp;</span>
+                    <button type="button" class="btn btn-secondary" v-on:click="ZoomOut"><i class="fa fa-magnifying-glass-minus"></i> Zoom Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@2.3.2/dist/signature_pad.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+    @Scripts.Render("~/Areas/assets/sweetalert2/sweetalert2.all.min.js")
+
+    <script>
+        var appointmentId = "@appointmentId";
+        var projectCode = "@projectCode";
+        var paNo = "@PurchaseAgreementNumber";
+
+        if (appointmentId == "" || projectCode == "" || paNo == "") {
+            window.location.href = "/HeadOffice/Interment/Index";
+        }
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#intermentMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Pre Interment");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+        <script src="~/ViewModels/HeadOffice/PreIntermentMarbleEngravingFormViewModel.js"></script>
+        }
+        else
+        {
+        <script src="~/ViewModels/HeadOffice/PreIntermentMarbleEngravingFormViewModel.js"></script>
+
+        }
+    }
+}

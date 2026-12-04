@@ -1,0 +1,37 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "CasketMeasurementForm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #signature-pad {
+        border: 1px solid #ccc;
+        width: 300px;
+        height: 150px;
+    }
+</style>
+
+<div class="row">
+    <div class="col-lg-12">
+
+        <div id="signature-pad"></div>
+        <button type="button" id="clear-signature">Clear</button><br />
+    </div>
+</div>
+
+
+@section Scripts{
+    <script>
+        $(function () {
+            var $sigdiv = $("#signature-pad").jSignature();
+            $("#btnSave").on("click", function () {
+                var data = $sigdiv.jSignature("getData", "image");
+                $("#<%= HiddenSignature.ClientID %>").val(data[1]);
+            });
+
+            $("#clear-signature").on("click", function () {
+                $sigdiv.jSignature("reset");
+            });
+        });
+    </script>
+}

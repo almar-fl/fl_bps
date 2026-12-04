@@ -1,0 +1,102 @@
+﻿@using ForestLake.CoreLib.Helpers
+
+@{
+    ViewBag.Title = "DragonpayCheckExpiredTransactions";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+<div id="dragonpayModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Check Dragonpay Successful Transactions
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div v-cloak v-show="ResultMessage.Message != ''" class="alert alert-dismissible notify dragonpay-success-container" v-bind:class="{ 'alert-success' : ResultMessage.IsSuccessful, 'alert-danger' : !ResultMessage.IsSuccessful }" id="notify">
+                <a class="close pointer" v-on:click="DataDismiss" aria-label="close">&times;</a>
+                <strong>{{ ResultMessage.Message }}</strong>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-lg-6">
+                    <label>Date From</label>
+                    <input type="text" class="form-control date" id="dateFrom" maxlength="10" placeholder="mm/dd/yyyy" />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.DateFrom }}</span>
+                </div>
+                <div class="col-lg-6">
+                    <label>Date To</label>
+                    <input type="text" class="form-control date" id="dateTo" maxlength="10" placeholder="mm/dd/yyyy" />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.DateTo }}</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary float-right" v-on:click="CheckSuccessDragonpayTransaction"><i class="fas fa-edit"></i> Check Successful Dragonpay Transactions</button>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Check Dragonpay Lot Booking Transactions
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <div v-cloak v-show="ResultMessage.Message != ''" class="alert alert-dismissible notify dragonpay-success-container" v-bind:class="{ 'alert-success' : ResultMessage.IsSuccessful, 'alert-danger' : !ResultMessage.IsSuccessful }" id="notify2">
+                <a class="close pointer" v-on:click="DataDismiss" aria-label="close">&times;</a>
+                <strong>{{ ResultMessage.Message2 }}</strong>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-lg-6">
+                    <label>Date From</label>
+                    <input type="text" class="form-control date" id="dateFrom2" maxlength="10" placeholder="mm/dd/yyyy" />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.DateFrom2 }}</span>
+                </div>
+                <div class="col-lg-6">
+                    <label>Date To</label>
+                    <input type="text" class="form-control date" id="dateTo2" maxlength="10" placeholder="mm/dd/yyyy" />
+                    <span class="text-danger" v-cloak>{{ ErrorModel.DateTo2 }}</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary float-right" v-on:click="CheckDragonpayLotBookingTransaction"><i class="fas fa-edit"></i> Check Dragonpay Lot Booking Transactions</button>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                Check Dragonpay Expired Transactions
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+            <button class="btn btn-primary" v-on:click="CheckExpiredDragonpayTransaction"><i class="fas fa-edit"></i> Run Update on Expired Dragonpay Transactions</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#adminTools").addClass("active");
+            $("#checkExpiredTransactionsMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Admin Tools");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/DragonpayCheckExpiredTransactionsViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/DragonpayCheckExpiredTransactionsViewModel.js"></script>
+
+        }
+    }
+}

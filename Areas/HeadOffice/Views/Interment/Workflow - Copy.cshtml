@@ -1,0 +1,73 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Workflow";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+
+    var appointmentId = ViewBag.AppointmentId;
+    var projectCode = ViewBag.ProjectCode;
+}
+
+@Styles.Render("~/Areas/assets/css/customerfeedback.css")
+@Styles.Render("~/Areas/assets/sweetalert2/sweetalert2.min.css")
+
+<style>
+    .dashed-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%; /* Full width to center the content */
+    }
+
+    .line {
+        flex: 1;
+        height: 1px;
+        border-top: 1px dashed #000; /* Dashed line */
+    }
+
+    .title {
+        padding: 0 10px; /* Space around the title */
+        background: white; /* Match the background color */
+        white-space: nowrap; /* Prevent line breaks in the title */
+    }
+</style>
+
+<div id="intermentWorkflowModel">
+    @Html.Partial("IntermentWorkflow/_VaultPreparations")
+    @Html.Partial("IntermentWorkflow/_MarbleEngravingForm")
+    @Html.Partial("IntermentWorkflow/_CustomerFeedback")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/Areas/assets/sweetalert2/sweetalert2.all.min.js")
+    @Scripts.Render("~/Areas/assets/cryptojs/crypto-js.min.js")
+
+
+
+    <script>
+        var appointmentId = "@appointmentId";
+        var projectCode = "@projectCode";
+
+        if(appointmentId == ""){
+            window.location.href = "/HeadOffice/Interment/Index";
+        }
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#intermentMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Interment");
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/HeadOfficeIntermentWorkflowViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/HeadOfficeIntermentWorkflowViewModel.js"></script>
+
+        }
+    }
+}

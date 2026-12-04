@@ -1,0 +1,1470 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    /**/
+
+    ViewBag.Title = "Book Lot";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var lotIdKey = ViewBag.LotIdKey;
+    var projectCode = ViewBag.ProjectCode;
+    //var browser = ViewBag.Browser;
+    //var ipAddress = ViewBag.Ip;
+    var EmailAddress = ViewBag.EmailAddress;
+}
+<style>
+    .agent-modal-content {
+        /*width: 400px;
+        height: 200px;*/
+    }
+
+    .nav-pills .nav-link, .nav-pills .show > .nav-link {
+        background-color: #858796 !important;
+        border-radius: 0.35rem !important;
+        color: #fff !important;
+        padding: 16px !important;
+        width: 100% !important;
+        margin: 2px !important;
+        border-bottom: 5px solid #5a5c69 !important;
+    }
+
+        .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+            background-color: #006a40 !important;
+            border-radius: 0.35rem !important;
+            color: #fff !important;
+            padding: 16px !important;
+            width: 100% !important;
+            margin: 2px !important;
+            border-bottom: 5px solid #408740 !important;
+        }
+
+    p {
+        font-size: 20px;
+    }
+
+    .dashboard img {
+        width: auto;
+        height: auto;
+        margin: 0;
+    }
+
+    .card .details {
+        padding: 20px !important;
+    }
+
+    .image-preview {
+        width: 700px;
+        height: 405px;
+        border: 3px solid #c8b12f;
+        border-radius: 10px;
+    }
+
+    #my_camera {
+        width: 700px;
+        height: 405px;
+    }
+
+    #signature-pad {
+        border: 1px solid #ccc;
+        width: 100%;
+        height: 200px;
+    }
+
+    canvas {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+    }
+</style>
+@Styles.Render("~/Content/client-checkout.css")
+<div id="bookLotModel" class="container-top-margin" v-cloak style="text-align:left !important;">
+    @Html.Partial("_PurchaseAgreement")
+    @Html.Partial("_AsiaPay")
+    @Html.Partial("_PaypalPartial")
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-12">
+                    <label class="title-header">PURCHASE A LOT</label>
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-lg-12">
+                    <nav>
+                        <div class="appointment-nav nav nav-pills nav-justified mb-2 m-0 p-0 b-0" id="nav-tab" role="tablist">
+                            <div class="nav-item nav-link active nav-active pl-0 pr-0" id="header1" role="tab" aria-controls="nav-1" aria-selected="true">
+                                <h6 class=" font-weight-bold hover-none text-left ml-2 mr-3">STEP 1 <i class="fa fa-arrow-circle-right"></i></h6>
+                                <h6 class="text-left description-font ml-2 mr-3">Agent ID and Payment Terms</h6>
+                            </div>
+                            <div class="nav-item nav-inactive pl-0 pr-0" id="header2" role="tab" aria-controls="nav-2" aria-selected="false">
+                                <h6 class=" font-weight-bold hover-none text-left ml-2 mr-3">STEP 2 <i class="fa fa-arrow-circle-right"></i></h6>
+                                <h6 class="text-left description-font ml-2 mr-3">Transaction Summary and Payment gateway selection</h6>
+                            </div>
+                        </div>
+                    </nav>
+                    <hr />
+                    <div class="tab-content" id="nav-tabContent">
+                        <div class="tab-pane fade show active" id="step1" role="tabpanel" aria-labelledby="nav-1-tab">
+                            <!-- Input Agent ID -->
+                            <div class="card mb-3">
+                                <div class="card-header">
+                                    <label class="subtitle-header"><i class="fa fa-info-circle"></i> Enter your Agent ID</label>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-sm-6 mb-3">
+                                            <div class="form-check hasAgent">
+                                                <input type="checkbox" class="form-check-input" id="hasAgent" v-on:click="NoAgent" v-model="HasAgent">
+                                                <label class="form-check-label font-weight-bold hasAgentLabel pointer text-custom-success" v-on:click="NoAgent" for="hasAgent">Please tick this checkbox if you have an agent.</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 mb-3">
+                                            <label class="pull-left font-weight-bold m-0 mb-2">
+                                                Agent ID
+                                            </label>
+                                            @*<button class="btn btn-primary" v-on:click="testAgent">TEST</button>*@
+                                            <input type="hidden" v-model="CustomerInfo.DefaultAgentCode" />
+                                            <div class="input-group">
+                                                <input type="text" id="validateAgentInput" class="form-control" :disabled="!HasAgent" data-toggle="tooltip" title="Agent Id" id="agentCode" maxlength="8" placeholder="Please enter your Agent ID here..." v-model="CustomerInfo.AgentCode" />
+                                                <div class="input-group-append">
+                                                    <button id="validateAgentButton" class="btn btn-custom-success p-1" :disabled="!HasAgent" type="button" v-on:click="ValidateAgent"><small><i class="fa fa-user-tag"></i> Validate</small></button>
+                                                </div>
+                                            </div>
+                                            <span class="" v-show="HasDefaultAgent == false">
+                                                <span class="font-weight-bold" v-show="ErrorModel.AgentCodeMessage != ''" v-bind:class="{'text-custom-success' : ErrorModel.IsAgentValid == true, 'text-danger' : ErrorModel.IsAgentValid == false }"><i v-bind:class="{'fa fa-circle-check' : ErrorModel.IsAgentValid == true, 'fa fa-times-circle' : ErrorModel.IsAgentValid == false }"></i> {{ ErrorModel.AgentCodeMessage }}</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Upload Valid ID -->
+                            <div class="card mb-3" v-show="!HasExisitingCustomerId || IsLaunchAccount">
+                                <div class="card-header">
+                                    <label class="subtitle-header"><i class="fa fa-id-card"></i> Upload your valid ID here.</label>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-check hasAgent">
+                                                <input type="checkbox" class="form-check-input" id="UseWebcam" v-on:click="CheckWebcam" v-model="UseWebcam">
+                                                <label class="form-check-label font-weight-bold hasAgentLabel pointer text-custom-success" for="UseWebcam">Please tick this checkbox if you want to use your webcam to capture your government issued ID.</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body pt-0" v-show="UseWebcam">
+                                    <div class="row">
+                                        <div class="col-lg-12" align="center">
+                                            <form>
+                                                <div id="my_camera" class="mb-1"></div>
+                                                <span class="text-danger font-weight-bold">{{ ErrorModel.IdMessage }}</span>
+                                                <div id="pre_take_buttons" class="mt-3">
+                                                    <button type="button" class="btn btn-custom-primary w-auto mb-3" v-on:click="preview_snapshot"><i class="fa fa-camera"></i> Take a Snapshot</button>
+                                                    <button type="button" class="btn btn-custom-secondary w-auto mb-3" data-toggle="modal" data-target="#previewCapturedImageModal"><i class="fa fa-eye"></i> Preview</button>
+                                                </div>
+                                                <div id="post_take_buttons" class="mt-3" style="display:none">
+                                                    <button type="button" class="btn btn-custom-warning w-auto mb-3" v-on:click="cancel_preview"><i class="fa fa-edit"></i> Take Another</button>
+                                                    <button type="button" class="btn btn-custom-success w-auto mb-3" v-on:click="save_photo"><i class="fa fa-save"></i> Save Photo</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <!-- Capture Id Preview -->
+                                    <div class="modal fade p-0 pl-5 pr-5 pt-2" id="previewCapturedImageModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLabel">Preview of Captured Image</h5>
+                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body p-0 pt-3 pb-3">
+                                                    <div class="col-lg-12" align="center">
+                                                        <div id="results">
+                                                            <h4 class="font-weight-bold"><i class="fa fa-circle-info"></i> Your captured ID will appear here.</h4>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body pt-0" v-show="!UseWebcam">
+                                    <div class="row">
+                                        <div class="col-md-6 mt-2 mb-2">
+                                            <label class="font-weight-bold">Government Issued ID</label>
+                                            <div class="input-group">
+                                                <div class="custom-file">
+                                                    <input type="file" class="custom-file-input" ref="customerIdFile" id="customerId" accept="image/*" v-on:change="UploadImage">
+                                                    <label class="custom-file-label" for="discountId">{{ FileAttachmentLabel }}</label>
+                                                </div>
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-danger" id="remove-discountImg" type="button" v-show="HasImage" v-on:click="RemoveImage">Remove</button>
+                                                </div>
+                                            </div>
+                                            <small class="font-weight-bold text-info">Image file must not exceed to 5 MB.</small>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <span class="text-danger">{{ ErrorModel.IdMessage }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mt-2 mb-2">
+                                            <h6 class=" font-weight-bold">Attached ID Preview</h6>
+                                            <center>
+                                                <img v-bind:src="ImagePreview" style="width: 250px !important; height: 200px !important;" />
+                                            </center>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Choose Payment Terms -->
+                            <div class="card mb-3">
+                                <div class="card-header">
+                                    <label class="subtitle-header"><i class="fa fa-info-circle"></i> Choose a payment term for your lot/s</label>
+                                </div>
+                                <div class="card-body">
+
+
+                                    <!-- Lot Details s-->
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover">
+                                                    <thead class="bg-custom-warning">
+                                                        <tr class="font-weight-bold no-break">
+                                                            <td>Lot Description</td>
+                                                            <td>Lot Price</td>
+                                                            <td>Payment Terms</td>
+                                                            <td class="text-center">Action</td>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="cart-data" v-for="item in CartListCheckOut">
+                                                            <td>
+                                                                <input type="hidden" value="true" class="hiddenvalidator" />
+                                                                <input type="hidden" v-model="item.ComposedId" class="hiddenlotidkey" />
+                                                                <input type="hidden" v-model="item.NumberOfLots" class="hiddenNumberOfLots" />
+                                                                <input type="hidden" v-model="item.MCFData.Value" class="hiddenValue" />
+                                                                <input type="hidden" v-model="item.MCFData.IsAmount" class="hiddenIsAmount" />
+                                                                <input type="hidden" v-model="item.MCFData.IsPercent" class="hiddenIsPercent" />
+                                                                <input type="text" class="form-control cart-lotdescription" v-model="item.LotDescription" disabled />
+                                                            </td>
+                                                            <td>
+                                                                <div class="input-group">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text font-weight-bold text-success">₱</span>
+                                                                    </div>
+                                                                    <input type="text" class="form-control text-right cart-price" v-model="item.NetTotalPrice" disabled />
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <select class="form-control cart-paymentplan mb-1 pointer" required v-on:change="ValidatePaymentTerms">
+                                                                    <optgroup label="With or Without Agent" class="text-primary" v-show="ProjectCode != ''">
+                                                                        <option v-for="option in PaymentTerms" v-if="option.IsNoAgent" v-bind:value="option.Value" v-on:change="ValidatePaymentTerms" class="text-secondary">
+                                                                            {{ option.Text }}
+                                                                        </option>
+                                                                    </optgroup>
+                                                                    <optgroup label="With Agent Only" class="text-primary" v-show="ProjectCode != ''">
+                                                                        <option v-for="option in PaymentTerms" v-if="!option.IsNoAgent" v-bind:value="option.Value" class="text-secondary">
+                                                                            {{ option.Text }}
+                                                                        </option>
+                                                                    </optgroup>
+                                                                    <optgroup label="Exclusive Terms" v-if="item.ExclusiveTerms.length > 0">
+                                                                        <option v-for="option in item.ExclusiveTerms" v-bind:value="option.Value" class="text-secondary">
+                                                                            {{ option.Text }}
+                                                                        </option>
+                                                                    </optgroup>
+                                                                </select>
+                                                                <small class="text-secondary payment-term-validation mt-2"></small><br />
+                                                                <small class="text-danger cart-agent-validation mt-2"></small>
+                                                            </td>
+                                                            <td class="no-break">
+                                                                <button type="button" class="btn btn-custom-success w-auto no-break cart-show-terms">
+                                                                    <i class="fa fa-calendar-alt"></i> View Payment Schedule
+                                                                </button>
+                                                                <button type="button" v-on:click="RemoveCart(item.CartDetailsId)" class="btn btn-custom-danger w-auto no-break">
+                                                                    <i class="fa fa-trash-alt"></i> Remove
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                        @*<tr>
+                                        <td>
+                                            <input type="text" class="form-control" v-model="LotInfo.LotDescription" disabled />
+                                        </td>
+                                        <td>
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text font-weight-bold text-success" id="advance-payment">₱</span>
+                                                </div>
+                                                <input type="text" class="form-control text-right" v-model="LotInfo.OriginalLotPrice" disabled />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <select class="form-control" v-on:change="GenerateBillingDetails" v-model="CustomerInfo.PaymentTermIdKey" required>
+                                                <optgroup label="With or Without Agent" class="text-primary">
+                                                    <option v-for="option in PaymentTerms" v-if="option.IsNoAgent" v-bind:value="option.Value" class="text-secondary">
+                                                        {{ option.Text }}
+                                                    </option>
+                                                </optgroup>
+                                                <optgroup label="With Agent Only" class="text-primary">
+                                                    <option v-for="option in PaymentTerms" v-if="!option.IsNoAgent" v-bind:value="option.Value" class="text-secondary">
+                                                        {{ option.Text }}
+                                                    </option>
+                                                </optgroup>
+                                            </select>
+                                            <span class="text-red">{{ ErrorModel.PaymentTermsErrorMessage }}</span>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-success no-break" data-toggle="modal" data-target="#paymentSchedule">
+                                                <i class="fa fa-calendar-alt"></i> View Payment Schedule
+                                            </button>
+                                        </td>
+                                    </tr>*@
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Payment Schedule Modal -->
+                                    <div class="modal fade p-0" id="paymentSchedule" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLabel"><i class="fa fa-calendar-alt"></i> Payment Schedule</h5>
+                                                    <button type="button" class="close text-danger" data-dismiss="modal" aria-label="Close">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body pl-5 pr-5">
+                                                    <div class="row" v-if="BillingDetails.length > 0">
+                                                        <div class="col-sm-12 p-0">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-bordered table-hover">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>Due Date</th>
+                                                                            <th>Particulars</th>
+                                                                            <th>Amount Due</th>
+                                                                            <th>Interest</th>
+                                                                            <th>Principal</th>
+                                                                            <th>MCF</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr v-for="item in BillingDetails">
+                                                                            <td class="text-center">{{ item.DueDate }}</td>
+                                                                            <td class="text-center">{{ item.TransDescription }}</td>
+                                                                            <td class="text-right">{{ item.Ammortization | formatNumber }}</td>
+                                                                            <td class="text-right">{{ item.Interest | formatNumber }}</td>
+                                                                            <td class="text-right">{{ item.Principal | formatNumber }}</td>
+                                                                            <td class="text-right">{{ item.MCFString | formatNumber }}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row" v-if="BillingDetails.length == 0">
+                                                        <div class="col-sm-12">
+                                                            <h5 class="text-warning font-weight-bold">
+                                                                <i class="fa fa-exclamation-triangle"></i> Please choose a payment term first
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-2 mb-2">
+                                <div class="col-lg-12">
+                                    <div class="form-check">
+                                        <center>
+                                            <input class="form-check-input pointer" data-toggle="modal" data-target="#policyModal" id="AgreeTerms" name="agreeterms" type="checkbox" v-model="HasAgreedToThePolicy" v-on:click="CheckIfLawnOrEstate()" />
+                                            <label class="form-check-label font-weight-bold mt-checkbox pointer" for="AgreeTerms" v-on:click="CheckIfLawnOrEstate()">I accept and agree</label>
+                                        </center>
+                                    </div>
+                                </div>
+                            </div>
+                            <center>
+                                <span class="text-danger" v-show="!HasAgreedToThePolicy">{{ ErrorModel.IAcceptAndAgreeMessage }}</span>
+                            </center>
+
+                            <!-- Policy Modal -->
+                            <div class="modal fade mt-0 p-0" id="policyModal" tabindex="-1" role="dialog" aria-labelledby="policyModalitle" aria-hidden="true" data-keyboard="false" data-backdrop="static">
+                                <div class="modal-dialog modal-xl" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Accept and Agree to our Policy</h5>
+                                        </div>
+                                        <div class="modal-body p-0 p-4">
+                                            <label class="text-custom-warning m-0 mb-2"><i class="fa fa-exclamation-triangle"></i> Interment services and/or scheduling of interment services for any lot purchased through the My Forest Lake Customer Portal will only be allowed 30 days after the purchase date.</label>
+                                            <div class="card">
+                                                <div>
+                                                    <div class="card-header">
+                                                        <h6 class="m-0 font-weight-bold text-custom-success"><i class="far fa-file"></i> PURCHASE AGREEMENT OF INTERMENT RIGHTS</h6>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <p class="text-gray-700">
+                                                            1. Time is of the essence of this Agreement. Thus, if PURCHASER fails to pay his amortization of the Total Contract Price for three (3)
+                                                            consecutive months, this Agreement shall be deemed cancelled and terminated with PURCHASER fully aware that VENDOR’s notice
+                                                            of cancellation or termination shall no longer be necessary. In such an event, all payments made by PURCHASER shall be deemed
+                                                            forfeited in favor of VENDOR, the same being considered as liquidated damages. Any receipt of payments by VENDOR after the
+                                                            automatic cancellation/termination of this Agreement shall be considered refundable deposits. Receipt of payments by VENDOR, after
+                                                            such cancellation/termination, shall not constitute as a rescission of such cancellation/termination of this Agreement.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            2. No instalment payment made by PURCHASER shall be forfeited in favor of VENDOR when PURCHASER, after due notice to
+                                                            VENDOR in writing and clearance from the Housing and Land Regulatory Board, desists from further payment due to the failure of
+                                                            VENDOR to develop the Park according to the approved plans and within the time limit for complying with the same. PURCHASER
+                                                            may, at his option, ask for reimbursement of the total amount paid including amortization interest but excluding delinquency interest,
+                                                            with the interest on such reimbursement computed at the legal rate.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            3. PURCHASER hereby agrees that the interment space can be used only upon full payment of the Total Contract Price provided that the
+                                                            said interment space shall be used exclusively for interment of human remains.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            4. VENDOR shall issue to PURCHASER a Certificate of Interment Rights (substantially in the form hereto attached as Annex ___) over
+                                                            the aforesaid interment space upon his full payment of the Total Contract Price.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            5. Subject to the written approval of VENDOR, PURCHASER may sell, transfer, or assign the purchased interment rights in favor of any
+                                                            person anytime subject to this Agreement and the Rules and Regulations of VENDOR (the “Rules”). In any of such events, additional
+                                                            fees or expenses that may be incurred because of said sale, transfer or assignment shall be for the account of PURCHASER.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            6. PARTIES agree that the Park is operated as a memorial park cemetery provided with systematic supervision and maintenance and as
+                                                            such a Memorial Care Fund has been established in conformity with prudent cemetery management. The MCF Contribution of
+                                                            PURCHASER, together with all MCF Contributions of other purchasers of interment rights in the Park, shall be set aside and shall
+                                                            constitute the Maintenance Care Fund (collectively, the “MCF Fund”). PARTIES agree that the MCF Fund shall be used by VENDOR,
+                                                            in the manner it may deem fit and proper, exclusively for the upkeep and maintenance of the Park (“Maintenance Care”). “Maintenance
+                                                            Care” shall mean all general work necessary to keep the Park in a presentable condition and achieve park-like atmosphere, which shall
+                                                            only include maintenance of landscaping, taking care of the trees and shrubs planted in open spaces of the Park; and maintenance of all
+                                                            Park infrastructure, including roads, curbs, gutters, drainage, entrance ways and the like. For purposes of the proper Maintenance Care
+                                                            of the Park, VENDOR may engage and/or enter into agreements with pertinent service providers such as janitorial agencies, landscaping
+                                                            companies, and construction companies, including its affiliates and subsidiaries. PARTIES further agree that the obligation of VENDOR
+                                                            for the upkeep and maintenance of the Park is only up to the MCF Contribution and/or MCF Fund amount including any appreciation
+                                                            thereof.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            7. VENDOR is hereby authorized by PURCHASER to manage and invest the MCF Fund in any manner it may deem fit and proper in
+                                                            order to achieve the continuity, value and capital appreciation of the MCF Fund, including, but not limited to, the appointment of a
+                                                            corporation wholly owned by the VENDOR to manage and administer the MCF Fund.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            8. The interment space identified herein shall be maintained by PURCHASER upon interment of the remains of any person therein.
+                                                            Interment spaces shall be identified only by flat markers made of either marble, bronze or stone conforming with the Rules. With
+                                                            VENDOR’s written approval and PURCHASER'S payment of applicable construction bond and fees, PURCHASER may erect on said
+                                                            space a memorial structure in the form of monument, statue, niche, or mausoleum subject to the Rules. For the avoidance of doubt,
+                                                            PURCHASER agrees to abide by the design guidelines promulgated by VENDOR on construction of memorial structure
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            9. The payments made as a result of this Agreement do not cover or include the expenses and costs relative to or connected with (a) the
+                                                            casket or burial services; (b) opening, closing or recording of burial space/lot; (c) vault and casket services; (d) temporary or permanent
+                                                            markers, memorial structure, etc; and (e) the taxes, fees, licenses, etc. due to the government on any of the foregoing services.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            10. In the same manner, real estate tax or special assessment, if any, applicable to the above-described interment space and so imposed by
+                                                            the city/municipal government shall be for the sole account of PURCHASER. PURCHASER agrees to pay VENDOR an amount equal
+                                                            to the amount of real estate tax or special government assessment allocable to the aforesaid interment space. If PURCHASER fails to
+                                                            pay said real estate tax or special assessment, VENDOR may make such payments with the right to demand reimbursement from the
+                                                            former with interest at the prevailing legal rate. Failure of PURCHASER to reimburse VENDOR, despite written demand, shall
+                                                            constitute an event of default which shall entitle VENDOR to repossess the interment space and forfeit all payments made by the
+                                                            PURCHASER.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            11. Failure on the part of VENDOR to exercise any of its rights and obligations herein provided shall not constitute as a waiver of the same
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            12. Capitalized terms used and not otherwise defined herein shall have the meaning given thereto in the Rules. The terms and conditions
+                                                            hereof shall extend to and be binding upon the heirs, executors, administrators, successors and assigns of the respective parties hereto.
+                                                            As used herein, the singular includes the plural, and the masculine includes the feminine. The obligation and liabilities of
+                                                            PURCHASER/S hereunder are joint and several.
+                                                        </p>
+                                                        <p class="text-gray-700">
+                                                            13. PURCHASER agrees to notify VENDOR promptly in writing of change in PURCHASER’s mailing/ billing address. It is hereby
+                                                            agreed that the mere sending of VENDOR’s letters, notices, reminders, statements, communications, demands, summons, notices or
+                                                            order of courts, or papers of whatever kind or nature to PURCHASER at the address indicated on this Agreement or any address
+                                                            subsequently submitted in writing by PURCHASER to VENDOR either by personal service, by registered mail, by private courier or
+                                                            messenger, shall constitute proper, valid and effective service/notice for all legal intents and purposes. The fact that PURCHASER did
+                                                            not actually receive such letter, notice, orders, summons, or communications or the same has been returned unclaimed or that no person
+                                                            is found at said address or the address is fictitious or cannot be located, or PURCHASER moved to another address without notifying
+                                                            the VENDOR, shall not excuse or relieve PURCHASER from the effect of such letter, notice, order, summons, or communications.
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card mb-3">
+                                                <div v-if="LotInfo.IsLawnLot">
+                                                    <div class="card-header">
+                                                        <h6 class="m-0 font-weight-bold text-custom-success"><i class="far fa-map"></i> LAWN LOT GUIDELINES</h6>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <p class="text-gray-700">1. Each lawn lot has a double full interment capacity. Each lot can be used in any of the following ways:</p>
+                                                        <p class="text-gray-700 ml-4">a. Two (2) full interments and a maximum four (4) sets of remains;</p>
+                                                        <p class="text-gray-700 ml-4">b. One (1) full interment and a maximum of five (5) sets of remains; or</p>
+                                                        <p class="text-gray-700 ml-4">c. Maximum of six (6) sets of remains.</p>
+                                                        <p class="text-gray-700 ml-4 font-italic">Remains can be bones or ashes placed inside an urn or appropriate memorial receptacle.</p>
+                                                        <p class="text-gray-700">2. Only underground interment is allowed with only one (1) flat marble marker with outside dimension of 15"x24" and 3" thick in size per lot installed flush on the ground or at least one (1) inch below the grass level. Lawn lot dimensions are 1m width x 2.5m length.</p>
+                                                        <p class="text-gray-700">3. Metal lettering or any protruding materials is strictly prohibited from the surface of the marble marker shall be allowed to protect the marker and lawn mower from being damaged when trimming the green.</p>
+                                                        <p class="text-gray-700">4. Lawn lots can be used for new interments or for transfer of remains from other cemeteries. All interments are permanent, however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by Forest Lake; provided, that any and all costs and expenses in connection with such transfer shall be for the account of the Purchaser.</p>
+                                                        <p class="text-gray-700">5. Opening of vault shall not be permitted unless required by law or any government authority by virtue of a court order within a period of 5 years from interment. After Five (5) years, opening of a vault shall be allowed under such conditions as shall approved by Forest Lake.</p>
+                                                        <p class="text-gray-700">6. Ornamental plants or trees shall not be allowed on any lot, except those planted by Forest Lake.</p>
+                                                        <p class="text-gray-700">8. Only one (1) flower vase or two (2) small candleholders made of clay are allowed in the gravesite/lot. Forest Lake has the right to remove any items on the lot either for maintenance purposes or if it does not confirm to its maintenance standards.</p>
+                                                        <p class="text-gray-700">9. Maintenance and replacement of worn out and/or damaged marble marker shall be for the account of the Purchaser.</p>
+                                                        <p class="text-gray-700">10. Purchasers who purchase interment rights over several lots at one time have the option to be issued one Certificate of Interment Rights under one name or several Certificates under different names. All interment rights in lawn lots are assignable and transferrable upon Purchaser's request; subject to such transfer fees as may be imposed by Forest Lake and provided that any and all costs and expenses in connection with such transfer shall be for the account of the Purchaser.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div v-if="LotInfo.IsEstateLot">
+                                                <div class="card mb-3">
+                                                    <div class="card-header">
+                                                        <h6 class="m-0 font-weight-bold text-custom-success"><i class="fa fa-university"></i> LEGACY/ESTATE POLICY</h6>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <p class="text-gray-700"> 1. Construction of mausoleum must be commenced and finished within twelve (12) months from the first interment.</p>
+                                                        <p class="text-gray-700">2. Mausoleum should not exceed a maximum height of five (5) meters measured from the existing road level fronting the mausoleum. The location of such mausoleum should occupy the area specified in the map designed and approved by Forest Lake. Mausoleum should be located within the boundaries of the buildable area of the block subject to the easements hereinunder stipulated. Mausoleum lots have the following dimensions:</p>
+                                                        <div class="table-responsive">
+                                                            <table class="table table-bordered table-hover">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Estate Lots</th>
+                                                                        <th></th>
+                                                                        <th>Legacy Lots</th>
+                                                                        <th></th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td>9-Lotter</td>
+                                                                        <td>3m x 7.50mm</td>
+                                                                        <td>18-Lotter</td>
+                                                                        <td>6m x 7.50mm	</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>12-Lotter</td>
+                                                                        <td>4m x 7.50mm	</td>
+                                                                        <td>24-Lotter</td>
+                                                                        <td>8m x 7.50mm</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+
+                                                        <p class="text-gray-700">3. In case the Purchaser acquires interment rights over two or more adjacent Estate Lots or Legacy Lots and decides to build only one structure, the easements shall apply to the outer boundaries of the combined adjacent lots.</p>
+
+                                                        <div class="table-responsive">
+                                                            <table class="table table-bordered">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th rowspan="2" class="align-middle">Mausoleum</th>
+                                                                        <th rowspan="2" class="align-middle"># of Lots</th>
+                                                                        <th colspan="3">Setbacks (in meters)</th>
+                                                                        <th rowspan="2" class="align-middle">Height (in meters)</th>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Front</th>
+                                                                        <th>Side</th>
+                                                                        <th>Back</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td rowspan="2" class="font-weight-bold align-middle">Estate Lots</td>
+                                                                        <td>12 Lots</td>
+                                                                        <td>1.0</td>
+                                                                        <td>0.5</td>
+                                                                        <td>0</td>
+                                                                        <td>5.0</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>15 Lots</td>
+                                                                        <td>1.0</td>
+                                                                        <td>0.5</td>
+                                                                        <td>0</td>
+                                                                        <td>5.0</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="2" class="font-weight-bold align-middle">Legacy Lots</td>
+                                                                        <td>18 Lots</td>
+                                                                        <td>1.0</td>
+                                                                        <td>0.5</td>
+                                                                        <td>0</td>
+                                                                        <td>5.0</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>24 Lots</td>
+                                                                        <td>1.0</td>
+                                                                        <td>0.5</td>
+                                                                        <td>0</td>
+                                                                        <td>5.0</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <p class="text-gray-700">4. Grass shall be maintained on the easements. Concrete pavement, walkways and the like are also allowed on the easement area. The easement area shall be maintained by the Purchaser from the time the first interment is made.</p>
+                                                        <p class="text-gray-700">5. The mausoleum, its firewalls or accent walls and the roof should observe the easement. As such, the outermost protrusion of the mausoleum shall be used as the basis for determining/measuring the easement.</p>
+                                                        <p class="text-gray-700">6. All materials to be used for the construction of said mausoleum should be of permanent qualities either of pure concrete, hard stone, marble, bronze or granite. The Purchaser is prohibited from putting up other improvements and plantings not incorporated in the overall design and plan of the structure submitted by the Purchaser and approved by Forest Lake.</p>
+                                                        <p class="text-gray-700">7. All architectural designs and construction plans must first be submitted to Forest Lake for approval. Required building and construction permits must be secured before any construction shall commence. Construction shall be allowed upon approval and payment of corresponding construction fees, bonds and deposits and receipt of Purchaser of corresponding Notice to Proceed Construction from Forest Lake. </p>
+                                                        <p class="text-gray-700">8. Only subtle tones and color schemes shall be allowed in order to maintain the peaceful and serene environment/atmosphere of the area. Exterior finish shall be restricted to earth tones and should be specified in the architectural plans. Stained or brown tinted glass may be used for outer finishing. Transparent glass may be used for windows.</p>
+                                                        <p class="text-gray-700">9.Only one (1) structure may be built in Estate Lots or Legacy Lots. Statues, accessory buildings and the like cannot be constructed on any memorial lot.</p>
+                                                        <p class="text-gray-700">10.All mausoleums are required to have a flat rooftop design. Accents on the flat roof may be allowed subject to approval of Forest Lake. Structures and items on top of the roof are not allowed including plants, pots, antennae, fences and tents.</p>
+                                                        <p class="text-gray-700">11.Legacy/Estate lots can be used for new interments or for transfer of remains. All interments are permanent, however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by Forest Lake; provided, that any and all costs and expenses in connection with such transfer shall be for the account of the Purchaser.</p>
+                                                        <p class="text-gray-700">12.Only above ground interment shall be allowed. The Purchaser shall be allowed to construct crypts within the buildable area for bone or ash interments. The design and other specification of said crypt must be submitted to Forest Lake for its prior approval.</p>
+                                                        <p class="text-gray-700">13.Ornamental plants or trees other than the ones planted by Forest Lake shall not be allowed on the easement.</p>
+                                                        <p class="text-gray-700">14.Mausoleums are indivisible which means only a single Certificate of Interment Rights shall be issued per block.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card mb-3">
+                                                <div class="card-header">
+                                                    <h6 class="m-0 font-weight-bold text-custom-success"><i class="fa fa-cross"></i> INTERMENT POLICY</h6>
+                                                </div>
+                                                <div class="card-body">
+                                                    <p class="text-gray-700">1. The Purchaser must notify Forest Lake at least Seventy-Two (72) hours prior to any scheduled interment. Prior to any such interment, the Total Contract Price for the purchase of interment rights under the Purchase Agreement of Interment Rights as well as the necessary interment fee must have been fully paid, otherwise interment shall not be allowed. The Company reserves the right to reschedule, postpone, delay or deny interment depending on capacity to inter or availability of personnel and equipment.</p>
+                                                    <p class="text-gray-700">2.	Required documents / permits shall be submitted at least Forty-Eight (48) hours before any interment services are rendered.</p>
+                                                    <p class="text-gray-700">3. Burial Permit/Tax required by law shall be for the account and responsibility of the Purchaser. In no case shall interment be allowed without the necessary burial permit. (No Burial Permit - No Interment).</p>
+                                                    <p class="text-gray-700">4. As provided in item 1, the Total Contract Price in interment rights on Lawn lots and Mausoleum lots must be fully paid before interment will be scheduled.</p>
+                                                    <p class="text-gray-700">5. Change of interment schedule and cancellation of interment upon the request of the Purchaser shall be subject to applicable fees as determined by Forest Lake.</p>
+                                                    <p class="text-gray-700">6.	Interment services shall be rendered solely and exclusively by Forest Lake and/or its authorized contractor.</p>
+                                                    <p class="text-gray-700">7. Marking lines through edging of the grass or placement of stones, pebbles and plastic on any side of the lot shall not be allowed.</p>
+                                                    <p class="text-gray-700">8.	Interment fee shall vary in amount depending on the nature of interment services to be rendered.</p>
+                                                    <p class="text-gray-700">9. Cost of additional service and logistics on top of the basic interment setup shall be charged to the Purchaser.</p>
+                                                    <p class="text-gray-700">10. All interments shall be permanent, however, transfer of remains/vaults may be allowed when deemed necessary and considered valid by the Company; provided, that all costs and expenses for any such transfer done upon request of the Purchaser shall be for the account of the Purchaser.</p>
+                                                    <p class="text-gray-700">11. There will be no interment services on January 1, Maundy Thursday, Good Friday, Black Saturday, October 31, November 1, 2, December 24, 25, 26, and 31.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" v-on:click="AgreeTerms" class="btn btn-custom-success w-auto" data-dismiss="modal"><i class="fa fa-check"></i> Yes</button>
+                                            <button type="button" v-on:click="DisagreeTerms" class="btn btn-custom-danger w-auto" data-dismiss="modal"><i class="fa fa-times"></i> No</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="#page-top" class="btn btn-custom-primary float-right w-auto ml-1 mt-2 scroll-top" id="agentTagging" v-on:click="CheckStep(1)"><i class="fa fa-shopping-cart"></i> CHECKOUT</a>
+                        </div>
+
+                        <!-- STEP 2 -->
+                        @*<div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="nav-2-tab">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <label class="text-primary m-0 font-weight-bold"><i class="fa fa-info-circle"></i> Check your Personal Information</label>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">First Name</label>
+                                                <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.FirstName" disabled />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Middle Name</label>
+                                                <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.MiddleName" disabled />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Last Name</label>
+                                                <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.LastName" disabled />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Country</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.Country" disabled />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Email Address</label>
+                                                <input type="email" class="form-control" id="customerEmail" v-model="CustomerInfo.EmailAddress" disabled />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Mobile Number</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.MobileNo" disabled />
+                                            </div>
+                                        </div>
+
+                                        <div class="row" v-show="CustomerInfo.Country == 'PHILIPPINES'">
+                                            <div class="col-sm-3">
+                                                <label class="pull-left font-weight-bold">Province</label>
+                                                <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.Province" disabled />
+
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="pull-left font-weight-bold">City/Town</label>
+                                                <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.TownCity" disabled />
+
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="pull-left font-weight-bold">District</label>
+                                                <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.District" disabled />
+
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <label class="pull-left font-weight-bold">Barangay</label>
+                                                <input type="text" class="form-control text-uppercase" v-model="CustomerInfo.Barangay" disabled />
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label class="pull-left font-weight-bold">Street</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.Street" disabled />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Date of Birth</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.DateOfBirth" disabled />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Civil Status</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.CivilStatus" disabled />
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Occupation</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.Occupation" disabled />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Gender</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.Gender" disabled />
+
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Nationality</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.Nationality" disabled />
+
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label class="pull-left font-weight-bold">Mailing Option</label>
+                                                <input type="text" class="form-control" v-model="CustomerInfo.PostalAddressType" disabled />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 ml-1 scroll-top" v-on:click="NextStep(2)">NEXT <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 scroll-top" v-on:click="PreviousStep(2)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                            </div>*@
+
+                        <!-- STEP 3 -->
+                        @*<div class="tab-pane fade" id="step3" role="tabpanel" aria-labelledby="nav-3-tab">
+                                <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 ml-1 scroll-top" v-on:click="NextStep(3)">NEXT <i class="fa fa-arrow-circle-right"></i></a>
+                                <a href="#page-top" class="btn btn-primary font-weight-bolder pull-right mt-2 scroll-top" v-on:click="PreviousStep(3)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                            </div>*@
+
+
+                        <!-- STEP 4 -->
+                        <div class="tab-pane fade" id="step2" role="tabpanel" aria-labelledby="nav-2-tab">
+                            <label class="subtitle-header mb-3"><i class="fa fa-info-circle"></i> After checking your Transaction Summary, click the payment option.</label>
+                            <hr />
+                            <div class="row mb-3">
+                                <div class="col-lg-12">
+                                    <div class="card shadow-lg">
+                                        <div class="card-header bg-custom-warning">
+                                            <h6 class="m-0 text-white font-weight-bold"><i class="fa fa-clipboard-check"></i> Transaction Summary</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row mb-3">
+                                                <div class="col-lg-12">
+                                                    <img src="~/Content/Images/logo.png" style="height:auto !important; width:200px !important;" />
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-lg-7">
+                                                    <label class=""><b class="text-custom-warning">Name:</b> {{CustomerInfo.FirstName}} {{CustomerInfo.MiddleName}} {{CustomerInfo.LastName}}</label><br />
+                                                    <label class=""><b class="text-custom-warning">Address:</b> {{CustomerInfo.Street}} {{CustomerInfo.Barangay}} {{CustomerInfo.District}} {{CustomerInfo.TownCity}}, {{CustomerInfo.Province}}</label><br />
+                                                    <label class=""><b class="text-custom-warning">Mobile no:</b> {{CustomerInfo.MobileNo}}</label>
+                                                </div>
+                                                <div class="col-lg-5">
+                                                    <label class="m-0 float-right mobile-float-left"><b class="text-custom-warning">Transaction Date:</b> {{moment(now).format('LL')}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <div class="col-lg-12">
+                                                    <div id="transaction_summary" v-for="(item, index) in CartData">
+                                                        <div class="p-0 h-auto">
+                                                            <div class="content m-0 w-100" style="min-height: auto !important;">
+                                                                <div class="card">
+                                                                    <div class="details">
+                                                                        <div class="d-flex justify-content-between align-items-center">
+                                                                            <h2>{{ item.LotDescription }}</h2>
+                                                                            @*<p class="lot-code">CAT/B051/004 PRM</p>*@
+                                                                        </div>
+                                                                        <div class="d-flex justify-content-between align-items-center border-bottom">
+                                                                            <label>Contract Amount</label>
+                                                                            <p class="price">₱{{ Number(item.LotPrice).toLocaleString() }}</p>
+                                                                        </div>
+                                                                        <div class="d-flex justify-content-between align-items-center border-bottom">
+                                                                            <label>Payment Term </label>
+                                                                            <p class="price">{{ item.PaymentPlanCode }}</p>
+                                                                        </div>
+                                                                        @if (WebAuthObject.AuthenticatedUser.IA)
+                                                                        {
+                                                                        }
+                                                                        <div class="row border-bottom">
+                                                                            <div class="col-lg-6 mb-2 p-0">
+                                                                                <label class="no-break">Voucher Code </label>
+                                                                            </div>
+                                                                            <div class="col-lg-6 mb-2 p-0">
+                                                                                <div class="input-group">
+                                                                                    @if (WebAuthObject.AuthenticatedUser.ILA)
+                                                                                    {
+                                                                                        <input type="text" class="form-control" placeholder="Please enter your voucher code here..." :value="DefaultVoucherCode" disabled/>
+                                                                                        <div class="input-group-append">
+                                                                                            <button class="btn btn-custom-success p-1" v-on:click="CheckVoucherCodes(item.LotIdKey, item.PaymentPlan, DefaultVoucherCode, index)" :disabled="VoucherClass[index]"><small><i class="fa fa-check-circle"></i> Confirm</small></button>
+                                                                                        </div>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <input type="text" class="form-control" placeholder="Please enter your voucher code here..." v-model="VoucherCode[index]" :disabled="VoucherClass[index]" />
+                                                                                        <div class="input-group-append">
+                                                                                            <button class="btn btn-custom-success p-1" v-on:click="CheckVoucherCodes(item.LotIdKey, item.PaymentPlan, VoucherCode[index], index)" :disabled="VoucherClass[index]"><small><i class="fa fa-check-circle"></i> Confirm</small></button>
+                                                                                        </div>
+                                                                                    }
+                                                                                </div>
+                                                                                <span v-bind:class="VoucherClass[index] ? 'text-custom-success font-weight-bold' : 'text-danger  font-weight-bold'">
+                                                                                    <i class="fa fa-check-circle" v-show="VoucherClass[index] && VoucherMessages[index] != undefined"></i>
+                                                                                    <i class="fa fa-times-circle" v-show="!VoucherClass[index] && VoucherMessages[index] != undefined"></i>
+                                                                                    {{VoucherMessages[index]}}
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="row lot-details">
+                                                                            <div class="col-lg-4 mb-2">
+                                                                                <label>Initial Payment (Discount Implemented):</label>
+                                                                                <br />
+                                                                                <p>₱{{ Number(item.InitialPayment).toLocaleString() }}</p>
+                                                                            </div>
+                                                                            <div class="col-lg-4 mb-2">
+                                                                                <label>Discount:</label>
+                                                                                <p>₱{{ Number(item.Discount).toLocaleString() }}</p>
+                                                                                <br />
+                                                                                <label>Voucher Discount:</label>
+                                                                                <p>₱{{ Number(item.VoucherDiscount).toLocaleString() }}</p>
+                                                                            </div>
+                                                                            <div class="col-lg-4 mb-2">
+                                                                                <label>Advance Payment:</label>
+                                                                                <div class="input-group">
+                                                                                    <div class="input-group-prepend">
+                                                                                        <span class="input-group-text font-weight-bold text-success">₱</span>
+                                                                                    </div>
+                                                                                    <input type="number" style="min-width:100px; border-radius:0px;" v-model="item.AdvancePayment" class="form-control text-right cart-advance" />
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-5">
+                                                <div class="col-lg-6">
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <hr class="mt-2 mb-2" />
+                                                    <div class="row">
+                                                        <div class="col">
+                                                            <label class="m-0"><b class="text-custom-warning">Total Advance Payment: </b></label>
+                                                        </div>
+                                                        <div class="col">
+                                                            <p class="m-0 float-lg-right"> {{TotalAdvanceCart}}</p>
+                                                        </div>
+                                                    </div>
+                                                    <hr class="mt-2 mb-2" />
+                                                    <div class="row">
+                                                        <div class="col">
+                                                            <label class="m-0"><b class="text-custom-warning">Total Amount: </b></label>
+                                                        </div>
+                                                        <div class="col">
+                                                            <p class="m-0 float-lg-right"> ₱{{TotalGrandCart}}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- E-Signature Pad -->
+                                            @*<div class="row">
+                                                <div class="col-lg-6 mb-3">
+                                                    <label>Place your signature below using the signature pad.</label>
+                                                    <div id="signature-pad">
+                                                        <canvas id="canvas"></canvas>
+                                                    </div>
+                                                    <small><i>Please be advised that your saved signature has a retention of 1 hour.</i></small>
+
+                                                    <div class="mt-3" align="center">
+                                                        <button v-on:click="save_signature" class="btn btn-primary w-100 mb-2"><i class="fa fa-save"></i> Save Signature</button>
+                                                        <button id="clear" class="btn btn-secondary w-100 mb-2"><i class="fa fa-trash-alt"></i> Clear</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-lg-6 mb-3" align="center">
+                                                    <label>Preview of your saved signature.</label>
+                                                    <img id="signature_preview" alt="Signature Preview" style="display:none;" />
+                                                </div>
+                                            </div>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Old transaction Summary -->
+                            @*<div class="row">
+                                    <div class="col-lg-8 mb-3 center">
+                                        <div class="transaction-summary">
+                                            <div class="transaction-header">
+                                                <label class="font-weight-bold m-0 mb-2">Transaction Summary</label>
+                                            </div>
+                                            <div class="p-3">
+                                                <img src="~/Content/Images/logo.png" width="150" />
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <label class="m-0">Lot: <strong class="text-primary">{{ LotInfo.LotDescription }}</strong></label>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <label class="m-0">Lot Price:</label>
+                                                    </div>
+                                                    <div class="col">
+                                                        <label class="m-0 pull-right mv-pull-left">₱ {{ TotalToPay }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <label class="m-0">Less Discount:</label>
+                                                    </div>
+                                                    <div class="col">
+                                                        <label class="m-0 pull-right mv-pull-left">₱ {{ LotInfo.DiscountFormatted }}</label>
+                                                    </div>
+                                                </div>
+                                                <hr class="bg-dark" />
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <label class="m-0 font-weight-bold">Amount to Pay:</label>
+                                                    </div>
+                                                    <div class="col">
+                                                        <label class="m-0 font-weight-bold pull-right mv-pull-left">₱ {{ SubTotal }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-2">
+                                                    <div class="col-sm-6">
+                                                        <div class="form-check">
+                                                            <input type="checkbox" name="APcheckbox" class="form-check-input" v-model="IsAdvancePayment" />
+                                                            <label class="form-check-label mt-checkbox" for="APcheckbox">Advance Payment:</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <input type="text" v-show="IsAdvancePayment" maxlength="16" class="form-control text-right" id="advancePayment" placeholder="Type your advance payment here..." />
+                                                        <span class="text-red">{{ ErrorModel.AdvancePaymentErrorMessage }}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <hr class="border-dark m-0" />
+                                                    </div>
+                                                </div>
+                                                <div class="row text-nowrap">
+                                                    <div class="col">
+                                                        <h5 class="m-0 font-weight-bold">Total:</h5>
+                                                    </div>
+                                                    <div class="col">
+                                                        <h5 class="m-0 font-weight-bold pull-right mv-pull-left">₱ {{ GrandTotal }}</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>*@
+                            <hr />
+                            <label class="subtitle-header mb-3"><i class="fa fa-info-circle"></i> Choose your preferred payment gateway.</label>
+                            <hr />
+                            <div class="row">
+                                <div class="col-lg-12 mb-3">
+                                    <div id="accordionCreditCard">
+                                        <div class="card">
+                                            <div class="card-header pointer" id="headingCreditCard" data-toggle="collapse" data-target="#collapseCreditCard" aria-expanded="true" aria-controls="collapseCreditCard">
+                                                <label class="mb-0 text-custom-success">
+                                                    <i class="fa fa-credit-card"></i> Credit/Debit Card
+                                                </label>
+                                            </div>
+                                            <div id="collapseCreditCard" class="collapse show" aria-labelledby="headingCreditCard" data-parent="#accordionCreditCard">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-lg-4">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <img src="~/Content/Images/pesopay.png" height="88" class="payment-gateway-logo" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <img src="~/Content/Images/visa.jpg" height="20" class="payment-gateway-mini-logo" />
+                                                                            <img src="~/Content/Images/mastercard.png" height="20" class="payment-gateway-mini-logo" />
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                                <center>
+                                                                    <div class="row mt-2">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="CreateTempLotBookingMultiplePesoPay">
+                                                                                <i class="far fa-credit-card"></i> Pay with Pesopay
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 mb-3">
+                                    <div id="accordionOnlineBanking">
+                                        <div class="card">
+                                            <div class="card-header pointer" id="headingTwo" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                                                <label class="mb-0 text-custom-success">
+                                                    <i class="fa fa-university"></i> Online Banking
+                                                </label>
+                                            </div>
+                                            <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionOnlineBanking">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/bdo-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayBDO">
+                                                                                <i class="far fa-credit-card"></i> Pay with BDO
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/bpi-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayBPI">
+                                                                                <i class="far fa-credit-card"></i> Pay with BPI
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/unionbank-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayUnionbank">
+                                                                                <i class="far fa-credit-card"></i> Pay with Unionbank
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/metrobank-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayMetrobank">
+                                                                                <i class="far fa-credit-card"></i> Pay with Metrobank
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/chinabank-Logo.jpg" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayChinabank">
+                                                                                <i class="far fa-credit-card"></i> Pay with Chinabank
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/psbank-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayPSBank">
+                                                                                <i class="far fa-credit-card"></i> Pay with PSbank
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 mb-3">
+                                    <div id="accordion">
+                                        <div class="card">
+                                            <div class="card-header pointer" id="headingOne" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                                <label class="mb-0 text-custom-success">
+                                                    <i class="fa fa-university"></i> Non-Bank Over The Counter
+                                                </label>
+                                            </div>
+
+                                            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/bayad-center-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayBayadCenter">
+                                                                                <i class="far fa-credit-card"></i> Pay with Bayad Center
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/cebuana-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayCebuana">
+                                                                                <i class="far fa-credit-card"></i> Pay with Cebuana Lhuillier
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/ECPay-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayECPay">
+                                                                                <i class="far fa-credit-card"></i> Pay with ECPay
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/ml-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayMLhuillier">
+                                                                                <i class="far fa-credit-card"></i> Pay with M Lhuillier
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/lbc-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayLBC">
+                                                                                <i class="far fa-credit-card"></i> Pay with LBC
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/sm-logo.png" height="100" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpaySM">
+                                                                                <i class="far fa-credit-card"></i> Pay with SM
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 mb-3">
+                                    <div id="accordionEwallet">
+                                        <div class="card">
+                                            <div class="card-header pointer" id="headingEwallet" data-toggle="collapse" data-target="#collapseEwallet" aria-expanded="true" aria-controls="collapseEwallet">
+                                                <label class="mb-0 text-custom-success">
+                                                    <i class="fa fa-wallet"></i> E-Wallet
+                                                </label>
+                                            </div>
+                                            <div id="collapseEwallet" class="collapse show" aria-labelledby="headingEwallet" data-parent="#accordionEwallet">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <img src="~/Content/Images/gcash-logo.png" height="110" class="mb-2 payment-gateway-logo" />
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                                <center>
+                                                                    <div class="row mt-2">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayGcash" :disabled="!Dragonpay.Gcash">
+                                                                                <i class="far fa-credit-card"></i> Pay with Gcash
+                                                                            </button><br />
+                                                                            <small v-show="!Dragonpay.Gcash" class="text-custom-warning font-weight-bold">Gcash can only be used when the total amount of transaction is less than equal to ₱30,000</small>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <img src="~/Content/Images/logo-shopeepay.png" height="110" class="mb-2 payment-gateway-logo" />
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                                <center>
+                                                                    <div class="row mt-2">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayShopeepay">
+                                                                                <i class="far fa-credit-card"></i> Pay with Shopeepay
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <img src="~/Content/Images/paymaya-logo.png" height="110" class="mb-2 payment-gateway-logo" />
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                                <center>
+                                                                    <div class="row mt-2">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="DragonpayPaymaya" :disabled="!Dragonpay.Paymaya">
+                                                                                <i class="far fa-credit-card"></i> Pay with Paymaya
+                                                                            </button><br />
+                                                                            <small v-show="!Dragonpay.Paymaya" class="text-custom-warning font-weight-bold">Paymaya can only be used when the total amount of transaction is less than equal to ₱15,000</small>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 mb-3">
+                                    <div id="accordionOthers">
+                                        <div class="card">
+                                            <div class="card-header pointer" id="headingOthers" data-toggle="collapse" data-target="#collapseOthers" aria-expanded="true" aria-controls="collapseOthers">
+                                                <label class="mb-0 text-custom-success">
+                                                    <i class="fa fa-info-circle"></i> Others
+                                                </label>
+                                            </div>
+                                            <div id="collapseOthers" class="collapse show" aria-labelledby="headingOthers" data-parent="#accordionOthers">
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        @*<div class="col-lg-4">
+                                                                <div class="card border-bottom-info p-2" align="center">
+                                                                    <center>
+                                                                        <div class="row">
+                                                                            <div class="col-lg-12">
+                                                                                <img src="~/Content/Images/paypal.png" height="110" />
+                                                                            </div>
+                                                                        </div>
+                                                                    </center>
+                                                                    <center>
+                                                                        <div class="row mt-2">
+                                                                            <div class="col-lg-12">
+                                                                                <button class="btn btn-custom-success w-auto" v-on:click="CreateTempLotBookingPaypalMultiple">
+                                                                                    <i class="far fa-credit-card"></i> Pay with Paypal
+                                                                                </button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </center>
+                                                                </div>
+                                                            </div>*@
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/dragonpay.png" height="110" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="CreateTempLotBookingMultipleDragonpay">
+                                                                                <i class="far fa-credit-card"></i> Pay with Dragonpay
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-4 mb-3">
+                                                            <div class="card border-bottom-info p-2" align="center">
+                                                                <center><img src="~/Content/Images/pay-at-office.png" height="110" class="mb-2 payment-gateway-logo" /></center>
+                                                                <center>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <button class="btn btn-custom-success w-auto" v-on:click="CreateTempLotBookingMultipleOffice">
+                                                                                <i class="far fa-credit-card"></i> Pay at the Office
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </center>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*<button class="btn btn-success font-weight-bolder pull-right mt-2 ml-1" v-on:click="BookLot"><i class="fas fa-check-circle"></i> FINISH</button>*@
+                            <a href="#page-top" class="btn btn-custom-warning w-auto mt-2 scroll-top float-right" v-on:click="PreviousStep(2)"><i class="fa fa-arrow-circle-left"></i> PREVIOUS</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <br />
+    <br />
+    <!-- Agent Modal -->
+    <div class="modal fade agent-modal-background p-0" id="haveAgentModal" tabindex="-1" role="dialog" aria-labelledby="haveAgentModal" aria-hidden="true">
+        <center>
+            <div class="modal-dialog" role="document">
+                <div class="modal-content agent-modal-content p-0">
+                    <div class="modal-body p-0" style="padding:0px !important">
+                        <main class="checkout-sec p-0">
+                            <div class="content mt-0 mb-0 pt-0 pb-0">
+                                <div class="row">
+                                    <div class="col-12 text-center">
+                                        <img src="~/Content/Images/logo.png" class="h-auto mt-0 mb-2" style="width: 250px !important;" />
+                                        <h1>Do you have an agent?</h1>
+                                        <p>With an agent, you will have an option to pay in installments.</p>
+
+                                        <div class="d-flex justify-content-center align-items-center flex-column mt-4">
+                                            <button class="btn mb-2 w-75" id="yes" data-dismiss="modal" v-on:click="WithAgent">Yes</button>
+                                            <button class="btn w-75" id="no" data-dismiss="modal" v-on:click="NoAgent">No</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </center>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <script src="~/Libraries/javascripts/js-sha1.js"></script>
+    <script type="text/javascript" src="~/Scripts/webcam.min.js"></script>
+
+    <script>
+        var lotIdKey = '@lotIdKey';
+        var pc = '@projectCode';
+        @*var browser = '@browser';
+        var ipaddress = '@ipAddress';*@
+        var ea = '@EmailAddress';
+        var un = '@WebAuthObject.AuthenticatedUser.UN';
+        var uid = '@WebAuthObject.AuthenticatedUser.UI';
+        var IsAgent = '@WebAuthObject.AuthenticatedUser.IA';
+        var CustomerFirstName = '@WebAuthObject.AuthenticatedUser.CFN';
+        var CustomerMiddleName = '@WebAuthObject.AuthenticatedUser.CMN';
+        var CustomerlastName = '@WebAuthObject.AuthenticatedUser.CLN';
+
+        var ILAString = '@WebAuthObject.AuthenticatedUser.ILA';
+        var IsLaunchAccountUser = ILAString.toLowerCase();
+
+        //Set Navbar as active
+        $(document).ready(function () {
+            var Layout_element = document.getElementById("Layout_Purchase");
+            Layout_element.classList.add("active");
+            document.getElementById("Layout_Purchase_Img").src = "/Content/Images/icons/client-portal/purchase-2.png";
+        });
+    </script>
+    @{
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/BookLotViewModel.min.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/BookLotViewModel.js"></script>
+
+        }
+    }
+}

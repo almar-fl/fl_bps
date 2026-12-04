@@ -1,0 +1,561 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    var listUserModules = AdminWebAuthObject.AdministrationAuthenticatedUser.MD.Split(',').ToList();
+}
+
+<html lang="en" class="fixed sidebar-left-collapsed">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>MyFORESTLAKE Customer Portal</title>
+    <link rel="icon" href="~/Content/Images/mini-logo.png">
+
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+
+    @Styles.Render("~/Content/fontawesome.min.css")
+    @Styles.Render("~/Content/interface.css")
+    @Styles.Render("~/Content/custom2.css")
+    @Styles.Render("~/Content/signin.css")
+    @Styles.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.css")
+    @Styles.Render("~/Content/loading.css")
+    @Styles.Render("~/Content/bootstrap-select.min.css")
+    @Styles.Render("~/Libraries/intl-mobile-no/intlTelInput.css")
+    <link rel="stylesheet" href="//cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css" />
+
+</head>
+<body id="page-top">
+    @if (!WebAuthObject.IsProductionStage)
+    {
+        <div class="bg-danger p-1 text-light text-center tablet-view">
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+            <span class="ml-3 mr-3">
+                <i class="fa fa-exclamation-triangle"></i> <small class="m-0 p-0 font-weight-bold">TEST ONLY</small>
+            </span>
+        </div>
+
+    }
+    <!-- Page Wrapper -->
+    <div id="wrapper">
+
+        <!-- Sidebar -->
+        <ul class="navbar-nav bg-custom-green sidebar sidebar-dark accordion mv-toggled" id="accordionSidebar">
+
+            <!-- Sidebar - Brand -->
+            <a class="sidebar-brand d-flex align-items-center justify-content-center p-0 mobile-hide desktop-show" href="#">
+                <div class="sidebar-brand-icon p-0">
+                    <img src="~/Content/Images/MY.png" width="45" />
+                </div>
+                <div class="sidebar-brand-text mx-2">
+                    <img src="~/Content/Images/FORESTLAKE.png" width="140" />
+                </div>
+            </a>
+            <div class="sidebar-brand d-flex align-items-center justify-content-center p-0 mobile-show desktop-hide" href="~/Home">
+                <div class="sidebar-brand-icon m-0">
+                    <!-- Sidebar Toggler (Sidebar) -->
+                    <div class="text-center mt-2 mb-2">
+                        <img src="~/Content/Images/final-logo-white.png" width="200" />
+                    </div>
+                </div>
+                <div class="sidebar-brand-text mx-1"><img src="~/Content/Images/FORESTLAKE.png" width="140" /></div>
+            </div>
+
+            <div class="scroll-menu">
+                
+                <hr class="sidebar-divider my-0">
+                @if (listUserModules.Any(t => t == "Reference" || t == "ReferenceType" || t == "AppConfig" || t == "ProjectClassification" || t == "AppModule"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active collapsed" href="#" data-toggle="collapse" data-target="#system-config" aria-expanded="true">
+                            <i class="fa fa-cogs"></i>
+                            <span class="font-weight-bolder">System Configuration</span>
+                        </a>
+                        <div id="system-config" class="collapse" data-parent="#accordionSidebar">
+                            <div class="bg-white py-2 collapse-inner rounded">
+
+                                @if (listUserModules.Any(t => t == "AppConfig"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/AppConfig">
+                                        <i class="fas fa-cog"></i> Application Configuration
+                                    </a>
+                                }
+
+                                @if (listUserModules.Any(t => t == "AppModule"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/AppModule">
+                                        <i class="fas fa-book-open"></i> Application Modules
+                                    </a>
+                                }
+
+                                @if (listUserModules.Any(t => t == "EmailConfig"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/EmailConfig">
+                                        <i class="fas fa-map-marked-alt"></i> Email Configuration
+                                    </a>
+                                }
+
+                                @if (listUserModules.Any(t => t == "ProjectClassification"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/ProjectClassification">
+                                        <i class="fas fa-map-marked-alt"></i> Project Classification
+                                    </a>
+                                }
+
+                                @if (listUserModules.Any(t => t == "Reference"))
+                                {
+
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/Reference">
+                                        <i class="fas fa-list"></i> Reference
+                                    </a>
+                                }
+
+                                @if (listUserModules.Any(t => t == "ReferenceType"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/ReferenceType">
+                                        <i class="fas fa-book"></i> Reference Type
+                                    </a>
+                                }
+
+                            </div>
+                        </div>
+                    </li>
+                }
+                <hr class="sidebar-divider my-0">
+                @if (listUserModules.Any(t => t == "DragonpayCheckExpiredTransactions" 
+                || t == "ReIssueTransactionReceipt"
+                || t == "ReIssuePABAF"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active collapsed" href="#" data-toggle="collapse" data-target="#admintools" aria-expanded="true">
+                            <i class="fa fa-tools"></i>
+                            <span class="font-weight-bolder">Admin Tools</span>
+                        </a>
+                        <div id="admintools" class="collapse" data-parent="#accordionSidebar">
+                            <div class="bg-white py-2 collapse-inner rounded">
+
+                                @if (listUserModules.Any(t => t == "LaunchingTools"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/LaunchingTools">
+                                        <i class="fas fa-map-marked-alt"></i> Launching Tools
+                                    </a>
+                                }
+                                @if (listUserModules.Any(t => t == "DragonpayCheckExpiredTransactions"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/DragonpayCheckExpiredTransactions">
+                                        <i class="fas fa-check-circle"></i> Check Dragonpay <br />Expired Transactions
+                                    </a>
+                                }
+                                @if (listUserModules.Any(t => t == "ChangeSalesDate"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/ChangeSalesDate">
+                                        <i class="fas fa-calendar"></i> Change Sales Date
+                                    </a>
+                                }
+                                @if (listUserModules.Any(t => t == "ReIssueTransactionReceipt"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/ReIssueTransactionReceipt">
+                                        <i class="fas fas fa-receipt"></i> ReIssue Transaction <br />Receipt
+                                    </a>
+                                }
+                                @if (listUserModules.Any(t => t == "ReIssuePABAF"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/ReIssuePABAF">
+                                        <i class="fas fa-file-alt"></i> ReIssue PA and BAF
+                                    </a>
+                                }
+                                @if (listUserModules.Any(t => t == "VoucherCode"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/VoucherCode">
+                                        <i class="fas fa-ticket"></i> Voucher Code
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </li>
+
+                    <hr class="sidebar-divider my-0">
+                }
+                @if (listUserModules.Any(t => t == "LotBookingPaymentApproval" || t == "StatementOfAccountPaymentApproval"))
+                {
+
+                <li class="nav-item">
+                    <a class="nav-link active collapsed" href="#" data-toggle="collapse" data-target="#approvals" aria-expanded="true">
+                        <i class="fa fa-tasks"></i>
+                        <span class="font-weight-bolder">Approvals</span>
+                    </a>
+                    <div id="approvals" class="collapse" data-parent="#accordionSidebar">
+                        <div class="bg-white py-2 collapse-inner rounded">
+
+                            @if (listUserModules.Any(t => t == "IntermentAppointmentApproval"))
+                            {
+                                <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/headoffice/administration/intermentappointmentapproval">
+                                    <i class="fas fa-tasks"></i> Interment approvals
+                                </a>
+                            }
+                            @if (listUserModules.Any(t => t == "LotBookingPaymentApproval"))
+                            {
+                                <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Approval/LotBookingPaymentApproval">
+                                    <i class="fas fa-tasks"></i> Lot Booking Payment <br>Approvals
+                                </a>
+                            }
+                            @if (listUserModules.Any(t => t == "StatementOfAccountPaymentApproval"))
+                            {
+                                <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Approval/StatementOfAccountPaymentApproval">
+                                    <i class="fas fa-tasks"></i> Statement Of Account<br> Payment Approvals
+                                </a>
+                            }
+
+
+                        </div>
+                    </div>
+                </li>
+
+                <hr class="sidebar-divider my-0">
+            }
+
+                @if (listUserModules.Any(t => t == "User" || t == "Role"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active collapsed" href="#" data-toggle="collapse" data-target="#users" aria-expanded="true">
+                            <i class="fa fa-users"></i>
+                            <span class="font-weight-bolder">Users</span>
+                        </a>
+                        <div id="users" class="collapse" data-parent="#accordionSidebar">
+                            <div class="bg-white py-2 collapse-inner rounded">
+
+                                @if (listUserModules.Any(t => t == "User"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/User">
+                                        <i class="fas fa-users"></i> Users
+                                    </a>
+                                }
+                                @if (listUserModules.Any(t => t == "Role"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Administration/Role">
+                                        <i class="fas fa-users-cog"></i> Roles
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </li>
+
+                    <hr class="sidebar-divider my-0">
+                }
+
+
+                @if (listUserModules.Any(t => t == "OnlinePaymentCollection" || t == "CustomerList" || t == "OnlineSalesReport"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active collapsed" href="#" data-toggle="collapse" data-target="#reports" aria-expanded="true">
+                            <i class="fa fa-print"></i>
+                            <span class="font-weight-bolder">Reports</span>
+                        </a>
+                        <div id="reports" class="collapse" data-parent="#accordionSidebar">
+                            <div class="bg-white py-2 collapse-inner rounded">
+
+                                @if (listUserModules.Any(t => t == "CustomerList"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Report/CustomerList">
+                                        <i class="fas fa-print"></i> Customer List
+                                    </a>
+                                }
+
+                                @if (listUserModules.Any(t => t == "OnlinePaymentCollection"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Report/OnlinePaymentCollection">
+                                        <i class="fas fa-print"></i> Online Payment Collection
+                                    </a>
+                                }
+
+                                @if (listUserModules.Any(t => t == "OnlineSalesReport"))
+                                {
+                                    <a class="collapse-item guideline-font-size text-dark p-0 p-1 font-weight-bold" href="~/HeadOffice/Report/OnlineSalesReport">
+                                        <i class="fas fa-print"></i> Online Sales Report
+                                    </a>
+                                }
+
+                            </div>
+                        </div>
+                    </li>
+
+                    <hr class="sidebar-divider my-0">
+                }
+
+
+                @if (listUserModules.Any(t => t == "LotBookingApprovedList"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active" href="~/HeadOffice/Administration/LotBookingApprovedList">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="font-weight-bolder">Lot Booking Approved List</span>
+                        </a>
+                    </li>
+
+                    <hr class="sidebar-divider my-0">
+                }
+
+
+                @if (listUserModules.Any(t => t == "CheckPSCloudUser"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active" href="~/HeadOffice/Administration/CheckPSCloudUser">
+                            <i class="fas fa-search"></i>
+                            <span class="font-weight-bolder">Find PSCloud User</span>
+                        </a>
+                    </li>
+
+                    <hr class="sidebar-divider my-0">
+                }
+
+                @if (listUserModules.Any(t => t == "CustomerLocation"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active" href="~/HeadOffice/Administration/CustomerLocation">
+                            <i class="fas fa-search-location"></i>
+                            <span class="font-weight-bolder">Customer Information</span>
+                        </a>
+                    </li>
+
+                    <hr class="sidebar-divider my-0">
+                }
+
+                @if (listUserModules.Any(t => t == "GlobalAgent"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link active" href="~/HeadOffice/Administration/GlobalAgent">
+                            <i class="fas fa-user-tie"></i>
+                            <span class="font-weight-bolder">Global Agent</span>
+                        </a>
+                    </li>
+
+                    <hr class="sidebar-divider my-0">
+                }
+
+                <!-- Sidebar Toggler (Sidebar) -->
+                <li class="nav-item">
+                    <a class="nav-link active text-center">
+                        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+                    </a>
+                </li>
+
+
+                <li class="nav-item mobile-show desktop-hide">
+                    <a class="nav-link active">
+                        &nbsp;
+                    </a>
+                </li>
+</div>
+
+        </ul>
+        <!-- End of Sidebar -->
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+
+            <!-- Main Content -->
+            <div id="content" class="bg-gray">
+
+                <!-- Topbar -->
+                <div class="spanner-90"></div>
+                <nav class="navbar navbar-expand navbar-light bg-white topbar topbar-border-bottom mb-4 static-top mv-p-0 mv-p-5" id="topbar">
+
+                    <!-- Sidebar Toggle (Topbar) -->
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <h6 class="text-gray-800 m-0 d-lg-block d-md-block d-sm-none d-none">Welcome,  <strong>@AdminWebAuthObject.AdministrationAuthenticatedUser.UN</strong></h6>
+                    <img src="~/Content/Images/final-logo.png" class="d-md-none" width="200" />
+                    @*<h6 class="text-gray-800 m-0 d-lg-block d-md-block d-sm-none d-none">Welcome, <strong>@WebAuthObject.AuthenticatedUser.FN</strong></h6>
+                        <small class="text-gray-800 m-0 d-lg-none d-md-none d-sm-block d-block">Welcome, <strong>@WebAuthObject.AuthenticatedUser.FN</strong></small>*@
+
+                    <!-- Topbar Navbar -->
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
+                        <!-- Nav Item - User Information -->
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <img src="~/Content/Images/cog.png" class="mr-1" width="20" />
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small font-weight-bolder"> MY SETTINGS</span>
+                            </a>
+                            <!-- Dropdown - User Information -->
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                                <a class="dropdown-item font-weight-bolder text-gray-600" href="~/HeadOffice/Administration/MyProfile">
+                                    <i class="fa fa-user fa-sm fa-fw mr-2 text-gray-900"></i>
+                                    View My Info
+                                </a>
+                                <a class="dropdown-item font-weight-bolder text-gray-600" href="@Url.Action("LogOff", "Login")" tabindex="-1">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-900"></i>
+                                    Sign out
+                                </a>
+
+
+
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </nav>
+                <!-- End of Topbar -->
+                <!-- Begin Page Content -->
+                <div class="container-fluid">
+                    <div id="appnotifier" class="toast toast-position shadow" v-bind:class="{'toast-success' : type == 'success', 'toast-danger' : type == 'error' }" data-delay="8000">
+                        <div class="toast-header" v-bind:class="{'bg-toast-success' : type == 'success', 'bg-toast-danger' : type == 'error' }">
+                            <strong class="mr-5" v-bind:class="{'text-success' : type == 'success', 'text-danger' : type == 'error' }"><i v-bind:class="{'fa fa-check-circle text-success' : type == 'success', 'fa fa-exclamation-circle text-danger' : type == 'error' }"></i> {{ header }}</strong>
+                        </div>
+                        <div class="toast-body" v-bind:class="{'text-success' : type == 'success', 'text-danger' : type == 'error' }" v-html="message">
+
+                        </div>
+                    </div>
+
+                    @RenderBody()
+                </div>
+                <!-- /.container-fluid -->
+
+            </div>
+            <!-- End of Main Content -->
+            <!-- Footer -->
+            <footer class="sticky-footer bg-gray">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <h6 class="font-weight-bolder text-custom-green d-lg-block d-md-block d-sm-none d-none">Copyright &copy; MyForestlake 2022</h6>
+                        <small class="font-weight-bolder text-custom-green d-lg-none d-md-none d-sm-block d-block">Copyright &copy; MyForestlake 2022</small>
+                    </div>
+                </div>
+            </footer>
+            <!-- End of Footer -->
+
+        </div>
+        <!-- End of Content Wrapper -->
+        </div>
+        <!-- End of Page Wrapper -->
+        <!--loading screen-->
+        <div id="loading-wrapper" style="display:none;">
+            <div id="loading-text"><center>LOADING</center></div>
+            <div id="loading-content"></div>
+        </div>
+
+        @*@Scripts.Render("~/bundles/jquery")*@
+
+
+        <!-- Bootstrap core JavaScript-->
+        @Scripts.Render("~/Libraries/javascripts/jquery.min.js")
+        @Scripts.Render("~/Libraries/javascripts/bootstrap.bundle.min.js")
+        @Scripts.Render("~/Libraries/numeraljs/numeral.min.js")
+        @Scripts.Render("~/Libraries/jquery-ui/1.12.1/jquery-ui.min.js")
+        @Scripts.Render("~/Libraries/intl-mobile-no/intlTelInput.js")
+        @Scripts.Render("~/Libraries/intl-mobile-no/utils.js")
+
+        @*@Scripts.Render("~/bundles/bootstrap")*@
+        @Scripts.Render("~/Libraries/axios/axios.min.js")
+        @Scripts.Render("~/Libraries/vue/vue.min.js")
+        @Scripts.Render("~/Libraries/momentjs/moment.min.js")
+        @Scripts.Render("~/Libraries/linq/linq.min.js")
+        @Scripts.Render("~/Scripts/lodash.min.js")
+        @Scripts.Render("~/Libraries/jquery-mask/jquery.mask.min.js")
+
+        <!-- Core plugin JavaScript-->
+        @Scripts.Render("~/Libraries/javascripts/jquery.easing.min.js")
+
+        <!-- Custom scripts for all pages-->
+        @Scripts.Render("~/Libraries/javascripts/interface.js")
+        @Scripts.Render("~/Libraries/javascripts/submit.js")
+        @Scripts.Render("~/Libraries/BlockUI/2.66.0/blockUI.js")
+
+        <!-- Page level plugins -->
+        @Scripts.Render("~/Libraries/javascripts/jquery.dataTables.min.js")
+        @Scripts.Render("~/Libraries/javascripts/dataTables.bootstrap4.min.js")
+        @Scripts.Render("~/Libraries/javascripts/vue-search.min.js")
+
+        <!-- Page level custom scripts -->
+        @Scripts.Render("~/Libraries/javascripts/datatables-demo.js")
+        @Scripts.Render("~/Libraries/javascripts/chat.js")
+        @Scripts.Render("~/Libraries/javascripts/print.js")
+
+        @Scripts.Render("~/Libraries/application/App.min.js")
+        @Scripts.Render("~/Libraries/application/Component.js")
+        @Scripts.Render("~/Libraries/application/Notification.js")
+        @Scripts.Render("~/Libraries/javascripts/bootstrap-select.js")
+        <script src="//cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+
+
+        <script type="text/javascript">
+        var pscAPI = '@WebAuthObject.PSCApi';
+        var mapAPI = '@WebAuthObject.MapApi';
+
+        axios.interceptors.request.use(config => {
+            config.activity = $('#loading-wrapper').fadeIn();
+            return config;
+        }, error => {
+            error.config.activity.fadeOut();
+            return error;
+        });
+
+        axios.interceptors.response.use(response => {
+
+            response.config.activity.fadeOut();
+            return response;
+        }, error => {
+            error.config.activity.fadeOut();
+            return error;
+        });
+
+
+        $(document).ready(function () {
+            reloadPage();
+        });
+        function reloadPage() {
+            // The last "domLoading" Time //
+            var currentDocumentTimestamp =
+                new Date(performance.timing.domLoading).getTime();
+            // Current Time //
+            var now = Date.now();
+            // Ten Seconds //
+            var tenSec = 10 * 1000;
+            // Plus Ten Seconds //
+            var plusTenSec = currentDocumentTimestamp + tenSec;
+            if (now > plusTenSec) {
+                location.reload();
+            } else { }
+        }        
+        //$(window).on('load', function () {
+        //    $("#loading-wrapper").fadeOut();
+        //});
+        </script>
+
+        @RenderSection("Scripts", required: false)
+
+    </body>
+
+</html>

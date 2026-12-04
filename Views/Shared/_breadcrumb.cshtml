@@ -1,0 +1,22 @@
+﻿
+@{
+    var action = ViewContext.RouteData.Values["Action"];
+}
+
+<div id="breadcrumbModel">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "LotBooking")">Map</a></li>
+            @if (action.ToString() == "ProjectSelection")
+            {
+                <li class="breadcrumb-item active" aria-current="page">Parks</li>
+            }
+            else if (action.ToString() == "SiteDev")
+            {
+                <li class="breadcrumb-item active" aria-current="page">Parks</li>
+            }
+            @*<li class="breadcrumb-item"><a href="#">Library</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Data</li>*@
+        </ol>
+    </nav>
+</div>

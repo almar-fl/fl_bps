@@ -1,0 +1,354 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "LaunchingTools";
+    Layout = "~/Areas/HeadOffice/Views/Shared/_Layout.cshtml";
+}
+
+
+<div id="createProspectModel">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0 float-left">
+                <i class="fa fa-map-marked-alt"></i> Create Prospect
+            </h5>
+        </div>
+        <hr />
+        <div class="card-body">
+
+            <!-- Personal Infromation -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <h6>Personal Information</h6>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="First Name" class="form-control text-uppercase" v-model="PersonalInfo.FirstName" required>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.FirstName }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Middle Name" v-model="PersonalInfo.MiddleName" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.MiddleName }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Last Name" v-model="PersonalInfo.LastName" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.LastName }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="form-control" placeholder="EMAIL ADDRESS" v-model="PersonalInfo.EmailAddress" />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.EmailAddress }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <div class="input-group">
+                            <span class="input-group-text" id="basic-addon1">+63</span>
+                            <input type="text" class="form-control" placeholder="MOBILE NUMBER (9123456789)" v-model="PersonalInfo.MobileNo">
+                        </div>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.MobileNo }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Date Of Birth</label>
+                        <input type="text" id="personalBirthdate" class="date form-control" minLength="10" placeholder="DATE OF BIRTH (MM/dd/yyyy)" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.BirthDate }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Civil Status</label>
+                        <select class="form-control" v-model="PersonalInfo.CivilStatus" required>
+                            <option v-for="option in PersonalInfo.CivilStatuses" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.CivilStatus }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select class="form-control" v-model="PersonalInfo.Gender" required>
+                            <option v-for="option in PersonalInfo.Genders" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Gender }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Nationality</label>
+                        <select class="form-control" v-model="PersonalInfo.Nationality" required>
+                            <option v-for="option in PersonalInfo.Nationalities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Nationality }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Place Of Birth</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="PLACE OF BIRTH" v-model="PersonalInfo.PlaceOfBirth" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.PlaceOfBirth }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Occupation</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Occupation" v-model="PersonalInfo.Occupation" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Occupation }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Mailing Option</label>
+                        <select class="form-control" v-model="PersonalInfo.PostalAddressType" required>
+                            <option v-for="option in PersonalInfo.PostalAddressTypes" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.PostalAddressType }}</span>
+                    </div>
+                </div>
+            </div>
+            <hr />
+
+            <!-- Home Address Infromation -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <h6>Home Address Information</h6>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Province</label>
+                        <select class="form-control" v-on:change="SetTownCity(true)" v-model="PersonalInfo.Province" required>
+                            <option v-for="option in Provinces" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Province }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>City/Town</label>
+                        <select class="form-control" v-on:change="SetDistrictBarangay(true)" v-model="PersonalInfo.TownCity" required>
+                            <option v-for="option in PersonalInfo.TownCities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.TownCity }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>District</label>
+                        <select class="form-control" v-model="PersonalInfo.District">
+                            <option v-for="option in PersonalInfo.Districts" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Barangay</label>
+                        <select class="form-control" v-model="PersonalInfo.Barangay" required>
+                            <option v-for="option in PersonalInfo.Barangays" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Barangay }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="form-group">
+                        <label>Street</label>
+                        <input type="text" class="form-control" placeholder="STREET" v-model="PersonalInfo.Street" required />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.Street }}</span>
+                    </div>
+                </div>
+            </div>
+            <hr />
+
+
+            <!-- Billing Address Infromation -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <h6>Billing Address Information</h6>
+                </div>
+                <div class="col-lg-12 mt-2">
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="custom-control-input" id="sameAddress" v-model="BillingInfo.IsSameAddress">
+                        <label class="custom-control-label text-info" for="sameAddress">Tick the checkbox if same as home address.</label>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select class="form-control" v-on:change="ChangeCountry(false)" v-model="BillingInfo.Country" required>
+                            <option v-for="option in Countries" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-6" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                </div>
+                <div class="col-lg-6" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                    <div class="form-group">
+                        <label>Province</label>
+                        <select class="form-control " v-on:change="SetTownCity(false)" v-model="BillingInfo.Province">
+                            <option v-for="option in Provinces" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.BillingInfoProvince }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-6" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                    <div class="form-group">
+                        <label>City/Town</label>
+                        <select class="form-control " v-on:change="SetDistrictBarangay(false)" v-model="BillingInfo.TownCity">
+                            <option v-for="option in BillingInfo.TownCities" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.BillingInfoTownCity }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-6" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                    <div class="form-group">
+                        <label>District</label>
+                        <select class="form-control " v-model="BillingInfo.District">
+                            <option v-for="option in BillingInfo.Districts" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-6" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                    <div class="form-group">
+                        <label>Barangay</label>
+                        <select class="form-control" v-model="BillingInfo.Barangay">
+                            <option v-for="option in BillingInfo.Barangays" v-bind:value="option.Value">
+                                {{ option.Text }}
+                            </option>
+                        </select>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.BillingInfoBarangay }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-12" v-show="BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                    <div class="form-group">
+                        <label>Street</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Street" v-model="BillingInfo.Street" />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.BillingInfoStreet }}</span>
+                    </div>
+                </div>
+                <div class="col-lg-12" v-show="!BillingInfo.IsCountryPH && !ExistingCustomerInfo.IsCustomerExisting">
+                    <div class="form-group">
+                        <label>Address (Apartment/Building, City, State/Province/Region, Zip Code)</label>
+                        <input type="text" class="form-control" placeholder="Address" v-model="BillingInfo.ForeignAddress" />
+                        <span class="text-danger" v-cloak>{{ ErrorModel.BillingInfoForeignAddress }}</span>
+                    </div>
+                </div>
+            </div>
+            <hr />
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <h6>Emergency Contact Information</h6>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="First Name" v-model="OtherInfo.FirstName" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Middle Name</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Middle Name" v-model="OtherInfo.MiddleName" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Last Name" v-model="OtherInfo.LastName" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Relation</label>
+                        <input type="text" class="form-control text-uppercase" placeholder="Relation" v-model="OtherInfo.Relation" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Date Of Birth</label>
+                        <input type="text" id="otherInfoBirthDate" class="date form-control" placeholder="MM/dd/yyyy" />
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" class="form-control mobile-no" id="otherInfoMobileNo" placeholder="Mobile Number"/>
+                        <span class="text-danger" v-cloak>{{ ErrorModel.OtherInfoMobileNo }}</span>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-lg-12" align="right">
+                    <button class="btn btn-success" v-on:click="CreateProspect">
+                        <i class="nc-icon nc-send" style="font-size:12px;"></i> CREATE PROSPECT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        //Set Navbar as active
+        $(document).ready(function () {
+            $("#adminTools").addClass("active");
+            $("#launchingToolsMenu").addClass("active");
+        });
+
+        //Change Title
+        $('#TitleHeader').text("Admin Tools");
+    </script>
+    @{
+        <script>
+            //Set Navbar as active
+            $(document).ready(function () {
+                $("#adminTools").addClass("active");
+            });
+        </script>
+
+        if (WebAuthObject.IsProductionStage)
+        {
+            <script src="~/ViewModels/CreateProspectViewModel.js"></script>
+        }
+        else
+        {
+            <script src="~/ViewModels/CreateProspectViewModel.js"></script>
+
+        }
+    }
+}

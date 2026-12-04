@@ -1,0 +1,34 @@
+﻿@using ForestLake.CoreLib.Helpers
+@{
+    ViewBag.Title = "Interment Appointment Status";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var ReferenceNo = ViewBag.ReferenceNo;
+    var Status = ViewBag.Status;
+    var PANo = ViewBag.PANo;
+}
+
+
+@if (Status == "S" && ReferenceNo != "")
+{
+    <div class="row" style="margin-top:40px;">
+        <div class="col-lg-auto mb-3" align="left">
+            <img src="~/Content/Images/Interment_appointment_done.svg" class="m-0" style="width:100% !important; height: 300px;" />
+        </div>
+        <div class="col-lg mb-3" align="left">
+            <h2 class="text-custom-success"><i class="fa fa-check"></i> Success!</h2>
+            <label>
+                We are pleased to inform you that your interment schedule for <b>@PANo</b> has been successfully booked.
+                You can now check the status of this booking using the reference number <b>@ReferenceNo</b>.
+                <span class="text-custom-warning font-weight-bold">Please don't forget to bring and submit all the requirements need for the interment.</span>
+                <br />
+                <br />
+                <span>
+                    Additionally, full payment of the final assessment does not guarantee that Forest Lake will
+                    proceed with the interment service as scheduled unless all pending requirements are submitted
+                    at least 72 hours before the appointed time.
+                </span>
+            </label>
+            <a class="btn btn-custom-success w-auto mt-3" href="/IntermentAppointment/ViewList"><i class="fa fa-calendar"></i> View Schedule List</a>
+        </div>
+    </div>
+}
